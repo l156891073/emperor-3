@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="皇帝成长计划3" />
 <title>皇帝成长计划 3 · v5.9 全立绘·特种兵·奇观·天命版</title>
+<!-- 当前版本 v6.5 帝王机制·历史觉醒·五大流派机制天命版 -->
 <!-- 本版 v5.8 全妃卡立绘·策卡画卷版 -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.6 深宫张力·微服私访版</title> -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.5 深宫前朝权谋·剧情包版</title> -->
@@ -7810,7 +7811,63 @@ function makeMinisterInstance(row, isSpirit) {
     isDisciple: false,
     awakened: null,
     isSpirit: !!isSpirit,
+    isFamous: true,
+    rarity: st[0] + st[1] + st[2] + st[3] >= 340 ? "gold" : st[0] + st[1] + st[2] + st[3] >= 300 ? "orange" : "purple",
     corrupt: st[6] >= 24 && st[5] < 85
+  };
+}
+function makeOrdinaryOfficialV65(idx, dynasty, usedNames) {
+  const surnames = ["王", "李", "张", "刘", "陈", "杨", "赵", "黄", "周", "吴", "徐", "孙", "胡", "朱", "高", "林", "何", "郭", "马", "罗", "梁", "宋", "郑", "谢", "韩", "唐", "冯", "于", "董", "萧"];
+  const givens = ["承业", "守仁", "文彦", "德昭", "伯庸", "景行", "明远", "子谦", "廷玉", "希文", "克己", "敬之", "致远", "正卿", "允中", "崇礼", "安国", "世昌", "永年", "思齐", "清源", "仲卿", "季常", "元吉", "公望"];
+  const offices = ["pm", "marshal", "li", "hu", "li2", "bing", "xing", "gong", "taifu"];
+  const schools = ["儒家", "法家", "兵家", "墨家", "纵横"];
+  let name = "";
+  for (let tries = 0; tries < 20; tries++) {
+    name = surnames[(idx * 7 + tries * 3 + Math.floor(Math.random() * surnames.length)) % surnames.length] + givens[(idx * 5 + tries * 7 + Math.floor(Math.random() * givens.length)) % givens.length];
+    if (!usedNames.has(name)) {
+      usedNames.add(name);
+      break;
+    }
+  }
+  const tier = idx < 3 ? "green" : idx < 6 ? "white" : "mediocre";
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const cmd = tier === "green" ? r(66, 80) : tier === "white" ? r(52, 68) : r(36, 56);
+  const war = tier === "green" ? r(62, 78) : tier === "white" ? r(48, 66) : r(34, 54);
+  const adm = tier === "green" ? r(68, 82) : tier === "white" ? r(54, 68) : r(38, 56);
+  const sch = tier === "green" ? r(66, 80) : tier === "white" ? r(52, 67) : r(36, 55);
+  const tech = tier === "green" ? r(60, 76) : tier === "white" ? r(46, 62) : r(32, 50);
+  const moral = tier === "green" ? r(68, 84) : tier === "white" ? r(54, 72) : r(26, 46);
+  const amb = tier === "green" ? r(10, 26) : tier === "white" ? r(18, 36) : r(56, 84);
+  const rarity = tier === "green" ? "green" : "white";
+  return {
+    id: "m_ord_" + idx + "_" + Math.random().toString(36).slice(2, 6),
+    name,
+    era: dynasty || "本朝",
+    school: schools[idx % schools.length],
+    office: offices[idx % offices.length],
+    cmd,
+    war,
+    adm,
+    sch,
+    tech,
+    moral,
+    amb,
+    skillName: tier === "green" ? "循吏干才" : tier === "white" ? "常例办差" : "庸碌营私",
+    skillDesc: tier === "green" ? "普通能吏，尚可理政待贤替补" : tier === "white" ? "寻常百官，无特殊星技" : "才疏志私，宜早以名臣替换",
+    starMod: {},
+    posTraits: tier === "green" ? ["勤勉"] : [],
+    negTraits: tier === "mediocre" ? ["贪墨", "庸碌"] : [],
+    pmPolicy: null,
+    pmPolicyUsed: false,
+    freeAura: false,
+    loyalty: tier === "mediocre" ? r(44, 64) : r(66, 84),
+    achievements: 0,
+    isDisciple: false,
+    awakened: null,
+    isSpirit: false,
+    isFamous: false,
+    rarity,
+    corrupt: tier === "mediocre"
   };
 }
 function getOfficeTier(m, officeId) {
@@ -7887,18 +7944,11 @@ function createNewGame(setup, meta) {
       usedIds.add(row[0]);
     }
   }
-  const starterIds = prof.starterMinisters && prof.starterMinisters.length ? prof.starterMinisters : emp.starterMinisters;
-  for (const mid of starterIds) {
-    const row = MINISTERS_DB.find((r) => r[0] === mid);
-    if (row && !usedIds.has(row[0])) {
-      ministers.push(makeMinisterInstance(row, false));
-      usedIds.add(row[0]);
-    }
+  const usedOrdNames = new Set(ministers.map((m) => m.name));
+  for (let oi = 0; oi < 9; oi++) {
+    ministers.push(makeOrdinaryOfficialV65(oi, emp.dynasty, usedOrdNames));
   }
   const offices = { pm: null, marshal: null, li: null, hu: null, li2: null, bing: null, xing: null, gong: null, taifu: null };
-  for (const [ok, mid] of Object.entries(prof.starterOffices || {})) {
-    if (ministers.some((m) => m.id === mid)) offices[ok] = mid;
-  }
   const harem = [];
   for (const sc of prof.starterConsorts || []) {
     if (sc.custom) {
@@ -7947,18 +7997,32 @@ function createNewGame(setup, meta) {
   const mpCard = mpId ? MINISTER_PACK_CARDS.find((x) => x.id === mpId) : null;
   const cpId = setup && setup.consortPackId && isCardOwnedV47(meta, "consortPacks", setup.consortPackId) ? setup.consortPackId : null;
   const cpCard = cpId ? CONSORT_PACK_CARDS.find((x) => x.id === cpId) : null;
-  let mpFollowerName = "";
+  const mpFollowers = [];
   if (mpCard && Array.isArray(mpCard.ministers)) {
     for (const mid of mpCard.ministers) {
+      if (mpFollowers.length >= 2) break;
       if (!usedIds.has(mid)) {
         const row = MINISTERS_DB.find((r) => r[0] === mid);
         if (row) {
-          ministers.push(makeMinisterInstance(row, false));
+          ministers.unshift(makeMinisterInstance(row, false));
           usedIds.add(row[0]);
-          mpFollowerName = row[1];
-          break;
+          mpFollowers.push(row[1]);
         }
       }
+    }
+  }
+  const mpFollowerName = mpFollowers.join("、");
+  const officeStatMap = { pm: "adm", marshal: "cmd", li: "adm", hu: "adm", li2: "sch", bing: "cmd", xing: "moral", gong: "tech", taifu: "sch" };
+  const assignedMids = /* @__PURE__ */ new Set();
+  for (const [ok, stKey] of Object.entries(officeStatMap)) {
+    if (offices[ok]) {
+      assignedMids.add(offices[ok]);
+      continue;
+    }
+    const cand = ministers.filter((m) => !assignedMids.has(m.id)).sort((a, b) => (b.isFamous ? 30 : 0) + (b[stKey] || 50) - ((a.isFamous ? 30 : 0) + (a[stKey] || 50)))[0];
+    if (cand) {
+      offices[ok] = cand.id;
+      assignedMids.add(cand.id);
     }
   }
   const rawDeck = setup && Array.isArray(setup.policyDeck) ? setup.policyDeck.filter((id) => POLICY_CARDS.some((c) => c.id === id) && isCardOwnedV47(meta, "policies", id)) : getOwnedCardIdsV47(meta, "policies");
@@ -31820,11 +31884,7 @@ window.Emperor3V59Art = {
     if (num(r.iron) != null) parts.push("铁 " + wan(r.iron));
     const cap = capitalName(e);
     if (cap) parts.push("都城 " + cap);
-    const mins = (e.starterMinisters || []).map((id) => {
-      const m = ministerRow(id);
-      return m ? m[1] : "";
-    }).filter(Boolean);
-    if (mins.length) parts.push("随驾 " + mins.join("、"));
+    parts.push("开局百官：随机常官（名臣由训卡/科举/寻访招揽）");
     return parts.join(" · ");
   }
   function sixHtml(e, cls) {
@@ -31866,7 +31926,7 @@ window.Emperor3V59Art = {
     const owned = isOwnedEmp(e.id);
     const draw = emperorDrawback(e);
     const mins = (e.starterMinisters || []).map((id) => ministerRow(id)).filter(Boolean);
-    return '<div class="v592-modal-backdrop" id="v592-card-modal" data-v592="modal-backdrop"><div class="v592-modal" role="dialog" aria-label="帝卡本纪详情"><div class="v592-modal-head"><div class="v592-modal-title">👑 帝卡本纪 · ' + E(e.name) + '</div><button type="button" class="btn btn-sm" data-v592="modal-close">✕ 关闭</button></div><div class="v592-modal-body"><div class="v592-modal-hero">' + empPortraitHtml(e) + '<div><div class="v592-modal-name">' + E(e.name) + " <small>" + E(e.title || "") + '</small></div><div class="v592-modal-meta">' + E(factionName(e)) + (e.era ? " · 年号 " + E(e.era) : "") + (e.dynasty && e.dynasty !== factionName(e) ? " · " + E(e.dynasty) : "") + ' · <span class="rtag r-' + E(e.rarity) + '">' + E(rarityName(e.rarity)) + "</span> · " + (owned ? "已拥有" : "🔒 未解锁（仍可查看本纪）") + '</div></div></div><div class="v592-sec"><div class="v592-sec-h">天命 / 本纪技能</div><div class="v592-sec-b"><b>天命·' + E(d.name) + "</b>：" + E(d.desc) + "</div></div>" + (draw ? '<div class="v592-sec"><div class="v592-sec-h">短处</div><div class="v592-sec-b">' + E(draw) + "</div></div>" : "") + '<div class="v592-sec"><div class="v592-sec-h">初始六维属性</div>' + sixHtml(e, "v592-six v592-six-lg") + '</div><div class="v592-sec"><div class="v592-sec-h">开局国情</div><div class="v592-sec-b">' + E(emperorStartLine(e)) + "</div></div>" + (mins.length ? '<div class="v592-sec"><div class="v592-sec-h">开局随驾名臣</div>' + mins.map(ministerLineHtml).join("") + "</div>" : "") + "</div></div></div>";
+    return '<div class="v592-modal-backdrop" id="v592-card-modal" data-v592="modal-backdrop"><div class="v592-modal" role="dialog" aria-label="帝卡本纪详情"><div class="v592-modal-head"><div class="v592-modal-title">👑 帝卡本纪 · ' + E(e.name) + '</div><button type="button" class="btn btn-sm" data-v592="modal-close">✕ 关闭</button></div><div class="v592-modal-body"><div class="v592-modal-hero">' + empPortraitHtml(e) + '<div><div class="v592-modal-name">' + E(e.name) + " <small>" + E(e.title || "") + '</small></div><div class="v592-modal-meta">' + E(factionName(e)) + (e.era ? " · 年号 " + E(e.era) : "") + (e.dynasty && e.dynasty !== factionName(e) ? " · " + E(e.dynasty) : "") + ' · <span class="rtag r-' + E(e.rarity) + '">' + E(rarityName(e.rarity)) + "</span> · " + (owned ? "已拥有" : "🔒 未解锁（仍可查看本纪）") + '</div></div></div><div class="v592-sec"><div class="v592-sec-h">天命 / 本纪技能</div><div class="v592-sec-b"><b>天命·' + E(d.name) + "</b>：" + E(d.desc) + "</div></div>" + (draw ? '<div class="v592-sec"><div class="v592-sec-h">短处</div><div class="v592-sec-b">' + E(draw) + "</div></div>" : "") + '<div class="v592-sec"><div class="v592-sec-h">初始六维属性</div>' + sixHtml(e, "v592-six v592-six-lg") + '</div><div class="v592-sec"><div class="v592-sec-h">开局国情</div><div class="v592-sec-b">' + E(emperorStartLine(e)) + '</div></div><div class="v592-sec"><div class="v592-sec-h">开局朝堂规则（v6.5 原版机制）</div><div class="v592-sec-b">开局不白送历史名臣，初始为 9 位随机普通朝臣（含能吏与庸官）；历史名臣请通过<b>携带训卡</b>、早朝科举、一品楼包打听、微服寻访或内阁名臣拜访招揽。</div></div></div></div></div>';
   }
   const MIN_STAT_LABELS = ["统", "武", "政", "谋", "艺", "德"];
   function ministerLineHtml(m) {
@@ -32168,8 +32228,8 @@ window.Emperor3V59Art = {
   "use strict";
   var V60_VERSION = "6.0";
   var LS_KEY = "emperor3_v60_setup_mandates";
-  var MANDATE_BUDGET = 16;
-  var MANDATE_MAX = 8;
+  var MANDATE_BUDGET = 24;
+  var MANDATE_MAX = 10;
   var UI60 = { modal: null, tab: "chronicle", setupMandate: false, pick: null, filter: "all", msg: "" };
   function E(s) {
     try {
@@ -33644,7 +33704,7 @@ window.Emperor3V59Art = {
           box.className = "v60-emp-extra";
           var prof2 = emperorProfile(match.id);
           var detach = MANDATES.slice(0, 0);
-          box.innerHTML = profileHtml(match.id, null) + '<div class="v60-sec"><div class="v60-sec-h">可拆卸天命</div><div class="v60-muted">本帝卡技能可在「✨ 自选天命」中与其他皇帝天命自由混搭（最多 8 个）。天命池共 ' + MANDATES.length + " 条。</div></div>";
+          box.innerHTML = profileHtml(match.id, null) + '<div class="v60-sec"><div class="v60-sec-h">可拆卸天命</div><div class="v60-muted">本帝卡技能可在「✨ 自选天命」中与其他皇帝天命自由混搭（最多 10 个）。天命池共 ' + MANDATES.length + " 条。</div></div>";
           body.appendChild(box);
         }
       } else if (body && title) {
@@ -34001,6 +34061,50 @@ window.Emperor3V59Art = {
     trainSynergy,
     consortSynergy,
     setupMandates,
+    saveSetupMandates,
+    mandateCost,
+    unlimitedBudget,
+    condMet,
+    metricValue,
+    openModal: function(tab) {
+      UI60.modal = "chronicle";
+      UI60.tab = tab || "chronicle";
+      try {
+        render();
+      } catch (e) {
+      }
+    },
+    closeModal: function() {
+      UI60.modal = null;
+      try {
+        render();
+      } catch (e) {
+      }
+    },
+    getUI: function() {
+      return UI60;
+    },
+    replaceMandates: function(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      MANDATES.length = 0;
+      list.forEach(function(x) {
+        MANDATES.push(x);
+      });
+    },
+    replaceBespoke: function(map) {
+      if (!map || typeof map !== "object") return;
+      Object.keys(map).forEach(function(k) {
+        BESPOKE[k] = map[k];
+      });
+      PROFILE_CACHE = {};
+    },
+    replaceArch: function(map) {
+      if (!map || typeof map !== "object") return;
+      Object.keys(map).forEach(function(k) {
+        ARCH[k] = map[k];
+      });
+      PROFILE_CACHE = {};
+    },
     buffs: WUXING_BUFFS,
     stats: function() {
       var total = 0, minSkills = 99, missing = [];
@@ -44343,6 +44447,1484 @@ window.Emperor3V59Art = {
       paint();
     }
   };
+})();
+(function() {
+  "use strict";
+  if (typeof window !== "undefined" && window.__v65Loaded) return;
+  if (typeof window !== "undefined") window.__v65Loaded = true;
+  const V65_VERSION = "6.5";
+  const CATS = [
+    { id: "all", label: "全部" },
+    { id: "economy", label: "经济" },
+    { id: "military", label: "军事" },
+    { id: "culture", label: "文化" },
+    { id: "harem", label: "后宫" },
+    { id: "function", label: "功能" }
+  ];
+  const CAT_NAME = { economy: "经济", military: "军事", culture: "文化", harem: "后宫", function: "功能" };
+  const RAR_NAME = { blue: "蓝", purple: "紫", orange: "橙", gold: "金" };
+  const UI65 = {
+    hubOpen: false,
+    hubTab: "emperor",
+    // emperor | active | codex
+    setupCat: "all",
+    codexCat: "all",
+    msg: "",
+    swapTarget: null
+  };
+  function E(s) {
+    if (typeof esc === "function") return esc(s);
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  function clampN(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function num(v, d) {
+    return typeof v === "number" && isFinite(v) ? v : d || 0;
+  }
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function fmtWan(n) {
+    n = Math.round(n || 0);
+    return Math.abs(n) >= 1e4 ? Math.round(n / 1e3) / 10 + "万" : String(n);
+  }
+  function toast2(msg) {
+    try {
+      if (msg && typeof showToast === "function") showToast(msg);
+    } catch (e) {
+    }
+  }
+  function log(g, text) {
+    try {
+      if (g && Array.isArray(g.chronicle)) g.chronicle.unshift("【v6.5】" + text);
+    } catch (e) {
+    }
+  }
+  function turnOf(g) {
+    return num(g && g.turn, 1);
+  }
+  function v60() {
+    return typeof window !== "undefined" ? window.Emperor3V60 : null;
+  }
+  const JIUZHOU_BUFFS = [
+    { id: "jz_qin", name: "商鞅变法·耕战", desc: "田赋+12%、全军战力+10%、兵源每月+600", mod: { tax: 0.12, combat: 0.1 } },
+    { id: "jz_qi", name: "稷下学宫·百艺", desc: "商税+14%、科举名臣率+12、科技点每月+2", mod: { trade: 0.14, examMoral: 12 } },
+    { id: "jz_chu", name: "荆楚铁甲·锐师", desc: "攻城+14%、水师+15%、军费-12%", mod: { siegeBonus: 0.14, navPow: 0.15, upkeepCut: 0.12 } },
+    { id: "jz_zhao", name: "胡服骑射·突阵", desc: "精骑+18%、全军士气+10、掷骰+1", mod: { cavPow: 0.18, morale: 10, diceBonus: 1 } },
+    { id: "jz_wei", name: "魏武卒·重甲", desc: "城防+15%、战后伤兵救治+18%", mod: { wallBonus: 0.15, casualtyCut: 0.18 } },
+    { id: "jz_han", name: "强弩劲甲·工造", desc: "火器/远程+16%、建造工期-20%", mod: { firePow: 0.16, buildRed: 0.2 } }
+  ];
+  const HEXAGRAMS = [
+    { id: "hx_xunzhen", name: "巽震·益卦", desc: "每月科技点 +2，建造工期 -10%", mod: { buildRed: 0.1 }, techMonthly: 2 },
+    { id: "hx_kankan", name: "坎坎·习坎", desc: "亲密 ≥ 80 的大臣每回合自动晋升为红名近臣，在朝忠诚 +6", mod: { loyaltyBonus: 6 }, autoClose: true },
+    { id: "hx_kundui", name: "坤兑·临卦", desc: "每回合皇帝六维全属性 +5，民心每月 +1", mod: {}, statMonthly: 5, popMonthly: 1 },
+    { id: "hx_qianli", name: "乾离·大有", desc: "全朝田赋 +15%、商税 +15%", mod: { tax: 0.15, trade: 0.15 } },
+    { id: "hx_genqian", name: "艮乾·大畜", desc: "全军战力 +12%、精骑 +12%、募兵费 -15%", mod: { combat: 0.12, cavPow: 0.12, recruitCut: 0.15 } },
+    { id: "hx_lizhen", name: "离震·噬嗑", desc: "东厂查案 +25%、内阁奏章每月 +30", mod: { spySpeed: 0.25 }, cabMonthly: 30 }
+  ];
+  function md(id, name, rarity, cost, cat, source, desc, mod, special, active) {
+    return { id, name, rarity, cost, cat, source, desc, mod: mod || {}, special: special || null, active: active || null };
+  }
+  const MANDATES_V65 = [
+    // --- 功能类 (9) ---
+    md("tm_wanshiyixi", "万世一系", "gold", 4, "function", "SP秦始皇", "每月刷新1张冷却策卡；颁行策卡返20%银两且内阁奏章+40", {}, "refreshPolicy"),
+    md("tm_feixiong", "飞熊入梦", "gold", 4, "function", "周文王", "局内解锁【演易卜卦】叠3层八卦Buff，并可「观天求贤」50%招名臣", {}, "feixiong", "hexagram"),
+    md("tm_hulang", "虎狼之君", "orange", 3, "function", "秦始皇", "突破皇帝六维上限+400与圣寿上限+20岁（至82岁），战力+8%", { combat: 0.08, siegeBonus: 0.06 }, "capBreak"),
+    md("tm_renfengnianshou", "人寿年丰", "purple", 2, "function", "金世宗", "圣躬健康每月恢复+2，圣寿上限+10岁，灾年损失减半", { grain: 0.04 }, "healthMonthly"),
+    md("tm_mingshugengdie", "命数更迭", "orange", 3, "function", "天命典故", "局内天命面板解锁【命数更迭】（6回合冷却）：动态更换1条自选天命", {}, "swapMandate", "swap"),
+    md("tm_qianguyidi", "千古一帝", "gold", 4, "function", "秦始皇", "每月诏令+1、天命每月+1、内阁奏章每月+25", { apBonus: 1 }, "mandateMonthly"),
+    md("tm_xiaoyiganfood", "宵衣旰食", "blue", 1, "function", "明思宗", "每月诏令+1，圣躬健康每月-1（以勤政换额外行动）", { apBonus: 1 }, "healthDrain"),
+    md("tm_dongchang", "缇骑四出", "purple", 2, "function", "明成祖", "东厂查案+25%、抄家收益+25%，弹劾贪官额外增皇威", { spySpeed: 0.25, spyLoot: 0.25 }),
+    md("tm_yishi", "以逸待劳", "blue", 1, "function", "汉文帝", "战后伤兵救治+18%，养心殿休寝额外恢复体力+12", { casualtyCut: 0.18 }),
+    // --- 经济类 (9) ---
+    md("tm_diguozhaoshi", "帝国肇始", "orange", 3, "economy", "秦始皇", "建造工期-50%、出兵速度翻倍，并解锁中央官员4级高阶技能", { buildRed: 0.5, tax: 0.06 }, "startRes"),
+    md("tm_neishengwaiwang", "内圣外王", "gold", 4, "economy", "清圣祖康熙", "名臣率每回合滚雪球+1%（上限+30%），全朝开支-20%、收入+12%", { upkeepCut: 0.2, tax: 0.12, trade: 0.12 }, "innerSage"),
+    md("tm_juncichaiyao", "钧瓷柴窑", "purple", 2, "economy", "SP柴荣", "每月产出御窑珍宝银两，局内可【赐窑宝】加速大臣转化近臣", { trade: 0.08 }, "kiln", "kiln"),
+    md("tm_wanguolaichao", "万国来朝", "gold", 4, "economy", "明成祖", "商税+18%、皇威每月+2，每季海外朝贡额外入银粮", { trade: 0.18 }, "prestigeMonthly"),
+    md("tm_kaihuang", "开皇盛景", "orange", 3, "economy", "隋文帝", "田赋+10%、粮产+10%，国库盈余每季生息", { tax: 0.1, grain: 0.1 }),
+    md("tm_zhenguan2", "开元气象", "orange", 3, "economy", "唐玄宗", "商税+12%、田赋+8%，京城商队收益提升", { trade: 0.12, tax: 0.08 }),
+    md("tm_luban", "百工开物", "blue", 1, "economy", "明太祖", "建造减时20%、工匠+500，工部工程收益提升", { buildRed: 0.2, craftsmen: 500 }),
+    md("tm_yanfan", "盐铁专营", "blue", 1, "economy", "汉武帝", "商税+8%、矿产+18%，军械锻造省银", { trade: 0.08, ironMod: 0.18 }),
+    md("tm_buyilongxing", "布衣龙兴", "blue", 1, "economy", "汉高祖", "粮产+10%、开局粮+25万，赈灾消耗减半", { grain: 0.1 }, "startGrain"),
+    // --- 军事类 (10) ---
+    md("tm_yitongliuguo", "一统六国", "gold", 4, "military", "秦始皇", "胜仗主将自动晋升红名近臣，破国俘虏敌国皇室名臣可供招降", { combat: 0.1, siegeBonus: 0.08 }, "unifySix"),
+    md("tm_zhuhoufenfeng", "诸侯分封", "orange", 3, "military", "周武王", "局内解锁【分封诸侯】：封近臣为诸侯国每季巨额纳贡，可索要或收回", { morale: 6 }, "fief", "fief"),
+    md("tm_beijiu", "杯酒释兵权", "orange", 3, "military", "宋太祖赵匡胤", "局内解锁【杯酒点化】（2回合冷却）：指定大臣直成红名近臣（忠诚100）", { rebelCut: 0.1 }, "beijiu", "beijiu"),
+    md("tm_liuzhenhuayi", "六镇华夷", "purple", 2, "military", "高欢/宇文泰", "军团当月集结即刻出征，精骑突击+15%、城防+8%", { cavPow: 0.15, wallBonus: 0.08 }, "instantMarch"),
+    md("tm_tiankehan", "天可汗", "gold", 4, "military", "唐太宗", "精骑+20%、士气+12，胜仗后四夷额外进贡银粮", { cavPow: 0.2, morale: 12 }),
+    md("tm_kate", "卡特万雄鹰", "orange", 3, "military", "耶律大石", "全军战力+10%、战斗掷骰+2，以少胜多触发奇袭", { combat: 0.1, diceBonus: 2 }),
+    md("tm_shuihu", "水师纵横", "blue", 1, "military", "明成祖", "水师+18%，海外奇袭与渡海战损减半", { navPow: 0.18 }),
+    md("tm_huoqi", "神机火器", "purple", 2, "military", "清圣祖康熙", "火器齐射+20%，攻城破墙效率大幅提升", { firePow: 0.2, siegeBonus: 0.06 }),
+    md("tm_jingtui", "精兵简政", "blue", 1, "military", "魏武帝曹操", "军费开支-16%，兵源恢复提速", { upkeepCut: 0.16 }),
+    md("tm_mubing", "募兵如云", "blue", 1, "military", "汉光武帝", "募兵费用-22%，各地兵源补充+15%", { recruitCut: 0.22 }),
+    // --- 文化/朝政类 (9) ---
+    md("tm_wuhoufuzheng", "武侯辅政", "orange", 3, "culture", "汉后主刘禅", "丞相/首辅技能翻倍；局内可主动【调和朝局】控首辅与司礼监权势", { tax: 0.06, examMoral: 6 }, "wuhou", "wuhou"),
+    md("tm_jishianmin", "济世安民", "purple", 2, "culture", "唐太宗", "皇帝全属性上限+500，每月民心+2，科举更易出忠良名臣", { grain: 0.06, examMoral: 8 }, "popMonthly"),
+    md("tm_danjingjielv", "殚精竭虑", "purple", 2, "culture", "诸葛武侯", "所有红名近臣每回合忠诚自动补满100、野心归0，永不背叛", { loyaltyBonus: 8 }, "closeLoyal"),
+    md("tm_wanshangzhifu", "挽商之覆", "purple", 2, "culture", "周武王", "近臣每季功勋大增，且近臣保举高概率引荐历史名臣入朝", { examMoral: 8 }, "closeRecruit"),
+    md("tm_shengjunxianxiang", "圣君贤相", "orange", 3, "culture", "唐太宗", "在朝大臣忠诚+10、科举名臣率+10，内阁票拟加成+20", { loyaltyBonus: 10, examMoral: 10 }),
+    md("tm_yongledadian", "永乐大典", "purple", 2, "culture", "明成祖", "科举+12、文学每月+3，诸子百家典籍研读提速", { examMoral: 12 }, "intelMonthly"),
+    md("tm_wuhuangzuanye", "武皇缵业", "orange", 3, "culture", "武则天", "科举+10、东厂查案+15%，批阅奏折额外加皇威与道德", { examMoral: 10, spySpeed: 0.15 }),
+    md("tm_zhenguan", "贞观遗风", "purple", 2, "culture", "唐太宗", "纳谏如流：道德每月+3、忠诚+5，驳回奏折不损大臣忠诚", { loyaltyBonus: 5 }, "moralMonthly"),
+    md("tm_haiqingheyan", "海清河晏", "purple", 2, "culture", "汉文帝", "叛乱抑制+18%、民心稳升，地方灾情发生率大降", { rebelCut: 0.18, popularity: 0.04 }),
+    // --- 后宫类 (7)（全部成年 18+ 佳人自愿入宫） ---
+    md("tm_yizhan", "以战养战", "gold", 4, "harem", "成吉思汗", "选秀与储秀阁100%必出历史成年名妃（杜绝白板秀女）", { morale: 4 }, "allFamousShowgirl"),
+    md("tm_tianfei", "天妃婀娜", "purple", 2, "harem", "魏明帝", "选秀候选人数翻倍，储秀阁一次可连续甄选多名名妃入宫", {}, "doubleShowgirl"),
+    md("tm_guhou", "顾后无虑", "orange", 3, "harem", "魏武帝曹操", "每攻克一座敌城，城中名门淑女慕名自愿归附（概率迎入成年名妃）并献军资", { siegeBonus: 0.06 }, "cityConsort"),
+    md("tm_ziqing", "恣情天子", "orange", 3, "harem", "汉桓帝", "局内解锁主动【群芳同宴】：单回合共宴多位自愿佳丽，集体升宠爱与孕育率", {}, "qunfang", "qunfang"),
+    md("tm_longzhou", "龙舟选美", "purple", 2, "harem", "隋炀帝", "微服巡游结束时额外触发1次选秀，且巡游必遇当地成年名妃知己", {}, "tourShowgirl"),
+    md("tm_xiongcai", "雄才佳话", "orange", 3, "harem", "汉武帝", "每月诏令+1，后宫名妃贤内助与外戚加成提升50%", { apBonus: 1, examMoral: 6 }),
+    md("tm_dading", "凤仪天下", "purple", 2, "harem", "金世宗", "后宫和睦，皇后协理六宫减免宫费20%并每月加民心与健康", { grain: 0.06, popularity: 0.03 }, "healthMonthly")
+  ];
+  const PRESET_BUILDS = [
+    { id: "eco", name: "🏗️ 经济基建流", ids: ["tm_diguozhaoshi", "tm_neishengwaiwang", "tm_juncichaiyao", "tm_wanguolaichao", "tm_luban"] },
+    { id: "mil", name: "⚔️ 军事速推流", ids: ["tm_yitongliuguo", "tm_liuzhenhuayi", "tm_tiankehan", "tm_kate", "tm_jingtui"] },
+    { id: "harem", name: "🌸 后宫收美流", ids: ["tm_yizhan", "tm_tianfei", "tm_guhou", "tm_ziqing", "tm_longzhou"] },
+    { id: "close", name: "🏛️ 近臣分封流", ids: ["tm_beijiu", "tm_zhuhoufenfeng", "tm_wuhoufuzheng", "tm_danjingjielv", "tm_wanshangzhifu"] },
+    { id: "immortal", name: "♾️ 永生叠属性流", ids: ["tm_feixiong", "tm_hulang", "tm_jishianmin", "tm_renfengnianshou", "tm_wanshiyixi"] }
+  ];
+  function sk(name, desc, mod, special) {
+    return { name, desc, mod: mod || {}, special: special || null };
+  }
+  function q(name, desc, metric, target, reward) {
+    return { id: "q_" + name, name, desc, metric, target, reward: reward || {} };
+  }
+  function aw(name, desc, conds, buff, extra) {
+    return { id: "aw_" + name, name, desc, conds, buff: buff || {}, extra: extra || null };
+  }
+  const BESPOKE_V65 = {
+    emp_yingzheng: {
+      activeAwaken: { id: "jiuzhou", name: "千古一帝 · 九州合策", desc: "6回合冷却：自选六国/诸子专属强力Buff叠加（上限3层，超出替换最早一层）" },
+      skills: [
+        sk("废封立郡", "新占城池立刻平定（治安直拉85）且自带郡守治理增益，田赋+8%", { tax: 0.08, buildRed: 0.15 }, "junxian"),
+        sk("虎狼锐士", "攻克敌国都城/重镇时主将直升最高爵位并自动晋升红名近臣，战力+10%", { combat: 0.1, siegeBonus: 0.08 }, "hulang_gen"),
+        sk("书同文车同轨", "建造工期-20%，内阁奏章每月额外+20", { buildRed: 0.2 }),
+        sk("焚书坑儒", "法家镇压叛乱-18%，初始仁名稍损", { rebelCut: 0.18 })
+      ],
+      quests: [
+        q("扫灭六国", "大秦铁骑东出：治下城池 ≥ 36 或 胜仗 ≥ 2", "cities", 36, { prestige: 25, silver: 15e4 }),
+        q("书同文车同轨", "兴建驰道奇观：完成工程 ≥ 2", "built", 2, { mandate: 5, silver: 12e4 }),
+        q("北筑长城", "稳固北疆：中央官职任命 ≥ 5", "offices", 5, { manpower: 3e3, popularity: 3 }),
+        q("始皇巡游", "威加海内：皇威 ≥ 75", "prestige", 75, { mandate: 5, silver: 18e4 })
+      ],
+      awakenings: [
+        aw("千古一帝", "治下 ≥ 40 城 或 胜仗 ≥ 4：解锁克制全兵种【铁鹰锐士】+ 养心殿主动技【九州合策（3层自选Buff）】", [["cities", 40], ["wins", 4]], { combat: 0.12, apBonus: 1, tax: 0.08 }, "tieying")
+      ]
+    },
+    emp_lishimin: {
+      activeSkill: { id: "lingyange", name: "凌烟阁点将", cd: 4, desc: "4回合冷却：点化1位在朝大臣入凌烟阁，全属性+10并直成红名近臣" },
+      activeAwaken: { id: "tiankehan", name: "天可汗会盟", cd: 6, desc: "6回合冷却：四夷岁贡入银20万+粮20万+精骑强化，并突破六维上限+500" },
+      skills: [
+        sk("贞观纳谏", "批阅奏折额外升道德与皇威，每100道德提升科举名臣率", { examMoral: 10, loyaltyBonus: 6 }, "najian"),
+        sk("凌烟阁点将", "主动技：点化大臣入凌烟阁，全属性+10并直成红名近臣", { loyaltyBonus: 6 }, "lingyange"),
+        sk("秦王破阵", "百战玄甲：精骑+14%、全军战力+8%", { cavPow: 0.14, combat: 0.08 }),
+        sk("济世安民", "皇帝六维上限+500，每月诏令+1", { apBonus: 1, morale: 6 }, "statcap")
+      ],
+      quests: [
+        q("房谋杜断", "中央官职任命 ≥ 5", "offices", 5, { mandate: 3, silver: 1e5 }),
+        q("犯言直谏", "纳谏如流：道德 ≥ 360", "moral", 360, { popularity: 4, mandate: 3 }),
+        q("渭水退敌", "击败来犯之敌：胜仗 ≥ 2", "wins", 2, { prestige: 20, manpower: 2500 }),
+        q("天可汗会盟", "四夷宾服：治下城池 ≥ 45", "cities", 45, { prestige: 30, silver: 2e5 })
+      ],
+      awakenings: [
+        aw("贞观之治", "治下 ≥ 42 城且民心 ≥ 75：玄甲军全面强化，诏令+1，田赋+10%", [["citiesPop", 42, 75]], { tax: 0.1, apBonus: 1, combat: 0.08 }, "xuanjia"),
+        aw("天可汗", "胜仗 ≥ 5 或 治下 ≥ 55 城：解锁主动【天可汗会盟】（四夷岁贡+属性上限+500）", [["wins", 5], ["cities", 55]], { cavPow: 0.18, morale: 10 }, "tiankehan")
+      ]
+    },
+    emp_liuche: {
+      activeAwaken: { id: "beifa", name: "北伐犒军", cd: 5, desc: "5回合冷却：耗银3万，瞬间拉满全军士气与兵源+3000，攻城战力飙升" },
+      skills: [
+        sk("推恩削藩", "大幅抑制叛乱（+16%）并减缓内阁首辅权欲增长", { rebelCut: 0.16 }, "tuien"),
+        sk("丝路凿空", "商税+12%，每月西域通商额外入银", { trade: 0.12 }, "silkroad"),
+        sk("漠北决战", "精骑+15%、攻城+8%、每月诏令+1", { cavPow: 0.15, siegeBonus: 0.08, apBonus: 1 }),
+        sk("独尊儒术", "科举名臣率+10、文学稳增", { examMoral: 10 })
+      ],
+      quests: [
+        q("马邑之谋", "对匈开战：胜仗 ≥ 1", "wins", 1, { manpower: 2500 }),
+        q("河西四郡", "开疆河西：治下城池 ≥ 40", "cities", 40, { silver: 16e4, prestige: 25 }),
+        q("独尊儒术", "兴太学：文学 ≥ 360", "intel", 360, { mandate: 4, popularity: 3 })
+      ],
+      awakenings: [
+        aw("汉武雄风", "胜仗 ≥ 4 或 治下 ≥ 45 城：解锁【羽林铁骑】+ 主动技【北伐犒军】", [["wins", 4], ["cities", 45]], { cavPow: 0.16, combat: 0.1 }, "yulin")
+      ]
+    },
+    emp_zhuyuanzhang: {
+      activeAwaken: { id: "daminglv", name: "大明律令", cd: 5, desc: "5回合冷却：全朝官员道德+10、清除全部贪腐标记、皇威+15、农税稳增" },
+      skills: [
+        sk("废相建阁", "开局自动启用内阁制，且内阁首辅权欲增长减半", { tax: 0.08 }, "mingCabinet"),
+        sk("锦衣肃贪", "东厂查案+25%、抄家与弹劾收益翻倍，严惩贪官额外加皇威", { spySpeed: 0.25, spyLoot: 0.3 }, "jinyi"),
+        sk("黄册鱼鳞", "田赋+10%、粮产+10%、灾损减半", { tax: 0.1, grain: 0.1 }),
+        sk("洪武重典", "叛乱抑制+18%", { rebelCut: 0.18 })
+      ],
+      quests: [
+        q("驱逐胡虏", "胜仗 ≥ 2", "wins", 2, { prestige: 25, manpower: 2500 }),
+        q("鱼鳞图册", "国库白银 ≥ 80万", "silver", 8e5, { mandate: 4, popularity: 3 }),
+        q("洪武开阁", "中央官职任命 ≥ 6", "offices", 6, { silver: 14e4 })
+      ],
+      awakenings: [
+        aw("洪武大帝", "治下 ≥ 40 城 或 中央官职 ≥ 6 且民心 ≥ 70：解锁主动技【大明律令】", [["cities", 40], ["offices", 6]], { tax: 0.12, rebelCut: 0.15, apBonus: 1 }, "daminglv")
+      ]
+    },
+    emp_zhudi: {
+      activeAwaken: { id: "xiyang", name: "七下西洋", cd: 6, desc: "6回合冷却：宝船远航归来，带回白银25万、皇威+18、珍宝与异域奇才" },
+      skills: [
+        sk("迁都营建", "建造工期直减35%、工匠+500", { buildRed: 0.35, craftsmen: 500 }),
+        sk("宝船下西洋", "商税+14%、水师+18%，海外贸易丰厚", { trade: 0.14, navPow: 0.18 }),
+        sk("永乐大典", "科举+10、文学每月+3", { examMoral: 10 }),
+        sk("五征漠北", "全军战力+10%、精骑+10%", { combat: 0.1, cavPow: 0.1 })
+      ],
+      quests: [
+        q("营建北京", "完成工程 ≥ 2", "built", 2, { silver: 15e4, mandate: 4 }),
+        q("郑和宝船", "国库白银 ≥ 90万", "silver", 9e5, { prestige: 25 }),
+        q("漠北勒石", "胜仗 ≥ 3", "wins", 3, { manpower: 3e3, prestige: 20 })
+      ],
+      awakenings: [
+        aw("永乐盛世", "完成工程 ≥ 3 或 治下 ≥ 44 城：解锁主动技【七下西洋】+ 诏令+1", [["built", 3], ["cities", 44]], { trade: 0.15, combat: 0.08, apBonus: 1 }, "xiyang")
+      ]
+    },
+    emp_wuzhao: {
+      activeAwaken: { id: "wuzibei", name: "无字碑诏", cd: 5, desc: "5回合冷却：全朝大臣忠诚+15，并立即举荐1位高属性历史名臣入朝" },
+      skills: [
+        sk("殿试糊名", "科举名臣率+15、忠良率大幅跃升", { examMoral: 15 }),
+        sk("明堂制衡", "每回合自动压低首辅与司礼监过高权势，稳固皇权", { rebelCut: 0.12 }, "mingtang"),
+        sk("铜匦密奏", "东厂查案+25%、奏折密报收益翻倍", { spySpeed: 0.25, spyLoot: 0.2 }),
+        sk("日月临朝", "每月诏令+1、皇威稳增", { apBonus: 1 })
+      ],
+      quests: [
+        q("殿试取士", "中央官职任命 ≥ 6", "offices", 6, { mandate: 4, silver: 12e4 }),
+        q("万象神宫", "完成工程 ≥ 2", "built", 2, { prestige: 25 }),
+        q("神都威仪", "皇威 ≥ 75", "prestige", 75, { popularity: 4, silver: 15e4 })
+      ],
+      awakenings: [
+        aw("日月当空", "中央官职 ≥ 6 或 皇威 ≥ 80：解锁主动技【无字碑诏】+ 科举全面跃升", [["offices", 6], ["prestige", 80]], { examMoral: 12, apBonus: 1, tax: 0.08 }, "wuzibei")
+      ]
+    },
+    emp_caocao: {
+      activeSkill: { id: "qiuxian", name: "唯才是举 · 求贤令", cd: 5, desc: "5回合冷却：不拘品德直接招揽1位高属性历史名臣入朝" },
+      activeAwaken: { id: "duangexing", name: "短歌行 · 聚贤", cd: 6, desc: "6回合冷却：全军士气拉满、兵源+3000、全朝大臣忠诚+10" },
+      skills: [
+        sk("唯才是举", "主动技：不拘一格发布求贤令，直接招揽历史名臣", { examMoral: 10 }, "qiuxian"),
+        sk("屯田积谷", "粮产+14%、战时军费-15%", { grain: 0.14, upkeepCut: 0.15 }),
+        sk("挟天子令", "内阁奏章每月+35、皇威稳增", { apBonus: 1 }),
+        sk("虎豹铁骑", "精骑+15%、全军战力+8%", { cavPow: 0.15, combat: 0.08 })
+      ],
+      quests: [
+        q("官渡之战", "胜仗 ≥ 2", "wins", 2, { prestige: 25, manpower: 2500 }),
+        q("许下屯田", "粮草 ≥ 60万", "grain", 6e5, { silver: 12e4 }),
+        q("横槊赋诗", "文学 ≥ 350", "intel", 350, { mandate: 4 })
+      ],
+      awakenings: [
+        aw("魏武挥鞭", "胜仗 ≥ 4 或 治下 ≥ 38 城：解锁【虎豹骑】+ 主动技【短歌行·聚贤】", [["wins", 4], ["cities", 38]], { cavPow: 0.16, combat: 0.1 }, "hubao")
+      ]
+    },
+    emp_liubang: {
+      activeAwaken: { id: "dafengge", name: "大风歌 · 赏功", cd: 6, desc: "6回合冷却：全朝大臣忠诚+15、兵源+4000、皇威+20" },
+      skills: [
+        sk("约法三章", "新占城池治安立稳，叛乱抑制+16%、民心每月+1", { rebelCut: 0.16, popularity: 0.04 }),
+        sk("知人善任", "在朝名臣忠诚+10、近臣转化提速", { loyaltyBonus: 10, examMoral: 8 }),
+        sk("休养生息", "田赋+8%、粮产+12%", { tax: 0.08, grain: 0.12 }),
+        sk("斩蛇起义", "募兵费用-20%", { recruitCut: 0.2 })
+      ],
+      quests: [
+        q("还定三秦", "胜仗 ≥ 2", "wins", 2, { manpower: 2500, prestige: 20 }),
+        q("约法三章", "民心 ≥ 75", "popularity", 75, { silver: 12e4, mandate: 4 })
+      ],
+      awakenings: [
+        aw("大风起兮", "胜仗 ≥ 3 或 治下 ≥ 40 城：解锁主动技【大风歌·赏功】", [["wins", 3], ["cities", 40]], { combat: 0.1, apBonus: 1 }, "dafengge")
+      ]
+    },
+    emp_liuxiu: {
+      activeAwaken: { id: "yuntai", name: "云台封功", cd: 5, desc: "5回合冷却：为在朝核心大臣全属性+5并提升忠诚+15，皇威+15" },
+      skills: [
+        sk("云台二十八将", "名臣忠诚+10，全军战力+8%", { loyaltyBonus: 10, combat: 0.08 }),
+        sk("昆阳天陨", "以少胜多，战斗掷骰+2、士气+8", { diceBonus: 2, morale: 8 }),
+        sk("度田柔道", "田赋+10%、民心每月+1", { tax: 0.1, popularity: 0.03 }),
+        sk("中兴光武", "圣躬健康每月+2", { grain: 0.06 })
+      ],
+      quests: [
+        q("昆阳大捷", "胜仗 ≥ 2", "wins", 2, { prestige: 25, manpower: 2500 }),
+        q("光武度田", "民心 ≥ 76", "popularity", 76, { silver: 15e4 })
+      ],
+      awakenings: [
+        aw("光武中兴", "治下 ≥ 42 城 或 胜仗 ≥ 4：解锁主动技【云台封功】+ 诏令+1", [["cities", 42], ["wins", 4]], { combat: 0.1, tax: 0.1, apBonus: 1 }, "yuntai")
+      ]
+    },
+    emp_zhaokuangyin: {
+      activeSkill: { id: "fengzhuang", name: "封桩库 · 固边", cd: 5, desc: "5回合冷却：耗银5万，提升民心+6、皇威+15、全国城防稳固" },
+      activeAwaken: { id: "jianlong", name: "建隆盛世 · 释权", cd: 6, desc: "6回合冷却：国库生息入银25万，全朝大臣野心-15、忠诚+12" },
+      skills: [
+        sk("杯酒释兵权", "叛乱抑制+18%、在朝大臣野心稳降", { rebelCut: 0.18, loyaltyBonus: 8 }),
+        sk("重文抑武", "商税+15%、科举名臣率+12", { trade: 0.15, examMoral: 12 }),
+        sk("封桩库储", "主动技：调拨封桩库固边安民，田赋+8%", { tax: 0.08 }),
+        sk("陈桥定鼎", "城防+14%", { wallBonus: 0.14 })
+      ],
+      quests: [
+        q("杯酒释权", "中央官职任命 ≥ 5", "offices", 5, { mandate: 4, silver: 12e4 }),
+        q("封桩富国", "国库白银 ≥ 90万", "silver", 9e5, { prestige: 25 })
+      ],
+      awakenings: [
+        aw("建隆盛世", "国库 ≥ 100万 或 治下 ≥ 38 城：解锁主动技【建隆盛世·释权】", [["silver", 1e6], ["cities", 38]], { trade: 0.15, tax: 0.1 }, "jianlong")
+      ]
+    },
+    emp_xuanye: {
+      activeAwaken: { id: "qiansou", name: "千叟宴", cd: 6, desc: "6回合冷却：民心+10、圣寿上限+4岁、全朝大臣忠诚+12、皇威+15" },
+      skills: [
+        sk("康熙字典", "科举+12、文学与科技稳增", { examMoral: 12 }),
+        sk("平定三藩", "叛乱抑制+18%、攻城+10%", { rebelCut: 0.18, siegeBonus: 0.1 }),
+        sk("永不加赋", "民心每月+2、粮产+10%", { grain: 0.1, popularity: 0.04 }),
+        sk("西学东渐", "火器+16%、建造减时18%", { firePow: 0.16, buildRed: 0.18 })
+      ],
+      quests: [
+        q("三藩平定", "胜仗 ≥ 2", "wins", 2, { prestige: 25, silver: 15e4 }),
+        q("永不加赋", "民心 ≥ 78", "popularity", 78, { mandate: 5 })
+      ],
+      awakenings: [
+        aw("康乾初熙", "治下 ≥ 45 城 或 胜仗 ≥ 4：解锁主动技【千叟宴】+ 诏令+1", [["cities", 45], ["wins", 4]], { tax: 0.1, firePow: 0.14, apBonus: 1 }, "qiansou")
+      ]
+    },
+    emp_temujin: {
+      activeAwaken: { id: "kurultai", name: "忽里勒台大会", cd: 6, desc: "6回合冷却：全军士气拉满、兵源暴涨+5000、白银+15万" },
+      skills: [
+        sk("草原天骄", "精骑+22%、战后缴获丰厚", { cavPow: 0.22, combat: 0.1 }),
+        sk("以战养战", "攻城掠地得军资，选秀更易出成年名妃", { siegeBonus: 0.1 }),
+        sk("千户军制", "出兵提速、募兵费-20%", { recruitCut: 0.2, morale: 8 }),
+        sk("苍狼白鹿", "战斗掷骰+2", { diceBonus: 2 })
+      ],
+      quests: [
+        q("漠北称汗", "胜仗 ≥ 2", "wins", 2, { manpower: 3500, prestige: 25 }),
+        q("铁骑西征", "治下城池 ≥ 40", "cities", 40, { silver: 18e4 })
+      ],
+      awakenings: [
+        aw("一代天骄", "胜仗 ≥ 5 或 治下 ≥ 45 城：解锁【怯薛军】+ 主动技【忽里勒台大会】", [["wins", 5], ["cities", 45]], { cavPow: 0.22, combat: 0.12 }, "qiexue")
+      ]
+    },
+    emp_hongli: {
+      activeAwaken: { id: "nanxun", name: "六下江南 · 盛典", cd: 6, desc: "6回合冷却：商税入银22万、民心+6、并触发1次名妃选秀补录" },
+      skills: [
+        sk("十全武功", "全军战力+10%、火器+12%", { combat: 0.1, firePow: 0.12 }),
+        sk("四库全书", "科举+12、文学每月+3", { examMoral: 12 }),
+        sk("康乾盛世", "商税+14%、田赋+10%", { trade: 0.14, tax: 0.1 }),
+        sk("江南巡游", "微服巡游与商贸收益提升", { popularity: 0.03 })
+      ],
+      quests: [
+        q("四库修书", "文学 ≥ 360", "intel", 360, { mandate: 4, silver: 15e4 }),
+        q("十全武功", "胜仗 ≥ 3", "wins", 3, { prestige: 30 })
+      ],
+      awakenings: [
+        aw("十全老人", "国库 ≥ 100万 或 胜仗 ≥ 4：解锁主动技【六下江南·盛典】", [["silver", 1e6], ["wins", 4]], { trade: 0.14, apBonus: 1 }, "nanxun")
+      ]
+    },
+    emp_yangguang: {
+      activeAwaken: { id: "yunhe", name: "大运河通航", cd: 6, desc: "6回合冷却：南北漕运贯通，入银20万、粮25万，并额外触发1次选秀" },
+      skills: [
+        sk("开凿运河", "建造工期-30%、商税+14%", { buildRed: 0.3, trade: 0.14 }),
+        sk("首创科举", "科举名臣率+14", { examMoral: 14 }),
+        sk("龙舟巡幸", "微服巡游收益与名妃奇遇率大幅提升", { popularity: 0.02 }),
+        sk("好大喜功", "攻城+10%，但军费略增", { siegeBonus: 0.1 })
+      ],
+      quests: [
+        q("大运河成", "完成工程 ≥ 2", "built", 2, { silver: 16e4, grain: 16e4 }),
+        q("进士科立", "中央官职任命 ≥ 5", "offices", 5, { mandate: 4 })
+      ],
+      awakenings: [
+        aw("大业盛景", "完成工程 ≥ 3 或 国库 ≥ 80万：解锁主动技【大运河通航】", [["built", 3], ["silver", 8e5]], { trade: 0.16, buildRed: 0.2 }, "yunhe")
+      ]
+    },
+    emp_lilongji: {
+      activeAwaken: { id: "kaiyuan", name: "开元梨园盛典", cd: 6, desc: "6回合冷却：入银22万、民心+8、后宫全体宠爱+8、全朝忠诚+8" },
+      skills: [
+        sk("开元盛世", "商税+15%、田赋+10%", { trade: 0.15, tax: 0.1 }),
+        sk("姚宋贤相", "科举+10、在朝大臣忠诚+8", { examMoral: 10, loyaltyBonus: 8 }),
+        sk("梨园雅乐", "后宫和谐、圣躬快乐稳增", { popularity: 0.03 }),
+        sk("府兵改募", "募兵费-16%、精骑+10%", { recruitCut: 0.16, cavPow: 0.1 })
+      ],
+      quests: [
+        q("开元之治", "国库白银 ≥ 85万", "silver", 85e4, { mandate: 4, prestige: 20 }),
+        q("万国衣冠", "民心 ≥ 76", "popularity", 76, { silver: 15e4 })
+      ],
+      awakenings: [
+        aw("开元天宝", "国库 ≥ 95万 或 民心 ≥ 80：解锁主动技【开元梨园盛典】+ 诏令+1", [["silver", 95e4], ["popularity", 80]], { trade: 0.16, apBonus: 1 }, "kaiyuan")
+      ]
+    },
+    emp_shu_liubei: {
+      activeAwaken: { id: "taoyuan", name: "仁德感召 · 兴汉", cd: 5, desc: "5回合冷却：民心+8、全朝忠诚+15、兵源+3000，并有概率感召名臣来投" },
+      skills: [
+        sk("仁德昭烈", "民心每月+2、叛乱抑制+16%", { popularity: 0.05, rebelCut: 0.16 }),
+        sk("三顾茅庐", "科举名臣率+12、在朝名臣忠诚+10", { examMoral: 12, loyaltyBonus: 10 }),
+        sk("桃园结义", "红名近臣战力与忠诚额外增益", { morale: 10 }),
+        sk("白毦精兵", "全军战力+10%、守城+10%", { combat: 0.1, wallBonus: 0.1 })
+      ],
+      quests: [
+        q("仁德归心", "民心 ≥ 78", "popularity", 78, { manpower: 3e3, mandate: 4 }),
+        q("北伐兴汉", "胜仗 ≥ 2", "wins", 2, { prestige: 25, silver: 14e4 })
+      ],
+      awakenings: [
+        aw("昭烈兴汉", "民心 ≥ 80 或 胜仗 ≥ 3：解锁主动技【仁德感召·兴汉】", [["popularity", 80], ["wins", 3]], { morale: 12, combat: 0.1, apBonus: 1 }, "taoyuan")
+      ]
+    },
+    emp_houzhou_chai: {
+      activeAwaken: { id: "xiande", name: "显德革新 · 伐辽", cd: 5, desc: "5回合冷却：毁佛铸钱入银20万、全军士气+15、兵源+3000" },
+      skills: [
+        sk("显德新政", "田赋+10%、商税+10%、建造减时15%", { tax: 0.1, trade: 0.1, buildRed: 0.15 }),
+        sk("钧瓷御窑", "每月额外御窑银两收益", { trade: 0.08 }),
+        sk("十年拓土", "全军战力+12%、攻城+10%", { combat: 0.12, siegeBonus: 0.1 }),
+        sk("整军经武", "军费-14%、士气+8", { upkeepCut: 0.14, morale: 8 })
+      ],
+      quests: [
+        q("显德中兴", "国库白银 ≥ 70万", "silver", 7e5, { mandate: 4 }),
+        q("三关收复", "胜仗 ≥ 2", "wins", 2, { prestige: 25, manpower: 2500 })
+      ],
+      awakenings: [
+        aw("一代英主", "胜仗 ≥ 3 或 治下 ≥ 38 城：解锁主动技【显德革新·伐辽】", [["wins", 3], ["cities", 38]], { combat: 0.12, apBonus: 1 }, "xiande")
+      ]
+    },
+    emp_jin_shizong: {
+      activeAwaken: { id: "dading", name: "大定安民诏", cd: 5, desc: "5回合冷却：粮草+20万、民心+8、圣躬健康+10、皇威+15" },
+      skills: [
+        sk("大定之治", "粮产+12%、田赋+10%、民心每月+1", { grain: 0.12, tax: 0.1, popularity: 0.04 }),
+        sk("小尧舜", "道德每月+3、叛乱抑制+16%", { rebelCut: 0.16 }),
+        sk("猛安谋克", "精骑+14%、战力+8%", { cavPow: 0.14, combat: 0.08 }),
+        sk("清简省刑", "在朝大臣忠诚+8", { loyaltyBonus: 8 })
+      ],
+      quests: [
+        q("大定丰年", "粮草 ≥ 60万", "grain", 6e5, { silver: 12e4, popularity: 4 }),
+        q("南北休兵", "民心 ≥ 78", "popularity", 78, { mandate: 5 })
+      ],
+      awakenings: [
+        aw("大定盛世", "民心 ≥ 80 或 粮草 ≥ 80万：解锁主动技【大定安民诏】", [["popularity", 80], ["grain", 8e5]], { grain: 0.15, tax: 0.1 }, "dading")
+      ]
+    }
+  };
+  function ensureV65(g) {
+    if (!g) return null;
+    if (!g.v65) {
+      g.v65 = {
+        hexagrams: [],
+        hexTurn: 0,
+        jiuzhouBuffs: [],
+        jiuzhouTurn: 0,
+        empActTurn: {},
+        beijiuTurn: 0,
+        fiefs: [],
+        qunfangTurn: 0,
+        swapTurn: 0,
+        kilnTurn: 0,
+        wuhouTurn: 0,
+        innerSagePct: 0,
+        awakeningNotified: {},
+        pendingAwakenPopup: null
+      };
+    }
+    const S = g.v65;
+    if (!Array.isArray(S.hexagrams)) S.hexagrams = [];
+    if (!Array.isArray(S.jiuzhouBuffs)) S.jiuzhouBuffs = [];
+    if (!Array.isArray(S.fiefs)) S.fiefs = [];
+    if (!S.empActTurn) S.empActTurn = {};
+    if (!S.awakeningNotified) S.awakeningNotified = {};
+    return S;
+  }
+  function hasMandate(g, id) {
+    return !!(g && g.v60 && Array.isArray(g.v60.mandates) && g.v60.mandates.indexOf(id) >= 0);
+  }
+  function isAwakenedV65(g, keyOrName) {
+    const api = v60();
+    if (!g || !g.v60 || !g.v60.awakened) return false;
+    if (g.v60.awakened[keyOrName]) return true;
+    if (api) {
+      const prof = api.profile(g.emperorId);
+      if (prof && Array.isArray(prof.awakenings)) {
+        return prof.awakenings.some((aa) => (aa.name === keyOrName || aa.id === keyOrName) && g.v60.awakened[aa.id]);
+      }
+    }
+    return false;
+  }
+  function getStatCapV65(g) {
+    let cap = 1e3;
+    if (!g) return cap;
+    if (hasMandate(g, "tm_hulang")) cap += 400;
+    if (hasMandate(g, "tm_jishianmin")) cap += 500;
+    if (g.emperorId === "emp_lishimin") cap += 500;
+    if (isAwakenedV65(g, "天可汗")) cap += 500;
+    return cap;
+  }
+  function getLifespanCapV65(g) {
+    let cap = 62;
+    if (!g) return cap;
+    if (hasMandate(g, "tm_hulang")) cap += 20;
+    if (hasMandate(g, "tm_renfengnianshou")) cap += 10;
+    if (g.v65 && g.v65.extraLifespanYears) cap += g.v65.extraLifespanYears;
+    if (g.emperorLifespan) cap += Math.floor(g.emperorLifespan / 12);
+    return cap;
+  }
+  function syncV60Registry() {
+    const api = v60();
+    if (!api) return;
+    if (typeof api.replaceMandates === "function") api.replaceMandates(MANDATES_V65);
+    if (typeof api.replaceBespoke === "function") api.replaceBespoke(BESPOKE_V65);
+  }
+  syncV60Registry();
+  function getReadyAwakenings(g) {
+    const api = v60();
+    if (!g || !api) return [];
+    const S60 = api.ensure(g);
+    const prof = api.profile(g.emperorId);
+    if (!prof || !Array.isArray(prof.awakenings)) return [];
+    return prof.awakenings.filter((aa) => {
+      if (S60.awakened && S60.awakened[aa.id]) return false;
+      return Array.isArray(aa.conds) && aa.conds.some((c) => api.condMet(g, S60, c));
+    });
+  }
+  function getReadyQuests(g) {
+    const api = v60();
+    if (!g || !api) return [];
+    const S60 = api.ensure(g);
+    const prof = api.profile(g.emperorId);
+    if (!prof || !Array.isArray(prof.quests)) return [];
+    return prof.quests.filter((qq) => {
+      if (S60.claimed && S60.claimed[qq.id]) return false;
+      return api.metricValue(g, S60, qq.metric, qq.target) >= qq.target;
+    });
+  }
+  function checkAwakeningNotify(g) {
+    if (!g) return;
+    const S = ensureV65(g);
+    const ready = getReadyAwakenings(g);
+    for (const aa of ready) {
+      if (!S.awakeningNotified[aa.id]) {
+        S.awakeningNotified[aa.id] = true;
+        S.pendingAwakenPopup = {
+          id: aa.id,
+          name: aa.name,
+          desc: aa.desc,
+          empName: g.emperorName || "陛下"
+        };
+        log(g, "✨ 历史觉醒【" + aa.name + "】条件已达成！可立即觉醒开启专属质变机制。");
+        break;
+      }
+    }
+  }
+  function activateJiuzhouBuff(g, buffId) {
+    const S = ensureV65(g);
+    if (!isAwakenedV65(g, "千古一帝")) return { ok: false, msg: "需先觉醒【千古一帝】" };
+    const t = turnOf(g);
+    if (S.jiuzhouTurn && t - S.jiuzhouTurn < 6) return { ok: false, msg: "九州合策冷却中（余 " + (6 - (t - S.jiuzhouTurn)) + " 回合）" };
+    const b = JIUZHOU_BUFFS.find((x) => x.id === buffId);
+    if (!b) return { ok: false, msg: "未找到该九州合策" };
+    if (S.jiuzhouBuffs.indexOf(buffId) >= 0) return { ok: false, msg: "【" + b.name + "】已在生效中" };
+    if (S.jiuzhouBuffs.length >= 3) S.jiuzhouBuffs.shift();
+    S.jiuzhouBuffs.push(buffId);
+    S.jiuzhouTurn = t;
+    g.mandate = clampN(num(g.mandate, 50) + 3, 0, 100);
+    log(g, "千古一帝·九州合策激活【" + b.name + "】（当前 " + S.jiuzhouBuffs.length + "/3 层）");
+    return { ok: true, msg: "✨ 九州合策激活【" + b.name + "】：" + b.desc };
+  }
+  function activateHexagram(g, hexId) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_feixiong")) return { ok: false, msg: "未装备天命《飞熊入梦》" };
+    const h = HEXAGRAMS.find((x) => x.id === hexId);
+    if (!h) return { ok: false, msg: "未找到卦象" };
+    if (S.hexagrams.indexOf(hexId) >= 0) return { ok: false, msg: "【" + h.name + "】已刻入卦阵" };
+    if (S.hexagrams.length >= 3) S.hexagrams.shift();
+    S.hexagrams.push(hexId);
+    if (h.statMonthly && g.stats) {
+      const cap = getStatCapV65(g);
+      ["intel", "war", "talent", "moral", "stamina", "charm"].forEach((k) => {
+        if (typeof g.stats[k] === "number") g.stats[k] = Math.min(cap, g.stats[k] + h.statMonthly);
+      });
+    }
+    if (h.techMonthly) {
+      if (g.v63 && typeof g.v63.techPoints === "number") g.v63.techPoints += h.techMonthly;
+      else g.techPoints = num(g.techPoints, 0) + h.techMonthly;
+    }
+    log(g, "飞熊入梦·演易卜得【" + h.name + "】（当前叠加 " + S.hexagrams.length + "/3 卦）");
+    return { ok: true, msg: "☯ 演易成卦【" + h.name + "】：" + h.desc };
+  }
+  function feixiongSeekTalent(g) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_feixiong")) return { ok: false, msg: "未装备天命《飞熊入梦》" };
+    const t = turnOf(g);
+    if (S.hexTurn && t - S.hexTurn < 3) return { ok: false, msg: "观天求贤冷却中（余 " + (3 - (t - S.hexTurn)) + " 回合）" };
+    S.hexTurn = t;
+    const exist = new Set((g.ministers || []).map((m) => m.id));
+    const pool = (typeof MINISTERS_DB !== "undefined" ? MINISTERS_DB : []).filter((r) => !exist.has(r[0]));
+    if (pool.length && Math.random() < 0.65) {
+      const row = pick(pool);
+      const m = makeMinisterInstance(row, false);
+      m.loyalty = 95;
+      g.ministers.unshift(m);
+      log(g, "飞熊入梦·观天求贤：得见大贤【" + m.name + "】来投！");
+      return { ok: true, msg: "🌟 渭水飞熊显兆！名臣【" + m.name + "】慕名出山入朝！" };
+    }
+    g.prestige = clampN(num(g.prestige, 50) + 6, 0, 200);
+    return { ok: true, msg: "☁ 观天求贤：暂未遇隐世大贤，但礼贤美名远播（皇威+6）" };
+  }
+  function beijiuConvertMinister(g, minId) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_beijiu") && g.emperorId !== "emp_zhaokuangyin") return { ok: false, msg: "未装备天命《杯酒释兵权》" };
+    const t = turnOf(g);
+    if (S.beijiuTurn && t - S.beijiuTurn < 2) return { ok: false, msg: "杯酒点化冷却中（余 " + (2 - (t - S.beijiuTurn)) + " 回合）" };
+    const m = (g.ministers || []).find((x) => x.id === minId);
+    if (!m) return { ok: false, msg: "未找到该大臣" };
+    if (m.isCloseMinister) return { ok: false, msg: "【" + m.name + "】已是红名近臣" };
+    m.isCloseMinister = true;
+    m.loyalty = 100;
+    m.intimacy = 100;
+    m.amb = Math.max(0, num(m.amb, 20) - 35);
+    m.corrupt = false;
+    S.beijiuTurn = t;
+    log(g, "杯酒释兵权：点化【" + m.name + "】为红名近臣（忠诚100、野心骤降）！");
+    return { ok: true, msg: "🍷 杯酒点化成功！【" + m.name + "】已晋升为红名近臣，忠诚拉满100！" };
+  }
+  function enfeoffCloseMinister(g, minId) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_zhuhoufenfeng")) return { ok: false, msg: "未装备天命《诸侯分封》" };
+    const m = (g.ministers || []).find((x) => x.id === minId);
+    if (!m) return { ok: false, msg: "未找到该大臣" };
+    if (!m.isCloseMinister) return { ok: false, msg: "仅红名近臣可分封为诸侯（可先用杯酒释兵权点化）" };
+    if (S.fiefs.some((f) => f.ministerId === minId)) return { ok: false, msg: "【" + m.name + "】已受封诸侯" };
+    const titles = ["秦", "晋", "齐", "楚", "燕", "赵", "魏", "吴", "蜀", "鲁", "韩", "宋"];
+    const fTitle = titles[S.fiefs.length % titles.length] + "国公";
+    S.fiefs.push({ ministerId: m.id, name: m.name, title: fTitle, createdTurn: turnOf(g), tributeCount: 0 });
+    m.loyalty = 100;
+    g.prestige = clampN(num(g.prestige, 50) + 10, 0, 200);
+    g.silver = num(g.silver, 0) + 8e4;
+    g.grain = num(g.grain, 0) + 6e4;
+    log(g, "诸侯分封：敕封近臣【" + m.name + "】为" + fTitle + "，谢恩纳贡银8万、粮6万！");
+    return { ok: true, msg: "🏯 分封【" + m.name + "】为" + fTitle + "！已收到开国贡礼银8万两、粮6万石，此后每季自动纳贡！" };
+  }
+  function demandFiefTribute(g, minId) {
+    const S = ensureV65(g);
+    const f = S.fiefs.find((x) => x.ministerId === minId);
+    if (!f) return { ok: false, msg: "未找到该诸侯国" };
+    const t = turnOf(g);
+    if (f.lastDemandTurn && t - f.lastDemandTurn < 3) return { ok: false, msg: "本诸侯近期已纳贡，请 3 回合后再索要" };
+    f.lastDemandTurn = t;
+    f.tributeCount = num(f.tributeCount, 0) + 1;
+    g.silver = num(g.silver, 0) + 12e4;
+    g.grain = num(g.grain, 0) + 1e5;
+    log(g, "向诸侯【" + f.title + "·" + f.name + "】征调岁贡：入银12万、粮10万。");
+    return { ok: true, msg: "💰 " + f.title + "（" + f.name + "）奉诏进贡银12万两、粮10万石！" };
+  }
+  function annexFief(g, minId) {
+    const S = ensureV65(g);
+    const idx = S.fiefs.findIndex((x) => x.ministerId === minId);
+    if (idx < 0) return { ok: false, msg: "未找到该诸侯国" };
+    const f = S.fiefs.splice(idx, 1)[0];
+    g.silver = num(g.silver, 0) + 25e4;
+    g.grain = num(g.grain, 0) + 2e5;
+    g.manpower = num(g.manpower, 0) + 3e3;
+    log(g, "削藩收回诸侯【" + f.title + "·" + f.name + "】封地，并入国库银25万、粮20万、兵源3000！");
+    return { ok: true, msg: "⚔️ 已收回" + f.title + "封地！充盈国库银25万两、粮20万石、兵源3000！" };
+  }
+  function qunfangFeast(g) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_ziqing")) return { ok: false, msg: "未装备天命《恣情天子》" };
+    const t = turnOf(g);
+    if (S.qunfangTurn === t) return { ok: false, msg: "本月已设【群芳同宴】，下月可再宴" };
+    const eligible = (g.harem || []).filter((c) => c && c.rank !== "冷宫" && (c.age == null || c.age >= 18));
+    if (!eligible.length) return { ok: false, msg: "后宫暂无可赴宴的成年佳丽" };
+    S.qunfangTurn = t;
+    const targets = eligible.slice(0, 4);
+    let pregName = "";
+    targets.forEach((c) => {
+      c.affection = clampN(num(c.affection, 50) + 12, 0, 100);
+      if (!c.pregnant && !pregName && Math.random() < 0.35) {
+        c.pregnant = 1;
+        pregName = c.name;
+      }
+    });
+    g.emperorMood = clampN(num(g.emperorMood, 70) + 15, 0, 100);
+    const names = targets.map((c) => c.name).join("、");
+    log(g, "恣情天子·群芳同宴：与【" + names + "】共宴，全体宠爱+12！" + (pregName ? "【" + pregName + "】喜诊有孕！" : ""));
+    return { ok: true, msg: "🌸 群芳同宴大悦！与 " + names + " 共饮欢宴，全体宠爱 +12！" + (pregName ? " 🎉 " + pregName + " 喜传有孕！" : "") };
+  }
+  function kilnGiftMinister(g, minId) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_juncichaiyao")) return { ok: false, msg: "未装备天命《钧瓷柴窑》" };
+    const t = turnOf(g);
+    if (S.kilnTurn === t) return { ok: false, msg: "本月御窑珍瓷已赏赐，下月再出窑" };
+    const m = (g.ministers || []).find((x) => x.id === minId);
+    if (!m) return { ok: false, msg: "未找到该大臣" };
+    S.kilnTurn = t;
+    m.intimacy = clampN(num(m.intimacy, 50) + 22, 0, 100);
+    m.loyalty = clampN(num(m.loyalty, 60) + 12, 0, 100);
+    if (m.intimacy >= 80 && !m.isCloseMinister) m.isCloseMinister = true;
+    return { ok: true, msg: "🏺 赏赐御窑珍宝予【" + m.name + "】，亲密+22、忠诚+12" + (m.isCloseMinister ? "，已成红名近臣！" : "！") };
+  }
+  function wuhouBalanceCourt(g) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_wuhoufuzheng")) return { ok: false, msg: "未装备天命《武侯辅政》" };
+    const t = turnOf(g);
+    if (S.wuhouTurn && t - S.wuhouTurn < 3) return { ok: false, msg: "调和朝局冷却中（余 " + (3 - (t - S.wuhouTurn)) + " 回合）" };
+    S.wuhouTurn = t;
+    if (g.v64) {
+      g.v64.power = Math.max(0, num(g.v64.power, 0) - 20);
+      g.v64.eunuch = Math.max(0, num(g.v64.eunuch, 0) - 20);
+      if (g.v64.cabinet) g.v64.cabinet.points = Math.min(1e3, num(g.v64.cabinet.points, 0) + 80);
+    }
+    (g.ministers || []).forEach((m) => {
+      m.loyalty = clampN(num(m.loyalty, 60) + 8, 0, 100);
+    });
+    return { ok: true, msg: "⚖️ 武侯辅政·调和朝局：首辅权欲-20、司礼监权势-20、内阁奏章+80、百官忠诚+8！" };
+  }
+  function swapActiveMandate(g, oldId, newId) {
+    const S = ensureV65(g);
+    if (!hasMandate(g, "tm_mingshugengdie")) return { ok: false, msg: "未装备天命《命数更迭》" };
+    const t = turnOf(g);
+    if (S.swapTurn && t - S.swapTurn < 6) return { ok: false, msg: "命数更迭冷却中（余 " + (6 - (t - S.swapTurn)) + " 回合）" };
+    if (oldId === "tm_mingshugengdie") return { ok: false, msg: "不可替换《命数更迭》自身" };
+    const arr = g.v60 && g.v60.mandates || [];
+    const idx = arr.indexOf(oldId);
+    if (idx < 0) return { ok: false, msg: "未找到待替换天命" };
+    if (arr.indexOf(newId) >= 0) return { ok: false, msg: "目标天命已在生效中" };
+    const nm = MANDATES_V65.find((x) => x.id === newId);
+    if (!nm) return { ok: false, msg: "未找到目标天命" };
+    arr[idx] = newId;
+    S.swapTurn = t;
+    g.prestige = Math.max(0, num(g.prestige, 50) - 10);
+    log(g, "命数更迭：切换天命为《" + nm.name + "》！");
+    return { ok: true, msg: "🔄 命数更迭成功！已切换为《" + nm.name + "》（皇威-10）" };
+  }
+  function runEmperorActiveSkill(g, actId, targetId) {
+    const S = ensureV65(g);
+    const t = turnOf(g);
+    const last = S.empActTurn[actId] || 0;
+    const cd = actId === "lingyange" ? 4 : actId === "beifa" || actId === "daminglv" || actId === "wuzibei" || actId === "qiuxian" || actId === "yuntai" || actId === "fengzhuang" || actId === "taoyuan" || actId === "xiande" || actId === "dading" ? 5 : 6;
+    if (last && t - last < cd) return { ok: false, msg: "秘技冷却中（余 " + (cd - (t - last)) + " 回合）" };
+    if (actId === "lingyange") {
+      const m = (g.ministers || []).find((x) => x.id === targetId) || (g.ministers || []).find((x) => !x.isCloseMinister);
+      if (!m) return { ok: false, msg: "暂无可点化大臣" };
+      ["cmd", "war", "adm", "sch", "tech"].forEach((k) => {
+        m[k] = Math.min(100, num(m[k], 60) + 10);
+      });
+      m.isCloseMinister = true;
+      m.loyalty = 100;
+      m.intimacy = 100;
+      S.empActTurn[actId] = t;
+      log(g, "凌烟阁点将：【" + m.name + "】画像凌烟阁，全属性+10并成红名近臣！");
+      return { ok: true, msg: "🏛️ 【" + m.name + "】名列凌烟阁！全属性+10并成为红名近臣！" };
+    }
+    if (actId === "tiankehan") {
+      g.silver = num(g.silver, 0) + 2e5;
+      g.grain = num(g.grain, 0) + 2e5;
+      g.prestige = clampN(num(g.prestige, 50) + 20, 0, 200);
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "🐎 天可汗会盟：四夷奉贡白银20万、粮草20万、皇威+20！" };
+    }
+    if (actId === "beifa") {
+      if (num(g.silver, 0) < 3e4) return { ok: false, msg: "国库不足 3 万两" };
+      g.silver -= 3e4;
+      g.manpower = num(g.manpower, 0) + 3e3;
+      (g.armies || []).forEach((a) => {
+        a.morale = 100;
+      });
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "⚔️ 北伐犒军：耗银3万，全军士气拉满100、兵源+3000！" };
+    }
+    if (actId === "daminglv") {
+      (g.ministers || []).forEach((m) => {
+        m.moral = Math.min(100, num(m.moral, 50) + 10);
+        m.corrupt = false;
+        m.embezzled = 0;
+      });
+      g.prestige = clampN(num(g.prestige, 50) + 15, 0, 200);
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "⚖️ 颁行大明律令：全朝官员道德+10、清除贪腐、皇威+15！" };
+    }
+    if (actId === "xiyang") {
+      g.silver = num(g.silver, 0) + 25e4;
+      g.prestige = clampN(num(g.prestige, 50) + 18, 0, 200);
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "⛵ 七下西洋归来：载回白银25万两、皇威+18！" };
+    }
+    if (actId === "wuzibei" || actId === "qiuxian") {
+      const exist = new Set((g.ministers || []).map((m) => m.id));
+      const pool = (typeof MINISTERS_DB !== "undefined" ? MINISTERS_DB : []).filter((r) => !exist.has(r[0]));
+      let recruited = "";
+      if (pool.length) {
+        const row = pick(pool);
+        const m = makeMinisterInstance(row, false);
+        m.loyalty = 92;
+        g.ministers.unshift(m);
+        recruited = m.name;
+      }
+      if (actId === "wuzibei") (g.ministers || []).forEach((m) => {
+        m.loyalty = clampN(num(m.loyalty, 60) + 15, 0, 100);
+      });
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: (actId === "wuzibei" ? "📜 无字碑诏：全朝忠诚+15，" : "📜 求贤令发：") + (recruited ? "招得历史名臣【" + recruited + "】入朝！" : "贤名远播！") };
+    }
+    if (actId === "duangexing" || actId === "dafengge" || actId === "kurultai" || actId === "xiande") {
+      g.manpower = num(g.manpower, 0) + (actId === "kurultai" ? 5e3 : 3500);
+      if (actId === "kurultai" || actId === "xiande") g.silver = num(g.silver, 0) + 18e4;
+      (g.ministers || []).forEach((m) => {
+        m.loyalty = clampN(num(m.loyalty, 60) + 12, 0, 100);
+      });
+      (g.armies || []).forEach((a) => {
+        a.morale = 100;
+      });
+      g.prestige = clampN(num(g.prestige, 50) + 15, 0, 200);
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "🔥 帝王秘技施展成功！全军士气拉满、兵源大增、百官归心！" };
+    }
+    if (actId === "qiansou") {
+      g.popularity = clampN(num(g.popularity, 60) + 10, 0, 100);
+      S.extraLifespanYears = num(S.extraLifespanYears, 0) + 4;
+      (g.ministers || []).forEach((m) => {
+        m.loyalty = clampN(num(m.loyalty, 60) + 12, 0, 100);
+      });
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "🏮 千叟宴大典：民心+10、圣寿上限+4岁、全朝忠诚+12！" };
+    }
+    if (actId === "nanxun" || actId === "yunhe" || actId === "kaiyuan") {
+      g.silver = num(g.silver, 0) + 22e4;
+      g.popularity = clampN(num(g.popularity, 60) + 6, 0, 100);
+      if (typeof refillShowgirlsV49 === "function") refillShowgirlsV49(g, 3);
+      if (actId === "kaiyuan") (g.harem || []).forEach((c) => {
+        c.affection = clampN(num(c.affection, 50) + 8, 0, 100);
+      });
+      S.empActTurn[actId] = t;
+      return { ok: true, msg: "🎉 盛典敕令生效！国库+22万、民心+6、储秀阁名妃充实！" };
+    }
+    g.silver = num(g.silver, 0) + 12e4;
+    g.popularity = clampN(num(g.popularity, 60) + 5, 0, 100);
+    g.prestige = clampN(num(g.prestige, 50) + 10, 0, 200);
+    S.empActTurn[actId] = t;
+    return { ok: true, msg: "📜 颁行本朝专属诏令：国库+12万、民心+5、皇威+10！" };
+  }
+  if (typeof refillShowgirlsV49 === "function") {
+    const _origRefill = refillShowgirlsV49;
+    refillShowgirlsV49 = function(g, count) {
+      const mult = hasMandate(g, "tm_tianfei") ? 2 : 1;
+      const targetCount = Math.max(1, (count || 4) * mult);
+      if (hasMandate(g, "tm_yizhan") && typeof CONSORTS_DB !== "undefined") {
+        if (!Array.isArray(g.showgirls)) g.showgirls = [];
+        const inHarem = new Set((g.harem || []).map((c) => c.id));
+        const inShow = new Set(g.showgirls.map((s) => s.id));
+        const pool = CONSORTS_DB.filter((c) => !inHarem.has(c.id) && !inShow.has(c.id) && (c.age == null || c.age >= 18));
+        let added = 0;
+        const maxCap = hasMandate(g, "tm_tianfei") ? 14 : 8;
+        while (added < targetCount && g.showgirls.length < maxCap && pool.length) {
+          const idx = Math.floor(Math.random() * pool.length);
+          const base = pool.splice(idx, 1)[0];
+          const sg = typeof makeShowgirlV49 === "function" ? makeShowgirlV49(g, base) : { ...base, isFamous: true };
+          sg.isFamous = true;
+          g.showgirls.unshift(sg);
+          added++;
+        }
+        return added;
+      }
+      return _origRefill(g, targetCount);
+    };
+  }
+  if (typeof playPolicyCard === "function") {
+    const _origPlay65 = playPolicyCard;
+    playPolicyCard = function(g, metaObj, cardId) {
+      const silver0 = g ? num(g.silver, 0) : 0;
+      const res = _origPlay65(g, metaObj, cardId);
+      try {
+        if (g && res && res.ok !== false && hasMandate(g, "tm_wanshiyixi")) {
+          const spent = Math.max(0, silver0 - num(g.silver, 0));
+          const refund = Math.round(spent * 0.2);
+          if (refund > 0) g.silver += refund;
+          if (g.v64 && g.v64.cabinet) {
+            g.v64.cabinet.points = Math.min(1e3, num(g.v64.cabinet.points, 0) + 40);
+          }
+          res.msg = (res.msg || "") + " 《万世一系》触发：返银" + fmtWan(refund) + "、内阁奏章+40！";
+        }
+      } catch (e) {
+        console.error("v65 policy", e);
+      }
+      return res;
+    };
+  }
+  if (typeof getActiveMods === "function") {
+    const _origMods65 = getActiveMods;
+    getActiveMods = function(g, m) {
+      const mods = _origMods65(g, m);
+      try {
+        if (!g) return mods;
+        const S = ensureV65(g);
+        const add = (obj) => {
+          if (!obj) return;
+          Object.keys(obj).forEach((k) => {
+            if (typeof obj[k] === "number") mods[k] = (mods[k] || 0) + obj[k];
+          });
+        };
+        S.jiuzhouBuffs.forEach((id) => {
+          const b = JIUZHOU_BUFFS.find((x) => x.id === id);
+          if (b) add(b.mod);
+        });
+        S.hexagrams.forEach((id) => {
+          const h = HEXAGRAMS.find((x) => x.id === id);
+          if (h) add(h.mod);
+        });
+        if (hasMandate(g, "tm_neishengwaiwang") && S.innerSagePct > 0) {
+          mods.examMoral = (mods.examMoral || 0) + S.innerSagePct;
+        }
+      } catch (e) {
+        console.error("v65 mods", e);
+      }
+      return mods;
+    };
+  }
+  if (typeof createNewGame === "function") {
+    const _origCreate65 = createNewGame;
+    createNewGame = function(setup, m) {
+      const g = _origCreate65(setup, m);
+      try {
+        ensureV65(g);
+        if (g.emperorId === "emp_zhuyuanzhang" && g.v64 && g.v64.cabinet) {
+          g.v64.cabinet.unlocked = true;
+          g.v64.cabinet.unlockBy = "废相建阁（明太祖专属）";
+        }
+        if (hasMandate(g, "tm_yizhan") && typeof refillShowgirlsV49 === "function") {
+          g.showgirls = [];
+          refillShowgirlsV49(g, 4);
+        }
+        checkAwakeningNotify(g);
+      } catch (e) {
+        console.error("v65 createNewGame", e);
+      }
+      return g;
+    };
+  }
+  if (typeof advanceMonth === "function") {
+    const _origAdv65 = advanceMonth;
+    advanceMonth = function(g, m) {
+      const prevWins = g ? num(g.battlesWon, 0) : 0;
+      const res = _origAdv65(g, m);
+      try {
+        if (!g || !res || res.ok === false) return res;
+        const S = ensureV65(g);
+        const cap = getStatCapV65(g);
+        S.hexagrams.forEach((id) => {
+          const h = HEXAGRAMS.find((x) => x.id === id);
+          if (!h) return;
+          if (h.statMonthly && g.stats) {
+            ["intel", "war", "talent", "moral", "stamina", "charm"].forEach((k) => {
+              if (typeof g.stats[k] === "number") g.stats[k] = Math.min(cap, g.stats[k] + h.statMonthly);
+            });
+          }
+          if (h.popMonthly) g.popularity = clampN(num(g.popularity, 60) + h.popMonthly, 0, 100);
+          if (h.techMonthly) {
+            if (g.v63 && typeof g.v63.techPoints === "number") g.v63.techPoints += h.techMonthly;
+            else g.techPoints = num(g.techPoints, 0) + h.techMonthly;
+          }
+          if (h.cabMonthly && g.v64 && g.v64.cabinet) {
+            g.v64.cabinet.points = Math.min(1e3, num(g.v64.cabinet.points, 0) + h.cabMonthly);
+          }
+          if (h.autoClose) {
+            (g.ministers || []).forEach((mm) => {
+              if (!mm.isCloseMinister && num(mm.intimacy, 0) >= 80) mm.isCloseMinister = true;
+            });
+          }
+        });
+        if (hasMandate(g, "tm_neishengwaiwang")) {
+          S.innerSagePct = Math.min(30, num(S.innerSagePct, 0) + 1);
+        }
+        if (hasMandate(g, "tm_danjingjielv")) {
+          (g.ministers || []).forEach((mm) => {
+            if (mm.isCloseMinister) {
+              mm.loyalty = 100;
+              mm.amb = 0;
+              mm.corrupt = false;
+            }
+          });
+        }
+        if (hasMandate(g, "tm_juncichaiyao")) {
+          g.silver = num(g.silver, 0) + 25e3;
+        }
+        if (S.fiefs.length && g.month % 3 === 0) {
+          const tribS = S.fiefs.length * 1e5;
+          const tribG = S.fiefs.length * 8e4;
+          g.silver = num(g.silver, 0) + tribS;
+          g.grain = num(g.grain, 0) + tribG;
+          S.fiefs.forEach((f) => {
+            f.tributeCount = num(f.tributeCount, 0) + 1;
+          });
+          log(g, "诸侯分封季度朝贡：" + S.fiefs.length + " 国共献银 " + fmtWan(tribS) + "、粮 " + fmtWan(tribG) + "！");
+        }
+        if (num(g.battlesWon, 0) > prevWins) {
+          if (hasMandate(g, "tm_yitongliuguo") || g.emperorId === "emp_yingzheng") {
+            const gen = (g.ministers || []).find((mm) => !mm.isCloseMinister);
+            if (gen) {
+              gen.isCloseMinister = true;
+              gen.loyalty = 100;
+              log(g, "一统六国：破敌立功，主将【" + gen.name + "】自动晋升红名近臣！");
+            }
+          }
+          if (hasMandate(g, "tm_guhou") && typeof CONSORTS_DB !== "undefined") {
+            const inH = new Set((g.harem || []).map((c) => c.id));
+            const pool = CONSORTS_DB.filter((c) => !inH.has(c.id) && (c.age == null || c.age >= 18));
+            if (pool.length && Math.random() < 0.6) {
+              const nc = pick(pool);
+              g.harem.push({ ...nc, affection: 68, stage: 1, pregnant: 0, rank: "美人" });
+              log(g, "顾后无虑：克城之后，名门淑女【" + nc.name + "】慕名自愿归附入宫！");
+            }
+          }
+        }
+        if (g.v64) {
+          if (g.emperorId === "emp_wuzhao") {
+            if (g.v64.power > 50) g.v64.power = Math.max(0, g.v64.power - 5);
+            if (g.v64.eunuch > 50) g.v64.eunuch = Math.max(0, g.v64.eunuch - 5);
+          }
+          if (hasMandate(g, "tm_qianguyidi") && g.v64.cabinet) {
+            g.v64.cabinet.points = Math.min(1e3, num(g.v64.cabinet.points, 0) + 25);
+          }
+        }
+        checkAwakeningNotify(g);
+      } catch (e) {
+        console.error("v65 advanceMonth", e);
+      }
+      return res;
+    };
+  }
+  function ensureStyleV65() {
+    if (document.getElementById("v65-style")) return;
+    const st = document.createElement("style");
+    st.id = "v65-style";
+    st.textContent = [
+      ".v65-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff;margin-left:3px;vertical-align:top;}",
+      ".v65-cat-bar{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;}",
+      ".v65-preset-bar{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px;}",
+      ".v65-preset-btn{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid rgba(212,175,55,.55);background:rgba(180,134,28,.12);color:#5a3b08;cursor:pointer;font-weight:700;}",
+      ".v65-src-tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(139,34,24,.12);color:#8b2218;margin-left:4px;font-weight:600;}",
+      ".v65-cat-tag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(30,64,175,.12);color:#1e3a8a;margin-left:3px;font-weight:600;}",
+      ".v65-overlay{position:fixed;inset:0;z-index:9995;background:rgba(10,6,4,.68);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;}",
+      ".v65-sheet{width:min(540px,calc(100vw - 16px));max-height:88vh;overflow-y:auto;background:#fbf4e3;color:#2c1d10;border:2px solid #c99a3a;border-radius:12px;padding:10px 12px;box-sizing:border-box;box-shadow:0 12px 36px rgba(0,0,0,.45);}",
+      ".v65-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(180,134,28,.35);padding-bottom:6px;margin-bottom:8px;}",
+      ".v65-title{font-size:15px;font-weight:800;color:#7a1f16;}",
+      ".v65-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}",
+      ".v65-sec{background:#fffaf0;border:1px solid rgba(180,134,28,.35);border-radius:8px;padding:8px 9px;margin-bottom:8px;}",
+      ".v65-sec h4{margin:0 0 5px;font-size:13px;color:#7a1f16;}",
+      ".v65-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;}",
+      ".v65-card{background:#fff;border:1px solid rgba(180,134,28,.35);border-radius:7px;padding:6px 7px;font-size:11.5px;line-height:1.38;box-sizing:border-box;}",
+      ".v65-card.on{border-color:#b45309;background:#fef3c7;box-shadow:0 0 0 1px #b45309 inset;}",
+      ".v65-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}",
+      ".v65-msg{background:#fef3c7;border:1px solid #d97706;color:#78350f;border-radius:7px;padding:6px 8px;font-size:12px;margin-bottom:7px;font-weight:600;}",
+      ".v65-muted{font-size:11px;color:#6b5438;line-height:1.4;}",
+      ".topbar-v50-right,.topbar-v45{flex-wrap:wrap;max-width:100%;box-sizing:border-box;}",
+      ".v65-quickbar{max-width:100%;box-sizing:border-box;background:linear-gradient(135deg,#fff7e0,#f7e5bc);border:1.5px solid #c99a3a;border-radius:8px;padding:7px 9px;margin:6px 0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:#3d2410;}",
+      ".v65-popup{width:min(350px,calc(100vw - 24px));background:linear-gradient(180deg,#fff9eb,#f9e6b8);border:2.5px solid #d49b27;border-radius:14px;padding:14px;text-align:center;color:#3b200d;box-shadow:0 16px 40px rgba(0,0,0,.55);}",
+      ".v65-sel{max-width:165px;font-size:12px;padding:3px 5px;border-radius:5px;border:1px solid #c99a3a;background:#fff;color:#2c1d10;}"
+    ].join("\n");
+    document.head.appendChild(st);
+  }
+  function enhanceSetupMandatesV65() {
+    const panel = document.getElementById("v60-setup-mandate");
+    if (!panel) return;
+    const api = v60();
+    if (!api) return;
+    const sel = api.setupMandates();
+    const cost = api.mandateCost(sel);
+    const unl = api.unlimitedBudget();
+    const presetsHtml = '<div class="v65-preset-bar">' + PRESET_BUILDS.map(
+      (p) => '<button type="button" class="v65-preset-btn" data-v65="preset" data-id="' + p.id + '">' + E(p.name) + "</button>"
+    ).join("") + '<button type="button" class="v65-preset-btn" data-v65="clear-mandates">清空</button></div>';
+    const catBarHtml = '<div class="v65-cat-bar">' + CATS.map(
+      (c) => '<button type="button" class="btn btn-sm ' + (UI65.setupCat === c.id ? "btn-gold" : "") + '" data-v65="setup-cat" data-id="' + c.id + '">' + c.label + "</button>"
+    ).join("") + "</div>";
+    const list = MANDATES_V65.filter((m) => UI65.setupCat === "all" || m.cat === UI65.setupCat);
+    const gridHtml = '<div class="v60-grid">' + list.map((m) => {
+      const on = sel.indexOf(m.id) >= 0;
+      return '<div class="v60-mcard ' + (on ? "on" : "") + '" data-v60="toggle-mandate" data-id="' + E(m.id) + '"><span class="v60-rar ' + m.rarity + '">' + RAR_NAME[m.rarity] + "</span><b>" + E(m.name) + '</b> <span class="v60-muted">' + m.cost + "点</span>" + (on ? " ✔" : "") + '<div><span class="v65-cat-tag">' + (CAT_NAME[m.cat] || m.cat) + '</span><span class="v65-src-tag">出自：' + E(m.source) + '</span></div><div class="v60-muted">' + E(m.desc) + "</div></div>";
+    }).join("") + "</div>";
+    panel.innerHTML = '<div class="v60-row"><span class="v60-budget">✨ 自选天命 ' + sel.length + "/10 · 天命点 " + cost + "/" + (unl ? "∞" : "24") + '</span><label class="v60-muted" style="display:flex;align-items:center;gap:3px;"><input type="checkbox" data-v60="unlimited" ' + (UI.setup && UI.setup.v60Unlimited ? "checked" : "") + '> 天命点不限</label></div><div class="v60-muted">五大流派机制天命（共 ' + MANDATES_V65.length + " 条），含出处帝卡与局内主动交互，点流派预设可一键套用。</div>" + presetsHtml + catBarHtml + gridHtml;
+  }
+  function hubEmperorTabHtml(g) {
+    const api = v60();
+    const S60 = api.ensure(g);
+    const S65 = ensureV65(g);
+    const prof = api.profile(g.emperorId);
+    const besp = BESPOKE_V65[g.emperorId] || null;
+    const cap = getStatCapV65(g);
+    const lifeCap = getLifespanCapV65(g);
+    let h = '<div class="v65-sec"><h4>👑 ' + E(g.emperorName) + ' · 帝王属性与寿限上限</h4><div class="v65-muted">当前六维上限：<b>' + cap + "</b>（基础 1000） · 圣寿上限：<b>" + lifeCap + " 岁</b>（现 " + num(g.emperorAge, 28) + " 岁）</div></div>";
+    h += '<div class="v65-sec"><h4>⚡ 帝卡机制技能（' + (prof ? prof.skills.length : 0) + '）</h4><div class="v65-grid">';
+    (prof ? prof.skills : []).forEach((s) => {
+      h += '<div class="v65-card"><b>' + E(s.name) + '</b><div class="v65-muted">' + E(s.desc) + "</div></div>";
+    });
+    h += "</div>";
+    if (besp && besp.activeSkill) {
+      const a = besp.activeSkill;
+      h += '<div class="v65-row" style="margin-top:7px;"><div><b>🔥 主动技能·' + E(a.name) + '</b><div class="v65-muted">' + E(a.desc) + '</div></div><button type="button" class="btn btn-sm btn-gold" data-v65="emp-act" data-id="' + a.id + '">施展秘技</button></div>';
+    } else if (!besp) {
+      h += '<div class="v65-row" style="margin-top:7px;"><div><b>📜 本朝专属诏令</b><div class="v65-muted">6回合冷却：颁布本朝特旨，充盈国库+12万、民心+5、皇威+10</div></div><button type="button" class="btn btn-sm btn-gold" data-v65="emp-act" data-id="arch_edict">颁行诏令</button></div>';
+    }
+    h += "</div>";
+    h += '<div class="v65-sec"><h4>✨ 历史觉醒与觉醒秘技</h4>';
+    (prof ? prof.awakenings : []).forEach((aa) => {
+      const done = !!(S60.awakened && S60.awakened[aa.id]);
+      const met = !done && aa.conds.some((c) => api.condMet(g, S60, c));
+      h += '<div class="v65-card ' + (done ? "on" : "") + '" style="margin-bottom:6px;"><div class="v65-row"><b>' + E(aa.name) + (done ? " ✅ 已觉醒" : met ? " 🔥 可觉醒" : "") + "</b>" + (!done ? '<button type="button" class="btn btn-sm ' + (met ? "btn-gold" : "") + '" data-v65="awaken-now" data-id="' + E(aa.id) + '"' + (met ? "" : " disabled") + ">" + (met ? "✨ 立即觉醒" : "条件未满") + "</button>" : "") + '</div><div class="v65-muted">' + E(aa.desc) + "</div></div>";
+    });
+    if (g.emperorId === "emp_yingzheng" && isAwakenedV65(g, "千古一帝")) {
+      h += '<div class="v65-sec" style="background:#fef3c7;"><h4>🐉 千古一帝 · 九州合策（已叠加 ' + S65.jiuzhouBuffs.length + '/3 层，超出替换最早层）</h4><div class="v65-grid">' + JIUZHOU_BUFFS.map((b) => {
+        const on = S65.jiuzhouBuffs.indexOf(b.id) >= 0;
+        return '<div class="v65-card ' + (on ? "on" : "") + '"><b>' + E(b.name) + (on ? " ✔" : "") + '</b><div class="v65-muted">' + E(b.desc) + '</div><button type="button" class="btn btn-sm btn-gold" style="margin-top:4px;" data-v65="jiuzhou" data-id="' + b.id + '"' + (on ? " disabled" : "") + ">" + (on ? "生效中" : "合策激活") + "</button></div>";
+      }).join("") + "</div></div>";
+    } else if (besp && besp.activeAwaken) {
+      const anyAw = (prof && prof.awakenings || []).some((aa) => S60.awakened && S60.awakened[aa.id]);
+      const aaBtn = besp.activeAwaken;
+      h += '<div class="v65-row" style="margin-top:6px;"><div><b>🌟 觉醒秘技·' + E(aaBtn.name) + '</b><div class="v65-muted">' + E(aaBtn.desc) + '</div></div><button type="button" class="btn btn-sm btn-gold" data-v65="emp-act" data-id="' + aaBtn.id + '"' + (anyAw ? "" : " disabled") + ">" + (anyAw ? "施展觉醒技" : "需先觉醒") + "</button></div>";
+    }
+    h += "</div>";
+    return h;
+  }
+  function hubActiveTabHtml(g) {
+    const api = v60();
+    const S60 = api.ensure(g);
+    const S65 = ensureV65(g);
+    const equipped = (S60.mandates || []).map((id) => MANDATES_V65.find((m) => m.id === id)).filter(Boolean);
+    let h = '<div class="v65-sec"><h4>✨ 本局已装备天命（' + equipped.length + "）</h4>" + (equipped.length ? '<div class="v65-muted">' + equipped.map((m) => "<b>" + E(m.name) + "</b>（" + E(m.source) + "）").join(" · ") + "</div>" : '<div class="v65-muted">本局未自选天命，可于开局【✨ 自选天命】配置五大流派机制天命。</div>') + "</div>";
+    if (hasMandate(g, "tm_feixiong")) {
+      h += '<div class="v65-sec" id="v65-feixiong-sec"><h4>☯ 飞熊入梦 · 演易卜卦（已叠 ' + S65.hexagrams.length + '/3 卦）</h4><div class="v65-row" style="margin-bottom:6px;"><span class="v65-muted">自选八卦叠加最多3层永久效果，超出替换最早1卦。</span><button type="button" class="btn btn-sm btn-gold" data-v65="feixiong-seek">☁ 观天求贤（招名臣）</button></div><div class="v65-grid">' + HEXAGRAMS.map((hx) => {
+        const on = S65.hexagrams.indexOf(hx.id) >= 0;
+        return '<div class="v65-card ' + (on ? "on" : "") + '"><b>' + E(hx.name) + (on ? " ✔" : "") + '</b><div class="v65-muted">' + E(hx.desc) + '</div><button type="button" class="btn btn-sm btn-gold" style="margin-top:4px;" data-v65="hexagram" data-id="' + hx.id + '"' + (on ? " disabled" : "") + ">" + (on ? "卦阵生效" : "演易刻卦") + "</button></div>";
+      }).join("") + "</div></div>";
+    }
+    if (hasMandate(g, "tm_beijiu") || g.emperorId === "emp_zhaokuangyin") {
+      const nonClose = (g.ministers || []).filter((m) => !m.isCloseMinister);
+      h += '<div class="v65-sec" id="v65-beijiu-sec"><h4>🍷 杯酒释兵权 · 点化近臣（2回合冷却）</h4>' + (nonClose.length ? '<div class="v65-row"><select class="v65-sel" id="v65-beijiu-sel">' + nonClose.map((m) => '<option value="' + E(m.id) + '">' + E(m.name) + "（忠" + num(m.loyalty) + "）</option>").join("") + '</select><button type="button" class="btn btn-sm btn-gold" data-v65="beijiu-go">🍷 杯酒点化为红名近臣</button></div>' : '<div class="v65-muted">在朝大臣均已为红名近臣。</div>') + "</div>";
+    }
+    if (hasMandate(g, "tm_zhuhoufenfeng")) {
+      const closeCands = (g.ministers || []).filter((m) => m.isCloseMinister && !S65.fiefs.some((f) => f.ministerId === m.id));
+      h += '<div class="v65-sec" id="v65-fief-sec"><h4>🏯 诸侯分封（已封 ' + S65.fiefs.length + " 国，每季自动纳贡）</h4>" + (closeCands.length ? '<div class="v65-row" style="margin-bottom:6px;"><select class="v65-sel" id="v65-fief-sel">' + closeCands.map((m) => '<option value="' + E(m.id) + '">' + E(m.name) + "（红名近臣）</option>").join("") + '</select><button type="button" class="btn btn-sm btn-gold" data-v65="fief-go">🏯 分封为诸侯国</button></div>' : '<div class="v65-muted" style="margin-bottom:5px;">需先拥有尚未分封的红名近臣（可用杯酒释兵权点化）。</div>') + S65.fiefs.map((f) => '<div class="v65-card" style="margin-bottom:4px;"><div class="v65-row"><b>' + E(f.title) + " · " + E(f.name) + '</b><div><button type="button" class="btn btn-sm btn-gold" data-v65="fief-tribute" data-id="' + E(f.ministerId) + '">索要贡礼</button> <button type="button" class="btn btn-sm" data-v65="fief-annex" data-id="' + E(f.ministerId) + '">收回吞并</button></div></div></div>').join("") + "</div>";
+    }
+    if (hasMandate(g, "tm_ziqing")) {
+      h += '<div class="v65-sec" id="v65-ziqing-sec"><h4>🌸 恣情天子 · 群芳同宴</h4><div class="v65-row"><span class="v65-muted">一回合内与最多4位自愿入宫成年佳丽共宴，集体宠爱+12并提升孕育率。</span><button type="button" class="btn btn-sm btn-gold" data-v65="qunfang-go">🌸 设群芳同宴</button></div></div>';
+    }
+    if (hasMandate(g, "tm_juncichaiyao") && (g.ministers || []).length) {
+      h += '<div class="v65-sec"><h4>🏺 钧瓷柴窑 · 赐宝结心</h4><div class="v65-row"><select class="v65-sel" id="v65-kiln-sel">' + g.ministers.map((m) => '<option value="' + E(m.id) + '">' + E(m.name) + "（亲密" + num(m.intimacy, 50) + "）</option>").join("") + '</select><button type="button" class="btn btn-sm btn-gold" data-v65="kiln-go">🏺 赏赐御窑珍瓷</button></div></div>';
+    }
+    if (hasMandate(g, "tm_wuhoufuzheng")) {
+      h += '<div class="v65-sec"><h4>⚖️ 武侯辅政 · 调和朝局</h4><div class="v65-row"><span class="v65-muted">3回合冷却：首辅权欲-20、司礼监权势-20、内阁奏章+80、百官忠诚+8。</span><button type="button" class="btn btn-sm btn-gold" data-v65="wuhou-go">⚖️ 调和朝局</button></div></div>';
+    }
+    if (hasMandate(g, "tm_mingshugengdie")) {
+      const swappable = equipped.filter((m) => m.id !== "tm_mingshugengdie");
+      const candidates = MANDATES_V65.filter((m) => (S60.mandates || []).indexOf(m.id) < 0);
+      if (swappable.length && candidates.length) {
+        h += '<div class="v65-sec"><h4>🔄 命数更迭 · 局内换天命（6回合冷却）</h4><div class="v65-row"><select class="v65-sel" id="v65-swap-old">' + swappable.map((m) => '<option value="' + m.id + '">换下：' + E(m.name) + "</option>").join("") + '</select><select class="v65-sel" id="v65-swap-new">' + candidates.map((m) => '<option value="' + m.id + '">换上：' + E(m.name) + "</option>").join("") + '</select><button type="button" class="btn btn-sm btn-gold" data-v65="swap-go">🔄 替换</button></div></div>';
+      }
+    }
+    if (hasMandate(g, "tm_neishengwaiwang")) {
+      h += '<div class="v65-sec"><h4>📈 内圣外王 · 滚雪球进度</h4><div class="v65-muted">当前名臣率加成：<b>+' + num(S65.innerSagePct, 0) + "% / 30%</b>（每回合自动+1%），全朝开支-20%。</div></div>";
+    }
+    return h;
+  }
+  function hubCodexTabHtml(g) {
+    const S60 = v60().ensure(g);
+    const catBar = '<div class="v65-cat-bar">' + CATS.map(
+      (c) => '<button type="button" class="btn btn-sm ' + (UI65.codexCat === c.id ? "btn-gold" : "") + '" data-v65="codex-cat" data-id="' + c.id + '">' + c.label + "</button>"
+    ).join("") + "</div>";
+    const list = MANDATES_V65.filter((m) => UI65.codexCat === "all" || m.cat === UI65.codexCat);
+    return '<div class="v65-sec"><h4>📖 天命图鉴（共 ' + MANDATES_V65.length + " 条 · 五大流派）</h4>" + catBar + '<div class="v65-grid">' + list.map((m) => {
+      const on = (S60.mandates || []).indexOf(m.id) >= 0;
+      return '<div class="v65-card ' + (on ? "on" : "") + '"><b>' + E(m.name) + '</b> <span class="v65-muted">' + m.cost + "点</span>" + (on ? " ✔" : "") + '<div><span class="v65-cat-tag">' + (CAT_NAME[m.cat] || m.cat) + '</span><span class="v65-src-tag">出自：' + E(m.source) + '</span></div><div class="v65-muted">' + E(m.desc) + "</div></div>";
+    }).join("") + "</div></div>";
+  }
+  function renderV65Overlays() {
+    ensureStyleV65();
+    if (typeof UI !== "undefined" && UI.screen === "setup") {
+      enhanceSetupMandatesV65();
+    }
+    if (typeof G === "undefined" || !G || typeof UI !== "undefined" && UI.screen !== "game") {
+      const oldH = document.getElementById("v65-hub-modal");
+      if (oldH) oldH.remove();
+      const oldP = document.getElementById("v65-awaken-popup");
+      if (oldP) oldP.remove();
+      return;
+    }
+    ensureV65(G);
+    checkAwakeningNotify(G);
+    const readyAw = getReadyAwakenings(G);
+    const readyQ = getReadyQuests(G);
+    const hasAlert = readyAw.length > 0 || readyQ.length > 0;
+    ["v60-chronicle-top", "v60-chronicle-btn"].forEach((btnId) => {
+      const b = document.getElementById(btnId);
+      if (!b) return;
+      let dot = b.querySelector(".v65-dot");
+      if (hasAlert && !dot) {
+        dot = document.createElement("span");
+        dot.className = "v65-dot";
+        dot.title = readyAw.length ? "历史觉醒可激活！" : "有可领本纪赏赐";
+        b.appendChild(dot);
+      } else if (!hasAlert && dot) {
+        dot.remove();
+      }
+    });
+    const top = document.querySelector(".topbar-v50-right, .topbar-v45");
+    if (top && !document.getElementById("v65-mandate-top")) {
+      const tb = document.createElement("button");
+      tb.id = "v65-mandate-top";
+      tb.className = "btn btn-sm btn-gold";
+      tb.setAttribute("data-v65", "open-hub");
+      tb.textContent = "✨ 天命";
+      top.appendChild(tb);
+    }
+    if (UI.tab === "yangxin" || UI.tab === "court") {
+      const scroll = document.querySelector(".main-scroll");
+      if (scroll && !document.getElementById("v65-quickbar")) {
+        const bar = document.createElement("div");
+        bar.id = "v65-quickbar";
+        bar.className = "v65-quickbar";
+        bar.innerHTML = "<span>✨ <b>" + E(G.emperorName) + "</b> · 帝王机制 / 觉醒秘技 / 主动天命（上限" + getStatCapV65(G) + " · 寿限" + getLifespanCapV65(G) + '岁）</span><div><button type="button" class="btn btn-sm btn-gold" data-v65="open-hub-tab" data-id="emperor">👑 帝王秘技' + (readyAw.length ? '<span class="v65-dot"></span>' : "") + '</button> <button type="button" class="btn btn-sm" data-v65="open-hub-tab" data-id="active">☯ 主动天命</button></div>';
+        scroll.insertBefore(bar, scroll.firstChild);
+      }
+    }
+    let hub = document.getElementById("v65-hub-modal");
+    if (UI65.hubOpen) {
+      if (!hub) {
+        hub = document.createElement("div");
+        hub.id = "v65-hub-modal";
+        hub.className = "v65-overlay";
+        hub.setAttribute("data-v65", "close-hub-bg");
+        (document.getElementById("app") || document.body).appendChild(hub);
+      }
+      const tabsHtml = '<div class="v65-tabs"><button type="button" class="btn btn-sm ' + (UI65.hubTab === "emperor" ? "btn-gold" : "") + '" data-v65="hub-tab" data-id="emperor">👑 帝王机制 & 觉醒秘技</button><button type="button" class="btn btn-sm ' + (UI65.hubTab === "active" ? "btn-gold" : "") + '" data-v65="hub-tab" data-id="active">✨ 自选天命 & 主动施展</button><button type="button" class="btn btn-sm ' + (UI65.hubTab === "codex" ? "btn-gold" : "") + '" data-v65="hub-tab" data-id="codex">📖 天命图鉴（五大分类）</button></div>';
+      const body = UI65.hubTab === "active" ? hubActiveTabHtml(G) : UI65.hubTab === "codex" ? hubCodexTabHtml(G) : hubEmperorTabHtml(G);
+      hub.innerHTML = '<div class="v65-sheet" role="dialog" aria-label="天命与帝王机制"><div class="v65-head"><div class="v65-title">✨ 天命与帝王机制 · ' + E(G.emperorName) + '</div><button type="button" class="btn btn-sm" data-v65="close-hub">✕ 关闭</button></div>' + (UI65.msg ? '<div class="v65-msg" id="v65-hub-msg">' + E(UI65.msg) + "</div>" : "") + tabsHtml + body + "</div>";
+    } else if (hub) {
+      hub.remove();
+    }
+    let pop = document.getElementById("v65-awaken-popup");
+    const pend = G.v65 && G.v65.pendingAwakenPopup;
+    if (pend) {
+      if (!pop) {
+        pop = document.createElement("div");
+        pop.id = "v65-awaken-popup";
+        pop.className = "v65-overlay";
+        (document.getElementById("app") || document.body).appendChild(pop);
+      }
+      pop.innerHTML = '<div class="v65-popup" role="dialog" aria-label="历史觉醒达成"><div style="font-size:22px;margin-bottom:4px;">✨ 历史觉醒条件已达成 ✨</div><div style="font-size:17px;font-weight:800;color:#8b1e14;margin-bottom:6px;">【' + E(pend.name) + '】</div><div class="v65-muted" style="margin-bottom:12px;">' + E(pend.desc) + '</div><div class="v65-row" style="justify-content:center;gap:8px;"><button type="button" class="btn btn-gold" data-v65="popup-awaken" data-id="' + E(pend.id) + '">✨ 立即觉醒</button><button type="button" class="btn" data-v65="popup-dismiss">稍后再说</button></div></div>';
+    } else if (pop) {
+      pop.remove();
+    }
+  }
+  window.addEventListener("click", function(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const el = t.closest("[data-v65]");
+    if (!el) return;
+    const act = el.getAttribute("data-v65");
+    if (act === "close-hub-bg" && t !== el) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const id = el.getAttribute("data-id") || "";
+    const api = v60();
+    if (act === "setup-cat") {
+      UI65.setupCat = id;
+      render();
+      return;
+    }
+    if (act === "codex-cat") {
+      UI65.codexCat = id;
+      render();
+      return;
+    }
+    if (act === "preset") {
+      const p = PRESET_BUILDS.find((x) => x.id === id);
+      if (p && api) {
+        api.saveSetupMandates(p.ids.slice());
+        try {
+          UI.setup.v60Mandates = p.ids.slice();
+        } catch (err) {
+        }
+        toast2("已套用【" + p.name + "】(" + p.ids.length + " 条天命)");
+        render();
+      }
+      return;
+    }
+    if (act === "clear-mandates" && api) {
+      api.saveSetupMandates([]);
+      try {
+        UI.setup.v60Mandates = [];
+      } catch (err) {
+      }
+      render();
+      return;
+    }
+    if (act === "open-hub") {
+      UI65.hubOpen = true;
+      UI65.msg = "";
+      render();
+      return;
+    }
+    if (act === "open-hub-tab") {
+      UI65.hubOpen = true;
+      UI65.hubTab = id || "emperor";
+      UI65.msg = "";
+      render();
+      return;
+    }
+    if (act === "close-hub" || act === "close-hub-bg") {
+      UI65.hubOpen = false;
+      render();
+      return;
+    }
+    if (act === "hub-tab") {
+      UI65.hubTab = id;
+      UI65.msg = "";
+      render();
+      return;
+    }
+    if (act === "popup-dismiss" && G && G.v65) {
+      G.v65.pendingAwakenPopup = null;
+      render();
+      return;
+    }
+    if ((act === "popup-awaken" || act === "awaken-now") && G && api) {
+      const r = api.awaken(G, id);
+      if (G.v65) G.v65.pendingAwakenPopup = null;
+      UI65.msg = r.msg || "";
+      toast2(r.msg);
+      if (act === "popup-awaken") {
+        UI65.hubOpen = true;
+        UI65.hubTab = "emperor";
+      }
+      render();
+      return;
+    }
+    if (act === "jiuzhou" && G) {
+      const r = activateJiuzhouBuff(G, id);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "emp-act" && G) {
+      const r = runEmperorActiveSkill(G, id);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "hexagram" && G) {
+      const r = activateHexagram(G, id);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "feixiong-seek" && G) {
+      const r = feixiongSeekTalent(G);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "beijiu-go" && G) {
+      const sel = document.getElementById("v65-beijiu-sel");
+      const r = beijiuConvertMinister(G, sel ? sel.value : "");
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "fief-go" && G) {
+      const sel = document.getElementById("v65-fief-sel");
+      const r = enfeoffCloseMinister(G, sel ? sel.value : "");
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "fief-tribute" && G) {
+      const r = demandFiefTribute(G, id);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "fief-annex" && G) {
+      const r = annexFief(G, id);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "qunfang-go" && G) {
+      const r = qunfangFeast(G);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "kiln-go" && G) {
+      const sel = document.getElementById("v65-kiln-sel");
+      const r = kilnGiftMinister(G, sel ? sel.value : "");
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "wuhou-go" && G) {
+      const r = wuhouBalanceCourt(G);
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+    if (act === "swap-go" && G) {
+      const o = document.getElementById("v65-swap-old");
+      const n = document.getElementById("v65-swap-new");
+      const r = swapActiveMandate(G, o ? o.value : "", n ? n.value : "");
+      UI65.msg = r.msg;
+      toast2(r.msg);
+      render();
+      return;
+    }
+  }, true);
+  if (typeof render === "function") {
+    const _origRender65 = render;
+    render = function() {
+      const r = _origRender65.apply(this, arguments);
+      try {
+        renderV65Overlays();
+      } catch (e) {
+        console.error("v65 render", e);
+      }
+      return r;
+    };
+  }
+  window.Emperor3V65 = {
+    version: V65_VERSION,
+    mandates: MANDATES_V65,
+    categories: CATS,
+    presets: PRESET_BUILDS,
+    bespoke: BESPOKE_V65,
+    jiuzhouBuffs: JIUZHOU_BUFFS,
+    hexagrams: HEXAGRAMS,
+    ensure: ensureV65,
+    statCap: getStatCapV65,
+    lifespanCap: getLifespanCapV65,
+    readyAwakenings: getReadyAwakenings,
+    checkAwakeningNotify,
+    activateJiuzhouBuff,
+    activateHexagram,
+    feixiongSeekTalent,
+    beijiuConvertMinister,
+    enfeoffCloseMinister,
+    demandFiefTribute,
+    annexFief,
+    qunfangFeast,
+    runEmperorActiveSkill,
+    openHub: function(tab) {
+      UI65.hubOpen = true;
+      if (tab) UI65.hubTab = tab;
+      render();
+    },
+    closeHub: function() {
+      UI65.hubOpen = false;
+      render();
+    }
+  };
+  try {
+    render();
+  } catch (e) {
+  }
 })();
 
 </script>
