@@ -3283,6 +3283,48 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .topbar-v50 .tb50-back, .topbar-v50 .tb50-era, .topbar-v50 .tb50-phase, .topbar-v50 .tb50-quarter, .topbar-v50 .tb50-incognito, .topbar-v50 .tb50-v60story, .topbar-v50 #v60-chronicle-top { padding-left: 4px !important; padding-right: 4px !important; }
 .topbar-v50 .tb50-next { padding-left: 6px !important; padding-right: 6px !important; }
 .topbar-v50 .tb50-title { font-size: 12px !important; }
+
+
+/* ===== v6.1 皇2原版名臣/名妃词条 + 五行谶纬推演 ===== */
+.v61-trait-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+.v61-src-tag { font-size: 9.5px; padding: 1px 5px; border-radius: 3px; font-weight: 700; letter-spacing: 0.3px; }
+.v61-src-tag.orig { background: #8c5a08; color: #fff8e1; border: 1px solid #6b4204; }
+.v61-src-tag.ext { background: #1e4f8a; color: #eff6ff; border: 1px solid #153a66; }
+.v61-tpill { display: inline-flex; align-items: center; font-size: 10.5px; line-height: 1.3; padding: 1px 7px; border-radius: 999px; font-weight: 700; white-space: nowrap; max-width: 100%; }
+.v61-tpill.tier-gold { background: #fef0c7; color: #7a4900; border: 1px solid #c98a12; }
+.v61-tpill.tier-orange { background: #ffedd5; color: #9a3412; border: 1px solid #d97706; }
+.v61-tpill.tier-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #9333ea; }
+.v61-tpill.tier-blue { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+.v61-tpill.tier-neg { background: #fee2e2; color: #991b1b; border: 1px solid #dc2626; }
+.v61-trait-tip { font-size: 10.5px; color: #5b4628; margin-top: 3px; line-height: 1.4; word-break: break-word; }
+.v61-min-traits, .v61-con-traits, .v61-office-traits { margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(140,98,32,0.32); }
+.v61-con-modal-traits { margin: 6px 0; padding: 6px 8px; border-radius: 6px; background: #fbf3df; border: 1px solid #d4b06a; font-size: 11px; }
+.v61-con-modal-traits > b { display: block; color: #7a4900; margin-bottom: 3px; font-size: 11.5px; }
+.v61-detail-box { margin-top: 8px; padding: 6px 8px; border-radius: 6px; background: #fbf3df; border: 1px solid #d4b06a; }
+.v61-detail-h { font-size: 11.5px; font-weight: 700; color: #7a4900; margin-bottom: 4px; }
+.v61-mem-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 3px 0; border-bottom: 1px dashed rgba(140,98,32,0.22); font-size: 11px; }
+.v61-mem-row:last-child { border-bottom: none; }
+.v61-mem-row > b { color: #3d280f; min-width: 44px; }
+.v61-syn-wrap { display: flex; flex-direction: column; gap: 6px; }
+
+/* 五行推演弹窗（宣纸高对比主题） */
+.v61-wx-modal { max-width: min(680px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); }
+.v61-wx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.v61-wx-card { padding: 7px 8px; border-radius: 7px; background: #fdf7e7; border: 1px solid #d4b06a; display: flex; flex-direction: column; gap: 4px; }
+.v61-wx-card.owned { opacity: 0.78; border-color: #2f855a; background: #eefaf3; }
+.v61-wx-card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+.v61-wx-desc { font-size: 10.5px; color: #5b4628; line-height: 1.35; }
+.v61-wx-acts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+.v61-wx-game { padding: 8px; border-radius: 8px; background: #fdf7e7; border: 1px solid #c99a3c; margin-top: 6px; }
+.v61-wx-game-head { font-size: 12px; color: #5c3704; margin-bottom: 4px; }
+.v61-wx-game-sub { font-size: 11px; color: #5b4628; margin-bottom: 8px; }
+.v61-wx-orbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.v61-wx-orb { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--orb, #b8860b); background: #fffdf7; color: #3a260c; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; transition: transform 0.12s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.v61-wx-orb:active { transform: scale(0.94); }
+.v61-wx-orb span { font-size: 18px; color: #3a260c; line-height: 1.1; }
+.v61-wx-orb small { font-size: 9px; color: #6b5435; }
+.v61-wx-orb.done { background: #dcfce7; border-color: #16a34a; }
+.v61-wx-game-foot { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -31586,7 +31628,7 @@ window.Emperor3V59Art = {
   stats: v59aStats
 };
 (function() {
-  const VER_BADGE = "v6.0 皇2机制·天命·炼丹·奇遇版";
+  const VER_BADGE = "v6.1 皇2原版词条·天命·炼丹·奇遇版";
   const STATE = { modal: null, previewId: null };
   function E(s) {
     try {
@@ -31925,7 +31967,7 @@ window.Emperor3V59Art = {
     const seal = wrap.querySelector(".setup-hero-v46 .seal");
     if (seal && seal.textContent.trim() !== VER_BADGE) seal.textContent = VER_BADGE;
     try {
-      if (document.title.indexOf("v6.0") < 0) document.title = "皇帝成长计划 3 · " + VER_BADGE;
+      if (document.title.indexOf("v6.1") < 0) document.title = "皇帝成长计划 3 · " + VER_BADGE;
     } catch (e) {
     }
   }
@@ -32038,7 +32080,7 @@ window.Emperor3V59Art = {
   function clampN(v, a, b) {
     return Math.max(a, Math.min(b, v));
   }
-  function toast(msg) {
+  function toast2(msg) {
     try {
       if (msg && typeof showToast === "function") showToast(msg);
     } catch (e) {
@@ -33701,11 +33743,11 @@ window.Emperor3V59Art = {
         else {
           var m = mandateById(id);
           if (sel.length >= MANDATE_MAX) {
-            toast("最多自选 " + MANDATE_MAX + " 个天命");
+            toast2("最多自选 " + MANDATE_MAX + " 个天命");
             return;
           }
           if (!unlimitedBudget() && mandateCost(sel) + m.cost > MANDATE_BUDGET) {
-            toast("天命点不足（" + MANDATE_BUDGET + " 点）");
+            toast2("天命点不足（" + MANDATE_BUDGET + " 点）");
             return;
           }
           sel.push(id);
@@ -33731,11 +33773,11 @@ window.Emperor3V59Art = {
         render();
       } else if (act === "claim") {
         var r1 = claimQuest(G, id);
-        toast(r1.msg);
+        toast2(r1.msg);
         render();
       } else if (act === "awaken") {
         var r2 = doAwaken(G, id);
-        toast(r2.msg);
+        toast2(r2.msg);
         render();
       } else if (act === "pick") {
         var p = UI60.pick;
@@ -33756,8 +33798,8 @@ window.Emperor3V59Art = {
               return beforeH.indexOf(c.id) >= 0;
             });
             var msg = applyMech(G, p.kind, id);
-            toast((res.msg || "") + " " + msg);
-          } else toast(res && res.msg);
+            toast2((res.msg || "") + " " + msg);
+          } else toast2(res && res.msg);
         }
         render();
       } else if (act === "pick-cancel") {
@@ -33782,7 +33824,7 @@ window.Emperor3V59Art = {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (why) {
-          toast(why);
+          toast2(why);
           return;
         }
         UI60.pick = { kind, cardId: cid };
@@ -33890,7 +33932,7 @@ window.Emperor3V59Art = {
     if (isFn(typeof fmtSilver !== "undefined" ? fmtSilver : null)) return fmtSilver(n);
     return n >= 1e4 ? (n / 1e4).toFixed(1) + "万" : String(n);
   }
-  function toast(msg) {
+  function toast2(msg) {
     try {
       if (isFn(typeof showToast !== "undefined" ? showToast : null)) showToast(msg);
     } catch (e) {
@@ -35320,7 +35362,7 @@ window.Emperor3V59Art = {
         r = c ? usePill(G, id, "heir", c.id) : fail("尚未立太子");
       } else if (act === "enfeoff") r = enfeoffPrince(G, id);
       else if (act === "marry") r = marryHeir(G, id);
-      if (r && r.msg) toast(r.msg);
+      if (r && r.msg) toast2(r.msg);
       rerender();
     }, true);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectStyle);
@@ -35385,7 +35427,7 @@ window.Emperor3V59Art = {
   function pick(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
-  function toast(msg) {
+  function toast2(msg) {
     try {
       if (msg && typeof showToast === "function") showToast(msg);
     } catch (e) {
@@ -37348,14 +37390,14 @@ window.Emperor3V59Art = {
       V60_UI.modal = F.pending && !F.pending.result ? "event" : null;
     } else if (act === "story-go") {
       const r = openStoryStage(g, id);
-      if (r && r.msg) toast(r.msg);
+      if (r && r.msg) toast2(r.msg);
     } else if (act === "choose") {
       const ev = F.pending;
       let r = null;
       if (ev && ev.type === "night") r = resolveNight(g, id);
       else if (ev && ev.type === "enc") r = resolveEncounter(g, id);
       else if (ev && ev.type === "story") r = resolveStory(g, id);
-      if (r && r.msg) toast(r.msg);
+      if (r && r.msg) toast2(r.msg);
     } else if (act === "event-close") {
       if (F.pending && F.pending.result) F.pending = null;
       else if (F.pending && !F.pending.result) {
@@ -37530,6 +37572,1311 @@ window.Emperor3V59Art = {
     ui: V60_UI,
     stats: function() {
       return { encounters: ENCOUNTERS_V60.length, storyConsorts: STORY_V60.length, maids: MAIDS_V60.length };
+    }
+  };
+})();
+(function() {
+  if (typeof window === "undefined") return;
+  const V61_VERSION = "6.1.0";
+  function E(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function clampN(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function num(v, d) {
+    return typeof v === "number" && !isNaN(v) ? v : d || 0;
+  }
+  function metaOf() {
+    try {
+      return typeof META !== "undefined" ? META : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function addMod(target, obj, scale) {
+    if (!target || !obj) return;
+    const sc = scale == null ? 1 : scale;
+    Object.keys(obj).forEach(function(k) {
+      const v = obj[k];
+      if (typeof v !== "number") return;
+      if (k === "cropMult") target.cropMult = Math.max(target.cropMult || 1, v);
+      else target[k] = (target[k] || 0) + v * sc;
+    });
+  }
+  function fmtPct(v) {
+    return (v >= 0 ? "+" : "") + Math.round(v * 100) + "%";
+  }
+  function fmtNum2(v) {
+    return (v >= 0 ? "+" : "") + (Math.abs(v) < 1 && v !== 0 ? v.toFixed(1) : Math.round(v));
+  }
+  function ensureV61(g) {
+    if (!g) return null;
+    if (!g.v61 || typeof g.v61 !== "object") g.v61 = {};
+    if (!Array.isArray(g.v61.wuxingBuffs)) g.v61.wuxingBuffs = [];
+    if (typeof g.v61.wuxingGamesWon !== "number") g.v61.wuxingGamesWon = 0;
+    return g.v61;
+  }
+  const MINISTER_TRAITS_V61 = {
+    // --- 金色传奇词条（原版核心） ---
+    mt_bingxian: { id: "mt_bingxian", name: "兵仙", tier: "gold", origin: "原版", shortDesc: "全军战力+6%、士气+4、野战骰面+0.5", mod: { combat: 0.06, morale: 4, diceBonus: 0.5 } },
+    mt_mousheng: { id: "mt_mousheng", name: "卧龙谋圣", tier: "gold", origin: "原版", shortDesc: "诏令+0.5、科举+4、敌军士气-4、密探+8%", mod: { apBonus: 0.5, examMoral: 4, enemyMoraleCut: 4, spySpeed: 0.08 } },
+    mt_shashen: { id: "mt_shashen", name: "人屠杀神", tier: "gold", origin: "原版", shortDesc: "全军战力+7%、敌军士气-6、攻城+5%", mod: { combat: 0.07, enemyMoraleCut: 6, siegeBonus: 0.05 } },
+    mt_zhishi_mingxiang: { id: "mt_zhishi_mingxiang", name: "治世名相", tier: "gold", origin: "原版", shortDesc: "田赋+5%、民心+3%、诏令+0.5", mod: { tax: 0.05, popularity: 0.03, apBonus: 0.5 } },
+    mt_kaocheng: { id: "mt_kaocheng", name: "考成铁腕", tier: "gold", origin: "原版", shortDesc: "田赋+6%、军政维持-5%、查案+8%", mod: { tax: 0.06, upkeepCut: 0.05, spySpeed: 0.08 } },
+    mt_jingzhong: { id: "mt_jingzhong", name: "精忠报国", tier: "gold", origin: "原版", shortDesc: "全军战力+5%、士气+6、战损-6%、忠诚+8", mod: { combat: 0.05, morale: 6, casualtyCut: 0.06, loyaltyBonus: 8 } },
+    mt_fenglang: { id: "mt_fenglang", name: "封狼居胥", tier: "gold", origin: "原版", shortDesc: "骑兵战力+8%、全军战力+5%、士气+4", mod: { cavPow: 0.08, combat: 0.05, morale: 4 } },
+    mt_shengren: { id: "mt_shengren", name: "至圣儒宗", tier: "gold", origin: "原版", shortDesc: "科举+8、民心+4%、每月皇嗣资质+1与文学+1", mod: { examMoral: 8, popularity: 0.04 }, monthly: { heirApt: 1, intel: 1 } },
+    mt_gewu_zongshi: { id: "mt_gewu_zongshi", name: "天工宗师", tier: "gold", origin: "原版", shortDesc: "建造耗时-6%、工匠+2、作坊+6%、火器+5%", mod: { buildRed: 0.06, craftsmen: 2, workshop: 0.06, firePow: 0.05 } },
+    mt_bingfa_zongshi: { id: "mt_bingfa_zongshi", name: "兵法宗师", tier: "gold", origin: "原版", shortDesc: "全军战力+5%、攻城+5%、战损-5%、士气+4", mod: { combat: 0.05, siegeBonus: 0.05, casualtyCut: 0.05, morale: 4 } },
+    // --- 橙色名臣词条（原版星斗/五级将） ---
+    mt_beishui: { id: "mt_beishui", name: "背水一战", tier: "orange", origin: "原版", shortDesc: "全军战力+5%、士气+5", mod: { combat: 0.05, morale: 5 } },
+    mt_muniuliuma: { id: "mt_muniuliuma", name: "木牛流马", tier: "orange", origin: "原版", shortDesc: "军粮补给-8%、粮产+5%", mod: { supplyCut: 0.08, grain: 0.05 } },
+    mt_beiwai: { id: "mt_beiwai", name: "背嵬突击", tier: "orange", origin: "原版", shortDesc: "骑兵战力+7%、敌军士气-4", mod: { cavPow: 0.07, enemyMoraleCut: 4 } },
+    mt_zhuanxiang: { id: "mt_zhuanxiang", name: "镇国转饷", tier: "orange", origin: "原版", shortDesc: "粮产+6%、军粮补给-6%、田赋+4%", mod: { grain: 0.06, supplyCut: 0.06, tax: 0.04 } },
+    mt_yuanyang: { id: "mt_yuanyang", name: "鸳鸯火阵", tier: "orange", origin: "原版", shortDesc: "火器战力+8%、守城+5%、战损-5%", mod: { firePow: 0.08, wallBonus: 0.05, casualtyCut: 0.05 } },
+    mt_lianbing: { id: "mt_lianbing", name: "练兵圣手", tier: "orange", origin: "原版", shortDesc: "征兵费-6%、士气+5、全军战力+3%", mod: { recruitCut: 0.06, morale: 5, combat: 0.03 } },
+    mt_zhijian: { id: "mt_zhijian", name: "犯颜直谏", tier: "orange", origin: "原版", shortDesc: "民心+4%、叛乱率-5%、每月皇帝道德+1", mod: { popularity: 0.04, rebelCut: 0.05 }, monthly: { moral: 1 } },
+    mt_tiemian: { id: "mt_tiemian", name: "铁面无私", tier: "orange", origin: "原版", shortDesc: "东厂查案+10%、抄家+10%、叛乱率-4%", mod: { spySpeed: 0.1, spyLoot: 0.1, rebelCut: 0.04 } },
+    mt_shanshou: { id: "mt_shanshou", name: "固若金汤", tier: "orange", origin: "原版", shortDesc: "守城战力+8%、战损-5%、叛乱率-4%", mod: { wallBonus: 0.08, casualtyCut: 0.05, rebelCut: 0.04 } },
+    mt_shuizhan: { id: "mt_shuizhan", name: "楼船水师", tier: "orange", origin: "原版", shortDesc: "水师战力+10%、商税+5%", mod: { navPow: 0.1, trade: 0.05 } },
+    mt_bianfa: { id: "mt_bianfa", name: "变法图强", tier: "orange", origin: "原版", shortDesc: "田赋+5%、作坊+5%、征兵费-4%", mod: { tax: 0.05, workshop: 0.05, recruitCut: 0.04 } },
+    mt_zongheng: { id: "mt_zongheng", name: "纵横捭阖", tier: "orange", origin: "原版", shortDesc: "商税+6%、密探效率+8%、民心+3%", mod: { trade: 0.06, spySpeed: 0.08, popularity: 0.03 } },
+    mt_duoduo: { id: "mt_duoduo", name: "多多益善", tier: "orange", origin: "原版", shortDesc: "征兵费-6%、维持费-5%、全军战力+3%", mod: { recruitCut: 0.06, upkeepCut: 0.05, combat: 0.03 } },
+    mt_feiqitushe: { id: "mt_feiqitushe", name: "飞骑突射", tier: "orange", origin: "原版", shortDesc: "骑兵战力+7%、掠夺+6%", mod: { cavPow: 0.07, lootBonus: 0.06 } },
+    mt_huogong: { id: "mt_huogong", name: "火攻连营", tier: "orange", origin: "原版", shortDesc: "攻城+6%、敌军士气-5、火器+5%", mod: { siegeBonus: 0.06, enemyMoraleCut: 5, firePow: 0.05 } },
+    mt_yisheng: { id: "mt_yisheng", name: "杏林济世", tier: "orange", origin: "原版", shortDesc: "灾疫减免+10%、每月皇帝健康+1", mod: { disasterCut: 0.1 }, monthly: { health: 1 } },
+    // --- 紫/蓝原版性格与实务词条 ---
+    mt_qinglian: { id: "mt_qinglian", name: "清廉刚正", tier: "purple", origin: "原版", shortDesc: "维持费-4%、民心+3%、忠诚+5", mod: { upkeepCut: 0.04, popularity: 0.03, loyaltyBonus: 5 } },
+    mt_nengchen: { id: "mt_nengchen", name: "治世能臣", tier: "purple", origin: "原版", shortDesc: "田赋+4%、商税+3%", mod: { tax: 0.04, trade: 0.03 } },
+    mt_qinfen: { id: "mt_qinfen", name: "勤奋严谨", tier: "blue", origin: "原版", shortDesc: "建造耗时-4%、每月皇帝政务+1", mod: { buildRed: 0.04 }, monthly: { admin: 1 } },
+    mt_kuanren: { id: "mt_kuanren", name: "宽仁爱民", tier: "blue", origin: "原版", shortDesc: "民心+4%、灾疫减免+5%", mod: { popularity: 0.04, disasterCut: 0.05 } },
+    mt_guoduan: { id: "mt_guoduan", name: "果断铁血", tier: "purple", origin: "原版", shortDesc: "全军战力+3%、攻城+4%", mod: { combat: 0.03, siegeBonus: 0.04 } },
+    mt_nongzheng: { id: "mt_nongzheng", name: "劝课农桑", tier: "blue", origin: "原版", shortDesc: "粮产+6%、灾疫减免+4%", mod: { grain: 0.06, disasterCut: 0.04 } },
+    mt_shangdao: { id: "mt_shangdao", name: "理财通商", tier: "purple", origin: "原版", shortDesc: "商税+7%、作坊+4%", mod: { trade: 0.07, workshop: 0.04 } },
+    mt_gongqiao: { id: "mt_gongqiao", name: "百工巧匠", tier: "purple", origin: "原版", shortDesc: "建造耗时-5%、铁矿+5%、工匠+1", mod: { buildRed: 0.05, ironMod: 0.05, craftsmen: 1 } },
+    mt_shixue: { id: "mt_shixue", name: "博学鸿儒", tier: "blue", origin: "原版", shortDesc: "科举+5、每月皇嗣资质微增", mod: { examMoral: 5 }, monthly: { heirApt: 0.5 } },
+    mt_zhongyi: { id: "mt_zhongyi", name: "忠义赤胆", tier: "purple", origin: "原版", shortDesc: "忠诚+8、士气+3", mod: { loyaltyBonus: 8, morale: 3 } },
+    mt_mouhua: { id: "mt_mouhua", name: "深谋远虑", tier: "purple", origin: "原版", shortDesc: "密探效率+6%、敌军士气-3", mod: { spySpeed: 0.06, enemyMoraleCut: 3 } },
+    // --- 负面原版词条（真实扣减机制） ---
+    mt_tanmo: { id: "mt_tanmo", name: "贪墨聚敛", tier: "neg", origin: "原版", shortDesc: "每月国库流失3000银、民心-2%，但商税+3%", mod: { popularity: -0.02, trade: 0.03 }, monthly: { silver: -3e3 } },
+    mt_quanchen: { id: "mt_quanchen", name: "权倾朝野", tier: "neg", origin: "原版", shortDesc: "叛乱率+3%、但田赋+3%", mod: { rebelCut: -0.03, tax: 0.03 } },
+    mt_gangbi: { id: "mt_gangbi", name: "刚愎自用", tier: "neg", origin: "原版", shortDesc: "全军士气-2、民心-2%", mod: { morale: -2, popularity: -0.02 } },
+    mt_fanfu: { id: "mt_fanfu", name: "反复无常", tier: "neg", origin: "原版", shortDesc: "忠诚-6、叛乱率+4%", mod: { loyaltyBonus: -6, rebelCut: -0.04 } },
+    mt_jiedang: { id: "mt_jiedang", name: "结党营私", tier: "neg", origin: "原版", shortDesc: "维持费+3%、科举-3", mod: { upkeepCut: -0.03, examMoral: -3 } }
+  };
+  const MINISTER_PRESET_V61 = {
+    // 秦汉
+    m_baiqi: ["mt_shashen", "mt_feiqitushe", "mt_guoduan"],
+    m_wangjian: ["mt_bingfa_zongshi", "mt_shanshou", "mt_qinfen"],
+    m_shangyang: ["mt_bianfa", "mt_kaocheng", "mt_gangbi"],
+    m_lisi: ["mt_zhishi_mingxiang", "mt_bianfa", "mt_quanchen"],
+    m_mengtian: ["mt_shanshou", "mt_feiqitushe", "mt_zhongyi"],
+    m_hanxin: ["mt_bingxian", "mt_beishui", "mt_duoduo"],
+    m_zhangliang: ["mt_mousheng", "mt_zongheng", "mt_mouhua"],
+    m_xiaohe: ["mt_zhuanxiang", "mt_zhishi_mingxiang", "mt_qinfen"],
+    m_weiqing: ["mt_fenglang", "mt_lianbing", "mt_zhongyi"],
+    m_huoqubing: ["mt_fenglang", "mt_feiqitushe", "mt_guoduan"],
+    m_sanghongyang: ["mt_shangdao", "mt_nengchen", "mt_quanchen"],
+    m_zhangqian: ["mt_zongheng", "mt_shangdao", "mt_zhongyi"],
+    m_dongzhongshu: ["mt_shengren", "mt_shixue"],
+    m_simaqian: ["mt_shixue", "mt_zhijian"],
+    m_banchao: ["mt_zongheng", "mt_feiqitushe", "mt_guoduan"],
+    m_chenping: ["mt_mouhua", "mt_tiemian", "mt_zongheng"],
+    m_zhouyafu: ["mt_lianbing", "mt_shanshou", "mt_gangbi"],
+    // 三国两晋
+    m_zhugeliang: ["mt_mousheng", "mt_muniuliuma", "mt_qinglian"],
+    m_guanyu: ["mt_jingzhong", "mt_guoduan", "mt_gangbi"],
+    m_zhaoyun: ["mt_zhongyi", "mt_feiqitushe", "mt_shanshou"],
+    m_zhouyu: ["mt_huogong", "mt_shuizhan", "mt_bingfa_zongshi"],
+    m_guojia: ["mt_mousheng", "mt_mouhua", "mt_guoduan"],
+    m_xunyu: ["mt_zhishi_mingxiang", "mt_nengchen", "mt_qinglian"],
+    m_simayi: ["mt_mouhua", "mt_shanshou", "mt_quanchen"],
+    m_lvbu: ["mt_feiqitushe", "mt_guoduan", "mt_fanfu"],
+    m_caocao_m: ["mt_mouhua", "mt_tiemian", "mt_zongheng"],
+    m_lusu: ["mt_zongheng", "mt_kuanren", "mt_zhuanxiang"],
+    m_luxun: ["mt_huogong", "mt_shanshou", "mt_mouhua"],
+    m_zhangliao: ["mt_feiqitushe", "mt_beishui", "mt_guoduan"],
+    m_xiean: ["mt_zhishi_mingxiang", "mt_shanshou", "mt_kuanren"],
+    m_wangmeng: ["mt_zhishi_mingxiang", "mt_bianfa", "mt_qinfen"],
+    // 隋唐
+    m_weizheng: ["mt_zhijian", "mt_qinglian", "mt_shixue"],
+    m_lijing: ["mt_bingxian", "mt_bingfa_zongshi", "mt_feiqitushe"],
+    m_fangxuanling: ["mt_zhishi_mingxiang", "mt_nengchen", "mt_qinfen"],
+    m_dufuhui: ["mt_nengchen", "mt_guoduan", "mt_qinfen"],
+    m_liji: ["mt_bingfa_zongshi", "mt_huogong", "mt_mouhua"],
+    m_direnjie: ["mt_tiemian", "mt_zhishi_mingxiang", "mt_qinglian"],
+    m_yaochong: ["mt_zhishi_mingxiang", "mt_nengchen", "mt_guoduan"],
+    m_songjing: ["mt_tiemian", "mt_qinglian", "mt_zhijian"],
+    m_guozhiyi: ["mt_bingfa_zongshi", "mt_zhongyi", "mt_kuanren"],
+    m_sunsimiao: ["mt_yisheng", "mt_kuanren", "mt_qinglian"],
+    m_xuexiang: ["mt_feiqitushe", "mt_beishui", "mt_zhongyi"],
+    m_zhangxun: ["mt_shanshou", "mt_jingzhong"],
+    // 宋元
+    m_yuefei: ["mt_jingzhong", "mt_beiwai", "mt_qinglian"],
+    m_hanzhizhong: ["mt_shuizhan", "mt_beishui", "mt_zhongyi"],
+    m_shenkuo: ["mt_gewu_zongshi", "mt_gongqiao", "mt_nengchen"],
+    m_fanzhongyan: ["mt_zhishi_mingxiang", "mt_qinglian", "mt_kuanren"],
+    m_wanganshi: ["mt_bianfa", "mt_nengchen", "mt_gangbi"],
+    m_baozheng: ["mt_tiemian", "mt_qinglian", "mt_zhijian"],
+    m_simaguang: ["mt_shixue", "mt_qinglian", "mt_qinfen"],
+    m_wentianxiang: ["mt_jingzhong", "mt_zhongyi", "mt_shixue"],
+    m_subutai: ["mt_fenglang", "mt_feiqitushe", "mt_shashen"],
+    m_guoshoujing: ["mt_gewu_zongshi", "mt_nongzheng"],
+    // 明清
+    m_zhangjuzheng: ["mt_kaocheng", "mt_zhishi_mingxiang", "mt_quanchen"],
+    m_qijiguang: ["mt_yuanyang", "mt_lianbing", "mt_shanshou"],
+    m_yuqian: ["mt_shanshou", "mt_jingzhong", "mt_qinglian"],
+    m_wangyangming: ["mt_mousheng", "mt_bingfa_zongshi", "mt_shengren"],
+    m_hairui: ["mt_tiemian", "mt_qinglian", "mt_zhijian"],
+    m_zhenghe: ["mt_shuizhan", "mt_shangdao", "mt_zongheng"],
+    m_zhengchenggong: ["mt_shuizhan", "mt_jingzhong", "mt_lianbing"],
+    m_liubowen: ["mt_mousheng", "mt_mouhua", "mt_nengchen"],
+    m_xuda: ["mt_bingfa_zongshi", "mt_lianbing", "mt_zhongyi"],
+    m_changyuchun: ["mt_beishui", "mt_feiqitushe", "mt_guoduan"],
+    m_xuguangqi: ["mt_gewu_zongshi", "mt_nongzheng", "mt_yuanyang"],
+    m_songyingxing: ["mt_gewu_zongshi", "mt_gongqiao"],
+    m_linzexu: ["mt_qinglian", "mt_shuizhan", "mt_zhijian"],
+    m_zengguofan: ["mt_lianbing", "mt_shanshou", "mt_qinfen"],
+    m_zuozongtang: ["mt_guoduan", "mt_yuanyang", "mt_zhongyi"],
+    m_heshen: ["mt_shangdao", "mt_tanmo", "mt_jiedang"],
+    m_yansong: ["mt_mouhua", "mt_quanchen", "mt_jiedang"],
+    m_weizhongxian: ["mt_tiemian", "mt_quanchen", "mt_tanmo"],
+    // 先秦诸子
+    m_guanzhong: ["mt_zhishi_mingxiang", "mt_shangdao", "mt_bianfa"],
+    m_sunwu: ["mt_bingfa_zongshi", "mt_bingxian", "mt_lianbing"],
+    m_wuqi: ["mt_bingfa_zongshi", "mt_bianfa", "mt_lianbing"],
+    m_limu: ["mt_shanshou", "mt_feiqitushe", "mt_zhongyi"],
+    m_lianpo: ["mt_shanshou", "mt_guoduan", "mt_gangbi"],
+    m_fanli: ["mt_shangdao", "mt_mousheng", "mt_zongheng"],
+    m_suqin: ["mt_zongheng", "mt_mouhua"],
+    m_zhangyi: ["mt_zongheng", "mt_mouhua", "mt_fanfu"],
+    m_kongzi: ["mt_shengren", "mt_kuanren", "mt_shixue"],
+    m_laozi: ["mt_shengren", "mt_kuanren", "mt_qinglian"],
+    m_luban: ["mt_gewu_zongshi", "mt_gongqiao"],
+    m_mozi: ["mt_gewu_zongshi", "mt_shanshou", "mt_kuanren"],
+    m_hanfeizi: ["mt_bianfa", "mt_tiemian", "mt_mouhua"],
+    m_jiangziya: ["mt_mousheng", "mt_bingfa_zongshi", "mt_zhishi_mingxiang"]
+  };
+  function deriveMinisterTraits(rowOrObj) {
+    if (!rowOrObj) return { ids: ["mt_nengchen", "mt_qinfen"], source: "衍伸" };
+    const id = Array.isArray(rowOrObj) ? rowOrObj[0] : rowOrObj.id;
+    if (MINISTER_PRESET_V61[id]) {
+      return { ids: MINISTER_PRESET_V61[id].slice(), source: "原版" };
+    }
+    const isArr = Array.isArray(rowOrObj);
+    const school = isArr ? rowOrObj[3] : rowOrObj.school;
+    const office = isArr ? rowOrObj[4] : rowOrObj.office;
+    const st = isArr ? rowOrObj[5] || [] : [rowOrObj.cmd, rowOrObj.war, rowOrObj.adm, rowOrObj.sch, rowOrObj.tech, rowOrObj.moral, rowOrObj.amb];
+    const cmd = num(st[0], 70), war = num(st[1], 65), adm = num(st[2], 70), sch = num(st[3], 70), tech = num(st[4], 65), moral = num(st[5], 80), amb = num(st[6], 15);
+    const picked = [];
+    const push = function(tid) {
+      if (MINISTER_TRAITS_V61[tid] && picked.indexOf(tid) < 0) picked.push(tid);
+    };
+    if (cmd >= 95) push("mt_bingfa_zongshi");
+    else if (cmd >= 90 && war >= 90) push("mt_beishui");
+    else if (cmd >= 88) push("mt_lianbing");
+    if (adm >= 95) push("mt_zhishi_mingxiang");
+    else if (adm >= 88) push("mt_nengchen");
+    if (tech >= 95) push("mt_gewu_zongshi");
+    else if (tech >= 85 || office === "gong") push("mt_gongqiao");
+    if (sch >= 94 && picked.length < 3) push("mt_mouhua");
+    if (office === "hu" && picked.length < 3) push("mt_shangdao");
+    if (office === "xing" && picked.length < 3) push("mt_tiemian");
+    if (office === "li2" && picked.length < 3) push(school === "zong" ? "mt_zongheng" : "mt_shixue");
+    if (office === "taifu" && picked.length < 3) push("mt_shixue");
+    if (office === "zhifu" && picked.length < 3) push("mt_nongzheng");
+    if (school === "ru" && picked.length < 3) push("mt_kuanren");
+    if (school === "fa" && picked.length < 3) push("mt_bianfa");
+    if (school === "bing" && picked.length < 3) push("mt_guoduan");
+    if (moral >= 95 && picked.length < 3) push("mt_qinglian");
+    else if (moral >= 90 && picked.length < 3) push("mt_zhongyi");
+    if (amb >= 36) push("mt_quanchen");
+    else if (moral <= 55) push("mt_tanmo");
+    else if (amb >= 28 && moral < 75) push("mt_gangbi");
+    if (picked.length < 2) push("mt_qinfen");
+    if (picked.length < 2) push("mt_kuanren");
+    return { ids: picked.slice(0, 3), source: "衍伸" };
+  }
+  function getMinisterTraits(min) {
+    const info = deriveMinisterTraits(min);
+    return {
+      source: info.source,
+      traits: info.ids.map(function(id) {
+        return MINISTER_TRAITS_V61[id];
+      }).filter(Boolean)
+    };
+  }
+  const CONSORT_TRAITS_V61 = {
+    // --- 金色传奇妃词条 ---
+    ct_muyi: { id: "ct_muyi", name: "母仪天下", tier: "gold", origin: "原版", shortDesc: "民心+5%、维持费-4%、后宫妒意月降-4、皇嗣资质月增+1", mod: { popularity: 0.05, upkeepCut: 0.04 }, harem: { harmony: 4, heirApt: 1 } },
+    ct_qingguo: { id: "ct_qingguo", name: "倾国宠冠", tier: "gold", origin: "原版", shortDesc: "翻牌好感+5、魅力增速+15%、临幸皇帝魅力+2", mod: { charmBonus: 0.15 }, harem: { affBonus: 5, visitStat: { charm: 2 } } },
+    ct_chenyu: { id: "ct_chenyu", name: "沉鱼落雁", tier: "gold", origin: "原版", shortDesc: "商税+6%、东厂情报+8%、翻牌好感+4", mod: { trade: 0.06, spySpeed: 0.08 }, harem: { affBonus: 4 } },
+    ct_jinguo: { id: "ct_jinguo", name: "巾帼红颜", tier: "gold", origin: "原版", shortDesc: "全军战力+4%、士气+4、临幸皇帝武艺+2", mod: { combat: 0.04, morale: 4 }, harem: { visitStat: { military: 2 } } },
+    ct_cainv_zong: { id: "ct_cainv_zong", name: "一代才女", tier: "gold", origin: "原版", shortDesc: "科举+6、临幸皇帝文学+2、皇嗣资质月增+1", mod: { examMoral: 6 }, harem: { visitStat: { intel: 2 }, heirApt: 1 } },
+    ct_qixiang: { id: "ct_qixiang", name: "异域奇香", tier: "gold", origin: "原版", shortDesc: "每月皇帝健康+2、体力+4、翻牌好感+4", mod: {}, harem: { healthMonthly: 2, moodMonthly: 4, affBonus: 4 } },
+    // --- 橙/紫/蓝原版妃子性格与特技词条 ---
+    ct_wangsi: { id: "ct_wangsi", name: "贤淑旺嗣", tier: "orange", origin: "原版", shortDesc: "孕率+12%、皇嗣资质月增+1、后宫妒意月降-2", mod: {}, harem: { pregRate: 0.12, heirApt: 1, harmony: 2 } },
+    ct_zuozheng: { id: "ct_zuozheng", name: "贤妃佐政", tier: "orange", origin: "原版", shortDesc: "田赋+4%、民心+2%、临幸皇帝政务+2", mod: { tax: 0.04, popularity: 0.02 }, harem: { visitStat: { admin: 2 } } },
+    ct_nishang: { id: "ct_nishang", name: "霓裳绝舞", tier: "orange", origin: "原版", shortDesc: "翻牌好感+4、每月皇帝体力+5、商税+4%", mod: { trade: 0.04 }, harem: { affBonus: 4, moodMonthly: 5 } },
+    ct_heqin: { id: "ct_heqin", name: "和亲安边", tier: "orange", origin: "原版", shortDesc: "叛乱率-6%、商税+5%、民心+3%", mod: { rebelCut: 0.06, trade: 0.05, popularity: 0.03 }, harem: {} },
+    ct_qiaomou: { id: "ct_qiaomou", name: "巧谋缓局", tier: "orange", origin: "原版", shortDesc: "东厂查案+10%、敌军士气-3、叛乱率-4%", mod: { spySpeed: 0.1, enemyMoraleCut: 3, rebelCut: 0.04 }, harem: {} },
+    ct_leigu: { id: "ct_leigu", name: "擂鼓助威", tier: "orange", origin: "原版", shortDesc: "全军士气+5、骑兵与水师战力+4%", mod: { morale: 5, navPow: 0.04, cavPow: 0.04 }, harem: {} },
+    ct_shihua: { id: "ct_shihua", name: "诗画雅韵", tier: "purple", origin: "原版", shortDesc: "科举+4、翻牌好感+2、临幸皇帝文学+1", mod: { examMoral: 4 }, harem: { affBonus: 2, visitStat: { intel: 1 } } },
+    ct_xianhui: { id: "ct_xianhui", name: "勤俭贤惠", tier: "purple", origin: "原版", shortDesc: "维持费-5%、后宫妒意月降-3、孕率+5%", mod: { upkeepCut: 0.05 }, harem: { harmony: 3, pregRate: 0.05 } },
+    ct_rouqing: { id: "ct_rouqing", name: "柔情抚君", tier: "purple", origin: "原版", shortDesc: "每月皇帝健康+1、体力+4、翻牌好感+3", mod: {}, harem: { healthMonthly: 1, moodMonthly: 4, affBonus: 3 } },
+    ct_qiaosi: { id: "ct_qiaosi", name: "巧思格物", tier: "purple", origin: "原版", shortDesc: "建造耗时-5%、作坊+5%、工匠+1", mod: { buildRed: 0.05, workshop: 0.05, craftsmen: 1 }, harem: {} },
+    ct_tongwen: { id: "ct_tongwen", name: "京城通闻", tier: "blue", origin: "原版", shortDesc: "商税+5%、东厂查案+6%", mod: { trade: 0.05, spySpeed: 0.06 }, harem: {} },
+    ct_waiqi: { id: "ct_waiqi", name: "外戚助军", tier: "purple", origin: "原版", shortDesc: "骑兵战力+4%、征兵费-4%", mod: { cavPow: 0.04, recruitCut: 0.04 }, harem: {} },
+    ct_shuxiang: { id: "ct_shuxiang", name: "书香门第", tier: "blue", origin: "原版", shortDesc: "科举+3、皇嗣资质月微增", mod: { examMoral: 3 }, harem: { heirApt: 0.5 } },
+    ct_yiyu: { id: "ct_yiyu", name: "异域风情", tier: "purple", origin: "原版", shortDesc: "商税+5%、魅力增速+10%、翻牌好感+3", mod: { trade: 0.05, charmBonus: 0.1 }, harem: { affBonus: 3 } },
+    // --- 负面原版妃词条 ---
+    ct_tiru: { id: "ct_tiru", name: "体弱多病", tier: "neg", origin: "原版", shortDesc: "孕率-5%，但柔弱惹怜翻牌好感+2", mod: {}, harem: { pregRate: -0.05, affBonus: 2 } },
+    ct_jiaoman: { id: "ct_jiaoman", name: "骄纵善妒", tier: "neg", origin: "原版", shortDesc: "后宫妒意月增+3，但翻牌好感+2", mod: {}, harem: { harmony: -3, affBonus: 2 } },
+    ct_xinji: { id: "ct_xinji", name: "深宫心计", tier: "neg", origin: "原版", shortDesc: "后宫妒意月增+2，但东厂查案+5%", mod: { spySpeed: 0.05 }, harem: { harmony: -2 } }
+  };
+  const CONSORT_PRESET_V61 = {
+    c_changsun: ["ct_muyi", "ct_zuozheng", "ct_xianhui"],
+    c_xishi: ["ct_chenyu", "ct_rouqing", "ct_tiru"],
+    c_zhaojun: ["ct_heqin", "ct_chenyu", "ct_shihua"],
+    c_diaochan: ["ct_qingguo", "ct_qiaomou", "ct_nishang"],
+    c_yangyuhuan: ["ct_nishang", "ct_qingguo", "ct_jiaoman"],
+    c_weizifu: ["ct_wangsi", "ct_waiqi", "ct_xianhui"],
+    c_yinlihua: ["ct_muyi", "ct_wangsi", "ct_rouqing"],
+    c_zhaofeiyan: ["ct_nishang", "ct_qingguo", "ct_tiru"],
+    c_zhaohede: ["ct_qingguo", "ct_rouqing", "ct_jiaoman"],
+    c_daqiao: ["ct_rouqing", "ct_xianhui", "ct_shihua"],
+    c_xiaoqiao: ["ct_qingguo", "ct_shihua", "ct_rouqing"],
+    c_zhenji: ["ct_chenyu", "ct_shihua", "ct_wangsi"],
+    c_caiwenji: ["ct_cainv_zong", "ct_shihua", "ct_heqin"],
+    c_liqingzhao: ["ct_cainv_zong", "ct_shihua", "ct_shuxiang"],
+    c_lianghongyu: ["ct_jinguo", "ct_leigu", "ct_zuozheng"],
+    c_qinliangyu: ["ct_jinguo", "ct_leigu", "ct_waiqi"],
+    c_mu: ["ct_jinguo", "ct_leigu", "ct_waiqi"],
+    c_sunshangxiang: ["ct_jinguo", "ct_waiqi", "ct_rouqing"],
+    c_huangyueying: ["ct_qiaosi", "ct_zuozheng", "ct_shuxiang"],
+    c_liurushi: ["ct_cainv_zong", "ct_tongwen", "ct_zuozheng"],
+    c_chenyuanyuan: ["ct_qingguo", "ct_nishang", "ct_rouqing"],
+    c_dongxiaowan: ["ct_xianhui", "ct_rouqing", "ct_shihua"],
+    c_lixiangjun: ["ct_shihua", "ct_qiaomou", "ct_xianhui"],
+    c_li: ["ct_nishang", "ct_tongwen", "ct_rouqing"],
+    c_banjieyu: ["ct_shuxiang", "ct_xianhui", "ct_shihua"],
+    c_zhuowenjun: ["ct_shihua", "ct_tongwen", "ct_rouqing"],
+    c_huanfuren: ["ct_shihua", "ct_rouqing", "ct_tiru"],
+    c_yuji: ["ct_jinguo", "ct_rouqing", "ct_nishang"],
+    c_lvzhi: ["ct_zuozheng", "ct_qiaomou", "ct_xinji"],
+    c_xiaozhuang: ["ct_muyi", "ct_zuozheng", "ct_heqin"],
+    c_xie: ["ct_cainv_zong", "ct_shuxiang"],
+    c_yuhuan_2: ["ct_shihua", "ct_tongwen"],
+    c_zhou: ["ct_xianhui", "ct_zuozheng", "ct_wangsi"],
+    c_shen: ["ct_shihua", "ct_rouqing", "ct_tongwen"],
+    c_xiangfei: ["ct_qixiang", "ct_heqin", "ct_rouqing"],
+    c_hanxiang: ["ct_qixiang", "ct_heqin", "ct_rouqing"]
+  };
+  function deriveConsortTraits(c) {
+    if (!c) return { ids: ["ct_rouqing", "ct_xianhui"], source: "衍伸" };
+    const id = c.id || "";
+    const nm = c.name || "";
+    if (CONSORT_PRESET_V61[id]) return { ids: CONSORT_PRESET_V61[id].slice(), source: "原版" };
+    if (nm === "含香" || nm === "香妃") return { ids: CONSORT_PRESET_V61.c_xiangfei.slice(), source: "原版" };
+    const picked = [];
+    const push = function(tid) {
+      if (CONSORT_TRAITS_V61[tid] && picked.indexOf(tid) < 0) picked.push(tid);
+    };
+    const txt = (nm + " " + (c.origin || "") + " " + (c.starSkill || "") + " " + (c.posTraits || []).join(" ")).toLowerCase();
+    if (/将|军|战|兵|武|骑|炮|女帅|巾帼/.test(txt)) push("ct_jinguo");
+    if (/格物|工|匠|火器|巧/.test(txt)) push("ct_qiaosi");
+    if (/诗|词|书|才|文|画|琴/.test(txt)) push("ct_shihua");
+    if (/商|盐|丝|港|财|茶/.test(txt)) push("ct_tongwen");
+    if (/舞|乐|歌|香|美|倾/.test(txt)) push("ct_nishang");
+    if (/贤|德|家|助|母|后|王/.test(txt)) push("ct_xianhui");
+    if (/谋|策|间|秘|权/.test(txt)) push("ct_qiaomou");
+    if (c.region && c.region !== "华夏") {
+      push("ct_yiyu");
+      if (c.rarity === "gold" && picked.length < 3) push("ct_heqin");
+    } else if (c.rarity === "gold" && picked.length < 3) {
+      push("ct_wangsi");
+    }
+    const negTxt = (c.negTraits || []).join(" ");
+    if (/体弱|病|寒|疾/.test(negTxt) && picked.length < 3) push("ct_tiru");
+    else if (/妒|骄|傲|奢/.test(negTxt) && picked.length < 3) push("ct_jiaoman");
+    else if (/心机|权|谋|冷/.test(negTxt) && picked.length < 3) push("ct_xinji");
+    if (picked.length < 2) push("ct_rouqing");
+    if (picked.length < 2) push("ct_shuxiang");
+    return { ids: picked.slice(0, 3), source: "衍伸" };
+  }
+  function getConsortTraits(c) {
+    const info = deriveConsortTraits(c);
+    return {
+      source: info.source,
+      traits: info.ids.map(function(id) {
+        return CONSORT_TRAITS_V61[id];
+      }).filter(Boolean)
+    };
+  }
+  const TRAIN_CARD_AFFIX_V61 = {
+    mp_lingyan: { origin: "原版", name: "凌烟阁绘像", need: 2, label: "凌烟阁绘像：≥2位在朝，田赋+8%、全军战力+6%、诏令+1（≥4位翻倍）", mod: { tax: 0.08, combat: 0.06, apBonus: 1 } },
+    mp_han_three: { origin: "原版", name: "汉初三杰", need: 2, label: "汉初三杰：≥2位在朝，全军战力+10%、粮产+10%、密探效率+12%（满3位翻倍）", mod: { combat: 0.1, grain: 0.1, spySpeed: 0.12 } },
+    mp_weihuo: { origin: "原版", name: "帝国双璧", need: 2, label: "帝国双璧：卫霍同朝，骑兵战力+16%、士气+8、敌军士气-6", mod: { cavPow: 0.16, morale: 8, enemyMoraleCut: 6 } },
+    mp_three_kingdoms: { origin: "原版", name: "三国群英", need: 2, label: "三国群英：≥2位在朝，全军战力+8%、谋略查案+10%、诏令+1（≥4位翻倍）", mod: { combat: 0.08, spySpeed: 0.1, apBonus: 1 } },
+    mp_ming_six: { origin: "原版", name: "大明开国", need: 2, label: "大明开国：≥2位在朝，攻城+10%、全军战力+8%、征兵费-8%（≥4位翻倍）", mod: { siegeBonus: 0.1, combat: 0.08, recruitCut: 0.08 } },
+    mp_qin_generals: { origin: "原版", name: "大秦锐士", need: 2, label: "大秦锐士：≥2位在朝，全军战力+10%、敌军士气-6、田赋+6%（≥4位翻倍）", mod: { combat: 0.1, enemyMoraleCut: 6, tax: 0.06 } },
+    mp_yuejia: { origin: "原版", name: "撼山岳家军", need: 2, label: "撼山岳家军：≥2位在朝，骑兵+12%、战损-10%、全军士气+8", mod: { cavPow: 0.12, casualtyCut: 0.1, morale: 8 } },
+    mp_song_prime: { origin: "原版", name: "庆历贤相", need: 2, label: "庆历贤相：≥2位在朝，科举+10、田赋+8%、民心+6%", mod: { examMoral: 10, tax: 0.08, popularity: 0.06 } },
+    mp_ming_late: { origin: "原版", name: "忠烈死守", need: 2, label: "忠烈死守：≥2位在朝，守城+14%、火器+10%、忠诚+10", mod: { wallBonus: 0.14, firePow: 0.1, loyaltyBonus: 10 } },
+    mp_chunqiu: { origin: "原版", name: "春秋百家", need: 2, label: "春秋百家：≥2位在朝，商税+8%、科举+8、全军战力+6%（≥4位翻倍）", mod: { trade: 0.08, examMoral: 8, combat: 0.06 } },
+    mp_tang_poet: { origin: "原版", name: "盛唐文脉", need: 2, label: "盛唐文脉：≥2位在朝，科举+10、商税+8%、民心+5%", mod: { examMoral: 10, trade: 0.08, popularity: 0.05 } },
+    mp_ming_reform: { origin: "原版", name: "万历考成", need: 2, label: "万历考成：≥2位在朝，田赋+10%、维持费-8%、查案+10%", mod: { tax: 0.1, upkeepCut: 0.08, spySpeed: 0.1 } },
+    mp_qing_ministers: { origin: "原版", name: "中兴名臣", need: 2, label: "中兴名臣：≥2位在朝，火器+10%、商税+8%、建造耗时-8%", mod: { firePow: 0.1, trade: 0.08, buildRed: 0.08 } },
+    mp_han_east: { origin: "原版", name: "云台二十八将", need: 2, label: "云台二十八将：≥2位在朝，骑兵+10%、士气+6、战损-6%", mod: { cavPow: 0.1, morale: 6, casualtyCut: 0.06 } },
+    mp_craft_sages: { origin: "原版", name: "天工格物", need: 2, label: "天工格物：≥2位在朝，建造耗时-12%、工匠+4、作坊+12%、火器+8%", mod: { buildRed: 0.12, craftsmen: 4, workshop: 0.12, firePow: 0.08 } },
+    mp_world_heroes: { origin: "原版", name: "寰宇雄才", need: 2, label: "寰宇雄才：≥2位在朝，全军战力+10%、火器+8%、商税+8%（≥4位翻倍）", mod: { combat: 0.1, firePow: 0.08, trade: 0.08 } },
+    mp_qin_mie: { origin: "原版", name: "秦灭六国", need: 2, label: "秦灭六国：≥2位在朝，攻城+12%、全军战力+8%、征兵费-8%（≥4位翻倍）", mod: { siegeBonus: 0.12, combat: 0.08, recruitCut: 0.08 } },
+    mp_wei_謀: { origin: "原版", name: "曹魏谋主", need: 2, label: "曹魏谋主：≥2位在朝，诏令+1、密探效率+12%、敌军士气-6", mod: { apBonus: 1, spySpeed: 0.12, enemyMoraleCut: 6 } },
+    mp_wu_dudu: { origin: "原版", name: "江东都督", need: 2, label: "江东都督：≥2位在朝，水师+16%、火攻攻城+8%、商税+6%", mod: { navPow: 0.16, siegeBonus: 0.08, trade: 0.06 } },
+    mp_shu_wuhu: { origin: "原版", name: "五虎虎威", need: 2, label: "五虎虎威：≥2位在朝，全军战力+10%、骑兵+8%、士气+6", mod: { combat: 0.1, cavPow: 0.08, morale: 6 } },
+    mp_ming_qi: { origin: "原版", name: "戚家军威", need: 2, label: "戚家军威：≥2位在朝，火器+12%、水师+10%、战损-8%", mod: { firePow: 0.12, navPow: 0.1, casualtyCut: 0.08 } },
+    mp_zhuzi: { origin: "原版", name: "诸子百家", need: 2, label: "诸子百家：≥2位在朝，科举+10、民心+6%、策卡冷却额外-1", mod: { examMoral: 10, popularity: 0.06 }, cdCut: 1 }
+  };
+  const CONSORT_CARD_AFFIX_V61 = {
+    cp_four_beauties: { origin: "原版", name: "沉鱼落雁·闭月羞花", need: 1, label: "四大美人：在宫商税+10%、魅力增速+20%、东厂+10%（≥2位同宫孕率+10%且翻倍）", mod: { trade: 0.1, charmBonus: 0.2, spySpeed: 0.1 }, pregRate: 0.1 },
+    cp_huanfei_yanshou: { origin: "原版", name: "环肥燕瘦", need: 1, label: "环肥燕瘦：在宫翻牌好感+5、每月皇帝体力+6、商税+8%", mod: { trade: 0.08 }, moodMonthly: 6, affBonus: 5 },
+    cp_jiangdong_erqiao: { origin: "原版", name: "江东二乔", need: 1, label: "江东二乔：在宫水师+10%、后宫妒意月降-4、科举+5", mod: { navPow: 0.1, examMoral: 5 }, harmony: 4 },
+    cp_qinhuai: { origin: "原版", name: "秦淮八艳", need: 1, label: "秦淮八艳：在宫商税+12%、科举+6、东厂情报+8%", mod: { trade: 0.12, examMoral: 6, spySpeed: 0.08 } },
+    cp_tang_beauties: { origin: "原版", name: "盛唐风华", need: 1, label: "盛唐风华：在宫民心+6%、商税+8%、皇嗣资质月增+1", mod: { popularity: 0.06, trade: 0.08 }, heirApt: 1 },
+    cp_song_talents: { origin: "原版", name: "宋韵才女", need: 1, label: "宋韵才女：在宫科举+10、每月皇帝文学+2、皇嗣资质月增+1", mod: { examMoral: 10 }, heirApt: 1 },
+    cp_han_virtue: { origin: "原版", name: "汉室贤妃", need: 1, label: "汉室贤妃：在宫维持费-8%、孕率+12%、后宫妒意月降-4", mod: { upkeepCut: 0.08 }, pregRate: 0.12, harmony: 4 },
+    cp_wei_jin: { origin: "原版", name: "魏晋风骨", need: 1, label: "魏晋风骨：在宫科举+8、魅力增速+15%、民心+4%", mod: { examMoral: 8, charmBonus: 0.15, popularity: 0.04 } },
+    cp_heroines: { origin: "原版", name: "巾帼助阵", need: 1, label: "巾帼助阵：在宫全军战力+8%、士气+8、骑兵+6%", mod: { combat: 0.08, morale: 8, cavPow: 0.06 } },
+    cp_jiangnan: { origin: "原版", name: "江南才媛", need: 1, label: "江南才媛：在宫商税+10%、维持费-5%、翻牌好感+3", mod: { trade: 0.1, upkeepCut: 0.05 }, affBonus: 3 },
+    cp_silk_road: { origin: "原版", name: "丝路芳华", need: 1, label: "丝路芳华：在宫商税+12%、叛乱率-6%、每月皇帝健康+2", mod: { trade: 0.12, rebelCut: 0.06 }, healthMonthly: 2 },
+    cp_world_queens: { origin: "原版", name: "四海明珠", need: 1, label: "四海明珠：在宫商税+10%、水师+10%、全军士气+5", mod: { trade: 0.1, navPow: 0.1, morale: 5 } },
+    cp_changsun: { origin: "原版", name: "贞观贤后", need: 1, label: "贞观贤后：长孙在宫民心+8%、田赋+6%、后宫妒意月降-5", mod: { popularity: 0.08, tax: 0.06 }, harmony: 5 },
+    cp_yang: { origin: "原版", name: "霓裳羽衣", need: 1, label: "霓裳羽衣：玉环在宫翻牌好感+6、商税+8%、每月皇帝体力+5", mod: { trade: 0.08 }, affBonus: 6, moodMonthly: 5 },
+    cp_qingzhao: { origin: "原版", name: "易安词宗", need: 1, label: "易安词宗：清照在宫科举+10、皇嗣资质月增+1", mod: { examMoral: 10 }, heirApt: 1 },
+    cp_xiangfei: { origin: "原版", name: "西域奇香", need: 1, label: "西域奇香：香妃在宫每月皇帝健康+2、叛乱率-6%、翻牌好感+5", mod: { rebelCut: 0.06 }, healthMonthly: 2, affBonus: 5 }
+  };
+  function getTrainCardAffix(card) {
+    if (!card) return null;
+    if (TRAIN_CARD_AFFIX_V61[card.id]) return TRAIN_CARD_AFFIX_V61[card.id];
+    const nm = card.name || "";
+    if (/将|军|武|战|骑|兵|虎|岳|戚|辽|边|帅/.test(nm)) {
+      return { origin: "衍伸", name: "同袍军威", need: 2, label: "同袍军威：≥2位在朝，全军战力+8%、士气+5（金/橙卡≥4位翻倍）", mod: { combat: 0.08, morale: 5 } };
+    }
+    if (/工|格物|医|匠|历/.test(nm)) {
+      return { origin: "衍伸", name: "百工薪火", need: 2, label: "百工薪火：≥2位在朝，建造耗时-8%、作坊+6%、工匠+2", mod: { buildRed: 0.08, workshop: 0.06, craftsmen: 2 } };
+    }
+    if (/文|儒|诗|才|学|百家|经世/.test(nm)) {
+      return { origin: "衍伸", name: "同门文脉", need: 2, label: "同门文脉：≥2位在朝，科举+8、民心+4%（金/橙卡≥4位翻倍）", mod: { examMoral: 8, popularity: 0.04 } };
+    }
+    return { origin: "衍伸", name: "共治庙堂", need: 2, label: "共治庙堂：≥2位在朝，田赋+6%、商税+5%、诏令+0.5", mod: { tax: 0.06, trade: 0.05, apBonus: 0.5 } };
+  }
+  function getConsortCardAffix(card) {
+    if (!card) return null;
+    if (CONSORT_CARD_AFFIX_V61[card.id]) return CONSORT_CARD_AFFIX_V61[card.id];
+    const nm = card.name || "";
+    if (/巾帼|将|良玉|红玉|桂英|尚香|平阳/.test(nm)) {
+      return { origin: "衍伸", name: "巾帼助威", need: 1, label: "巾帼助威：在宫全军士气+6、全军战力+5%", mod: { morale: 6, combat: 0.05 } };
+    }
+    if (/才|诗|文|道韫|文君|文姬|薛涛|紫式部/.test(nm)) {
+      return { origin: "衍伸", name: "才女佐政", need: 1, label: "才女佐政：在宫科举+6、皇嗣资质月微增", mod: { examMoral: 6 }, heirApt: 0.5 };
+    }
+    if (/后|贤|母|卫|阴|富察|大玉儿|邓/.test(nm)) {
+      return { origin: "衍伸", name: "贤后护嗣", need: 1, label: "贤后护嗣：在宫孕率+8%、维持费-5%、后宫妒意月降-3", mod: { upkeepCut: 0.05 }, pregRate: 0.08, harmony: 3 };
+    }
+    return { origin: "衍伸", name: "红袖添香", need: 1, label: "红袖添香：在宫翻牌好感+3、商税+5%、每月皇帝体力+3", mod: { trade: 0.05 }, affBonus: 3, moodMonthly: 3 };
+  }
+  const WUXING_CATS = [
+    { id: "econ", name: "💰 经济祥瑞" },
+    { id: "mil", name: "⚔️ 军事祥瑞" },
+    { id: "pol", name: "🏛️ 内政祥瑞" },
+    { id: "harem", name: "🌸 后宫奇遇" }
+  ];
+  const WUXING_BUFFS_V61 = [
+    // 经济 (6)
+    { id: "wx_tax_4", cat: "econ", name: "黄龙·税率+4%", tier: "gold", desc: "全国税率/田赋永久+4%，稳定增收", mod: { tax: 0.04 } },
+    { id: "wx_city_15", cat: "econ", name: "地母·城池收入+15%", tier: "gold", desc: "城池田赋与作坊综合收入永久+15%", mod: { tax: 0.08, workshop: 0.07 } },
+    { id: "wx_trade_30", cat: "econ", name: "水德·贸易商税+30%", tier: "gold", desc: "海陆贸易与商税收益永久+30%", mod: { trade: 0.3 } },
+    { id: "wx_grain_12", cat: "econ", name: "木德·每月农业+12%", tier: "orange", desc: "全国粮产永久+12%、灾疫减免+6%", mod: { grain: 0.12, disasterCut: 0.06 } },
+    { id: "wx_iron_15", cat: "econ", name: "镇星·矿冶铁产+15%", tier: "purple", desc: "铁矿产出永久+15%、建造耗时-8%", mod: { ironMod: 0.15, buildRed: 0.08 } },
+    { id: "wx_upkeep_10", cat: "econ", name: "天府·岁出节流-10%", tier: "orange", desc: "军政维持与官俸消耗永久-10%", mod: { upkeepCut: 0.1 } },
+    // 军事 (6)
+    { id: "wx_combat_12", cat: "mil", name: "金德·全军战力+12%", tier: "gold", desc: "全军基础战力永久+12%、野战骰面+0.5", mod: { combat: 0.12, diceBonus: 0.5 } },
+    { id: "wx_cap_boost", cat: "mil", name: "武曲·带兵征募强军", tier: "gold", desc: "征兵费-12%、军粮补给-10%、士气+8", mod: { recruitCut: 0.12, supplyCut: 0.1, morale: 8 } },
+    { id: "wx_cav_15", cat: "mil", name: "白虎·铁骑突袭+15%", tier: "orange", desc: "骑兵战力永久+15%、掠夺+10%", mod: { cavPow: 0.15, lootBonus: 0.1 } },
+    { id: "wx_fire_15", cat: "mil", name: "荧惑·神机火器+15%", tier: "orange", desc: "火器战力永久+15%、攻城+8%", mod: { firePow: 0.15, siegeBonus: 0.08 } },
+    { id: "wx_nav_18", cat: "mil", name: "辰星·楼船水师+18%", tier: "purple", desc: "水师战力永久+18%、商税+6%", mod: { navPow: 0.18, trade: 0.06 } },
+    { id: "wx_wall_15", cat: "mil", name: "土德·固城铁壁+15%", tier: "purple", desc: "守城战力永久+15%、战损-8%", mod: { wallBonus: 0.15, casualtyCut: 0.08 } },
+    // 内政 (6)
+    { id: "wx_central_10", cat: "pol", name: "紫微·中央官技+10%", tier: "gold", desc: "中央官员岗位与星斗技能效果永久+10%（可叠加）", mod: {}, centralMult: 0.1 },
+    { id: "wx_ap_1", cat: "pol", name: "北斗·每月诏令+1", tier: "gold", desc: "每月可用诏令永久+1", mod: { apBonus: 1 } },
+    { id: "wx_cd_1", cat: "pol", name: "太乙·策卡冷却-1", tier: "gold", desc: "所有冷却中策卡每月额外缩短 1 月", mod: {}, cdCut: 1 },
+    { id: "wx_exam_12", cat: "pol", name: "文曲·科举名臣+12", tier: "orange", desc: "科举名臣率+12、全朝忠诚+6", mod: { examMoral: 12, loyaltyBonus: 6 } },
+    { id: "wx_spy_18", cat: "pol", name: "玄武·厂卫密探+18%", tier: "purple", desc: "东厂查案+18%、抄家收益+15%、叛乱-8%", mod: { spySpeed: 0.18, spyLoot: 0.15, rebelCut: 0.08 } },
+    { id: "wx_pop_10", cat: "pol", name: "麒麟·仁政民心+10%", tier: "orange", desc: "民心加成+10%、每月民心+1", mod: { popularity: 0.1 }, monthly: { popularity: 1 } },
+    // 后宫奇遇 (6)
+    { id: "wx_preg_15", cat: "harem", name: "凤凰·龙嗣兴旺+15%", tier: "gold", desc: "翻牌孕率永久+15%、皇嗣资质月增+1", mod: {}, harem: { pregRate: 0.15, heirApt: 1 } },
+    { id: "wx_health_2", cat: "harem", name: "南斗·延年益寿+2", tier: "gold", desc: "每月皇帝健康+2、体力+5", mod: {}, harem: { healthMonthly: 2, moodMonthly: 5 } },
+    { id: "wx_harmony_5", cat: "harem", name: "青龙·六宫和睦", tier: "orange", desc: "后宫妒意月降-5、翻牌好感+4", mod: {}, harem: { harmony: 5, affBonus: 4 } },
+    { id: "wx_charm_20", cat: "harem", name: "红鸾·倾城魅力+20%", tier: "orange", desc: "魅力增速+20%、每月皇帝魅力+2", mod: { charmBonus: 0.2 }, monthly: { charm: 2 } },
+    { id: "wx_heir_2", cat: "harem", name: "天相·东宫明珠", tier: "purple", desc: "皇嗣每月全维资质额外+2、文学+1", mod: {}, harem: { heirApt: 2 }, monthly: { intel: 1 } },
+    { id: "wx_craft_4", cat: "harem", name: "太白·奇巧百工+4", tier: "purple", desc: "工匠上限+4、作坊+10%、商税+6%", mod: { craftsmen: 4, workshop: 0.1, trade: 0.06 } }
+  ];
+  const WUXING_ORDER = [
+    { key: "jin", label: "金", color: "#e5c158", next: "水" },
+    { key: "shui", label: "水", color: "#5ba4e5", next: "木" },
+    { key: "mu", label: "木", color: "#68c481", next: "火" },
+    { key: "huo", label: "火", color: "#e06b58", next: "土" },
+    { key: "tu", label: "土", color: "#c9965c", next: "金" }
+  ];
+  function patchWuxingCard() {
+    try {
+      if (typeof POLICY_CARDS === "undefined") return;
+      POLICY_CARDS.forEach(function(c) {
+        if (c && c.name === "五行谶纬") {
+          c.cd = 24;
+          c.desc = "机制：开启【五行推演】四类（经济/军事/内政/后宫奇遇）24 种永久祥瑞直取，或玩五行排阵小游戏额外获赏（冷却24月）。";
+          c.v61patched = true;
+        }
+      });
+    } catch (e) {
+    }
+  }
+  function collectMinisterTraitSummary(g) {
+    const mod = {};
+    const monthly = { heirApt: 0, intel: 0, moral: 0, admin: 0, health: 0, silver: 0 };
+    let traitCount = 0, origCount = 0, extCount = 0;
+    const activeIds = {};
+    (g && g.ministers || []).forEach(function(m) {
+      const info = getMinisterTraits(m);
+      if (info.source === "原版") origCount++;
+      else extCount++;
+      const inOffice = Object.values(g.offices || {}).indexOf(m.id) >= 0;
+      const scale = inOffice ? 1 : 0.65;
+      info.traits.forEach(function(tr) {
+        traitCount++;
+        activeIds[tr.id] = (activeIds[tr.id] || 0) + 1;
+        addMod(mod, tr.mod, scale);
+        if (tr.monthly) {
+          Object.keys(tr.monthly).forEach(function(k) {
+            monthly[k] = (monthly[k] || 0) + tr.monthly[k] * scale;
+          });
+        }
+      });
+    });
+    if (mod.tax > 0.45) mod.tax = 0.45;
+    if (mod.trade > 0.45) mod.trade = 0.45;
+    if (mod.combat > 0.4) mod.combat = 0.4;
+    if (mod.upkeepCut > 0.25) mod.upkeepCut = 0.25;
+    if (mod.buildRed > 0.25) mod.buildRed = 0.25;
+    if (mod.apBonus > 2) mod.apBonus = 2;
+    return { mod, monthly, traitCount, origCount, extCount, activeIds };
+  }
+  function collectConsortTraitSummary(g) {
+    const mod = {};
+    const harem = { affBonus: 0, pregRate: 0, heirApt: 0, healthMonthly: 0, moodMonthly: 0, harmony: 0 };
+    let traitCount = 0, origCount = 0, extCount = 0;
+    (g && g.harem || []).forEach(function(c) {
+      if (c.rank === "冷宫罪妃") return;
+      const info = getConsortTraits(c);
+      if (info.source === "原版") origCount++;
+      else extCount++;
+      info.traits.forEach(function(tr) {
+        traitCount++;
+        addMod(mod, tr.mod, 1);
+        if (tr.harem) {
+          harem.affBonus += num(tr.harem.affBonus, 0);
+          harem.pregRate += num(tr.harem.pregRate, 0);
+          harem.heirApt += num(tr.harem.heirApt, 0);
+          harem.healthMonthly += num(tr.harem.healthMonthly, 0);
+          harem.moodMonthly += num(tr.harem.moodMonthly, 0);
+          harem.harmony += num(tr.harem.harmony, 0);
+        }
+      });
+    });
+    if (mod.tax > 0.25) mod.tax = 0.25;
+    if (mod.trade > 0.3) mod.trade = 0.3;
+    if (mod.combat > 0.2) mod.combat = 0.2;
+    if (mod.upkeepCut > 0.2) mod.upkeepCut = 0.2;
+    harem.pregRate = clampN(harem.pregRate, -0.15, 0.35);
+    return { mod, harem, traitCount, origCount, extCount };
+  }
+  function collectPackAffixSummary(g) {
+    const res = { train: null, consort: null, mod: {}, harem: { pregRate: 0, heirApt: 0, healthMonthly: 0, moodMonthly: 0, harmony: 0, affBonus: 0 }, cdCut: 0 };
+    if (!g || !g.loadout) return res;
+    try {
+      if (g.loadout.ministerPackId && typeof MINISTER_PACK_CARDS !== "undefined") {
+        const tc = MINISTER_PACK_CARDS.find(function(x) {
+          return x.id === g.loadout.ministerPackId;
+        });
+        if (tc) {
+          const aff = getTrainCardAffix(tc);
+          const ids = tc.ministers || [];
+          const inCourt = (g.ministers || []).filter(function(m) {
+            return ids.indexOf(m.id) >= 0;
+          }).length;
+          const full = ids.length <= 3 ? inCourt >= ids.length && ids.length >= 2 : inCourt >= 4;
+          const level = full && (tc.rarity === "gold" || tc.rarity === "orange") ? 2 : inCourt >= aff.need ? 1 : 0;
+          res.train = { card: tc, affix: aff, inCourt, total: ids.length, level };
+          if (level > 0) {
+            addMod(res.mod, aff.mod, level);
+            if (aff.cdCut) res.cdCut += aff.cdCut;
+          }
+        }
+      }
+      if (g.loadout.consortPackId && typeof CONSORT_PACK_CARDS !== "undefined") {
+        const cc = CONSORT_PACK_CARDS.find(function(x) {
+          return x.id === g.loadout.consortPackId;
+        });
+        if (cc) {
+          const aff = getConsortCardAffix(cc);
+          const ids = cc.consorts || [];
+          const inPalace = (g.harem || []).filter(function(c) {
+            return c.rank !== "冷宫罪妃" && ids.indexOf(c.id) >= 0;
+          }).length;
+          const level = inPalace >= 2 ? 2 : inPalace >= aff.need ? 1 : 0;
+          res.consort = { card: cc, affix: aff, inPalace, total: ids.length, level };
+          if (level > 0) {
+            addMod(res.mod, aff.mod, level === 2 ? 1.5 : 1);
+            if (aff.pregRate) res.harem.pregRate += aff.pregRate;
+            if (aff.heirApt) res.harem.heirApt += aff.heirApt;
+            if (aff.healthMonthly) res.harem.healthMonthly += aff.healthMonthly;
+            if (aff.moodMonthly) res.harem.moodMonthly += aff.moodMonthly;
+            if (aff.harmony) res.harem.harmony += aff.harmony;
+            if (aff.affBonus) res.harem.affBonus += aff.affBonus;
+          }
+        }
+      }
+    } catch (e) {
+    }
+    return res;
+  }
+  function computeCentralOfficialBaseMods(g) {
+    const base = {
+      tax: 0,
+      trade: 0,
+      grain: 0,
+      ironMod: 0,
+      workshop: 0,
+      upkeepCut: 0,
+      supplyCut: 0,
+      buildRed: 0,
+      craftsmen: 0,
+      combat: 0,
+      firePow: 0,
+      cavPow: 0,
+      navPow: 0,
+      morale: 0,
+      diceBonus: 0,
+      siegeBonus: 0,
+      wallBonus: 0,
+      casualtyCut: 0,
+      recruitCut: 0,
+      spySpeed: 0,
+      spyLoot: 0,
+      examMoral: 0,
+      apBonus: 0,
+      popularity: 0,
+      rebelCut: 0,
+      disasterCut: 0,
+      charmBonus: 0,
+      enemyMoraleCut: 0,
+      lootBonus: 0,
+      loyaltyBonus: 0
+    };
+    if (!g || !g.offices) return base;
+    Object.keys(g.offices).forEach(function(offId) {
+      const minId = g.offices[offId];
+      if (!minId) return;
+      const min = (g.ministers || []).find(function(x) {
+        return x.id === minId;
+      });
+      if (!min) return;
+      let tier = 1;
+      try {
+        if (typeof getOfficeTier === "function") tier = getOfficeTier(min, offId);
+      } catch (e) {
+      }
+      if (offId === "pm") base.tax += 0.04 * tier;
+      if (offId === "marshal") base.combat += 0.03 * tier;
+      if (offId === "li") base.examMoral += 3 * tier;
+      if (offId === "hu") base.trade += 0.04 * tier;
+      if (offId === "li2") base.popularity += 0.03 * tier;
+      if (offId === "bing") base.upkeepCut += 0.04 * tier;
+      if (offId === "xing") base.spySpeed += 0.08 * tier;
+      if (offId === "gong") base.buildRed += 0.04 * tier;
+      try {
+        if (typeof isMinisterStarActive === "function" && isMinisterStarActive(g, min) && min.starMod) {
+          addMod(base, min.starMod, 1);
+        }
+      } catch (e) {
+      }
+    });
+    return base;
+  }
+  function collectWuxingSummary(g) {
+    const S = ensureV61(g);
+    const mod = {};
+    const monthly = { popularity: 0, charm: 0, intel: 0 };
+    const harem = { pregRate: 0, heirApt: 0, healthMonthly: 0, moodMonthly: 0, harmony: 0, affBonus: 0 };
+    let centralMult = 0, cdCut = 0;
+    (S && S.wuxingBuffs || []).forEach(function(bid) {
+      const b = WUXING_BUFFS_V61.find(function(x) {
+        return x.id === bid;
+      });
+      if (!b) return;
+      addMod(mod, b.mod, 1);
+      if (b.centralMult) centralMult += b.centralMult;
+      if (b.cdCut) cdCut += b.cdCut;
+      if (b.monthly) Object.keys(b.monthly).forEach(function(k) {
+        monthly[k] = (monthly[k] || 0) + b.monthly[k];
+      });
+      if (b.harem) Object.keys(b.harem).forEach(function(k) {
+        harem[k] = (harem[k] || 0) + b.harem[k];
+      });
+    });
+    return { mod, monthly, harem, centralMult, cdCut, buffs: S && S.wuxingBuffs || [] };
+  }
+  if (typeof getActiveMods === "function") {
+    const _origGetActiveModsV61 = getActiveMods;
+    getActiveMods = function(g, m) {
+      const mods = _origGetActiveModsV61(g, m);
+      try {
+        if (!g) return mods;
+        const ms = collectMinisterTraitSummary(g);
+        const cs = collectConsortTraitSummary(g);
+        const ps = collectPackAffixSummary(g);
+        const wx = collectWuxingSummary(g);
+        addMod(mods, ms.mod, 1);
+        addMod(mods, cs.mod, 1);
+        addMod(mods, ps.mod, 1);
+        addMod(mods, wx.mod, 1);
+        if (wx.centralMult > 0) {
+          const centralBase = computeCentralOfficialBaseMods(g);
+          addMod(mods, centralBase, wx.centralMult);
+        }
+        mods.buildRed = Math.min(0.85, mods.buildRed);
+        mods.upkeepCut = Math.min(0.7, mods.upkeepCut);
+        mods.supplyCut = Math.min(0.7, mods.supplyCut);
+      } catch (e) {
+        console.error("v61 getActiveMods", e);
+      }
+      return mods;
+    };
+  }
+  function applyMonthlyV61(g) {
+    if (!g || g.gameOver) return;
+    ensureV61(g);
+    const ms = collectMinisterTraitSummary(g);
+    const cs = collectConsortTraitSummary(g);
+    const ps = collectPackAffixSummary(g);
+    const wx = collectWuxingSummary(g);
+    if (g.stats) {
+      if (ms.monthly.intel >= 1) g.stats.intel = (g.stats.intel || 0) + Math.min(3, Math.floor(ms.monthly.intel));
+      if (ms.monthly.moral >= 1) g.stats.moral = (g.stats.moral || 0) + Math.min(3, Math.floor(ms.monthly.moral));
+      if (ms.monthly.admin >= 1) g.stats.admin = (g.stats.admin || 0) + Math.min(3, Math.floor(ms.monthly.admin));
+      if (wx.monthly.charm > 0) g.stats.charm = (g.stats.charm || 0) + wx.monthly.charm;
+      if (wx.monthly.intel > 0) g.stats.intel = (g.stats.intel || 0) + wx.monthly.intel;
+    }
+    if (ms.monthly.silver < 0) {
+      g.silver = Math.max(0, (g.silver || 0) + Math.round(ms.monthly.silver));
+    }
+    if (wx.monthly.popularity > 0) {
+      g.popularity = clampN((g.popularity || 50) + wx.monthly.popularity, 0, 100);
+    }
+    const hGain = Math.min(4, Math.floor(num(ms.monthly.health, 0) + cs.harem.healthMonthly + ps.harem.healthMonthly + wx.harem.healthMonthly));
+    if (hGain > 0) g.emperorHealth = clampN((g.emperorHealth || 80) + hGain, 0, 100);
+    const mGain = Math.min(12, Math.floor(cs.harem.moodMonthly + ps.harem.moodMonthly + wx.harem.moodMonthly));
+    if (mGain > 0 && typeof g.emperorStamina === "number") {
+      g.emperorStamina = clampN(g.emperorStamina + mGain, 0, 100);
+    }
+    const harm = clampN(Math.round(cs.harem.harmony + ps.harem.harmony + wx.harem.harmony), -6, 10);
+    if (harm !== 0 && Array.isArray(g.harem)) {
+      g.harem.forEach(function(c) {
+        if (c.rank !== "冷宫罪妃" && typeof c.jealousy === "number") {
+          c.jealousy = clampN(c.jealousy - harm, 0, 100);
+        }
+      });
+    }
+    const heirGain = Math.min(3, Math.floor(num(ms.monthly.heirApt, 0) + cs.harem.heirApt + ps.harem.heirApt + wx.harem.heirApt));
+    if (heirGain > 0 && Array.isArray(g.heirs)) {
+      g.heirs.forEach(function(h) {
+        if (typeof h.aptitude === "number") h.aptitude = Math.min(100, h.aptitude + heirGain);
+        if (typeof h.talent === "number") h.talent = Math.min(100, h.talent + heirGain);
+      });
+    }
+    const cdCut = (ps.cdCut || 0) + (wx.cdCut || 0);
+    if (cdCut > 0 && g.policyCooldowns) {
+      Object.keys(g.policyCooldowns).forEach(function(k) {
+        if (g.policyCooldowns[k] > 0) g.policyCooldowns[k] = Math.max(0, g.policyCooldowns[k] - cdCut);
+      });
+    }
+  }
+  if (typeof advanceMonth === "function") {
+    const _origAdvV61 = advanceMonth;
+    advanceMonth = function(g, m) {
+      const r = _origAdvV61.apply(this, arguments);
+      try {
+        if (!r || r.ok !== false) applyMonthlyV61(g);
+      } catch (e) {
+        console.error("v61 month", e);
+      }
+      return r;
+    };
+  }
+  function applyConsortVisitTraits(g, c, beforePreg) {
+    if (!g || !c) return "";
+    const info = getConsortTraits(c);
+    const ps = collectPackAffixSummary(g);
+    const wx = collectWuxingSummary(g);
+    let affExtra = ps.harem.affBonus + wx.harem.affBonus;
+    let pregExtra = ps.harem.pregRate + wx.harem.pregRate;
+    const statGains = [];
+    info.traits.forEach(function(tr) {
+      if (!tr.harem) return;
+      if (tr.harem.affBonus) affExtra += tr.harem.affBonus;
+      if (tr.harem.pregRate) pregExtra += tr.harem.pregRate;
+      if (tr.harem.visitStat && g.stats) {
+        Object.keys(tr.harem.visitStat).forEach(function(sk) {
+          const dv = tr.harem.visitStat[sk];
+          g.stats[sk] = (g.stats[sk] || 0) + dv;
+          const labelMap = { intel: "文学", admin: "政务", military: "武艺", charm: "魅力", moral: "道德" };
+          statGains.push((labelMap[sk] || sk) + "+" + dv);
+        });
+      }
+    });
+    if (affExtra > 0) c.affection = clampN(num(c.affection, 60) + Math.min(10, affExtra), 0, 100);
+    let pregTriggered = false;
+    const turnNow = g.turn || 1;
+    const blocked = (c.contraceptUntilV60 || 0) >= turnNow;
+    if (!beforePreg && !c.pregnant && !blocked && pregExtra > 0 && Math.random() < clampN(pregExtra, 0.02, 0.45)) {
+      c.pregnant = 1;
+      pregTriggered = true;
+    }
+    const notes = [];
+    if (affExtra > 0) notes.push("词条好感+" + Math.min(10, affExtra));
+    if (statGains.length) notes.push(statGains.join("、"));
+    if (pregTriggered) notes.push("旺嗣词条喜得龙嗣");
+    return notes.join(" · ");
+  }
+  if (typeof advanceConsortCourtship === "function") {
+    const _origCourtshipV61 = advanceConsortCourtship;
+    advanceConsortCourtship = function(g, m, id, mode) {
+      const c = g && g.harem ? g.harem.find(function(x) {
+        return x.id === id;
+      }) : null;
+      const before = c ? c.pregnant || 0 : 0;
+      const r = _origCourtshipV61.apply(this, arguments);
+      try {
+        if (c && (!r || r.ok !== false)) {
+          const note = applyConsortVisitTraits(g, c, before);
+          if (note && r && r.msg) r.msg += "【" + note + "】";
+        }
+      } catch (e) {
+      }
+      return r;
+    };
+  }
+  const UI61 = { wuxing: null };
+  let _wuxingCommitting = false;
+  function checkWuxingPlayable(g, cardId) {
+    if (!g) return "未进入对局";
+    patchWuxingCard();
+    const card = (typeof POLICY_CARDS !== "undefined" ? POLICY_CARDS : []).find(function(c) {
+      return c.id === cardId || c.name === "五行谶纬";
+    });
+    if (!card) return "未找到《五行谶纬》";
+    if (g.policyUsedThisMonth) return "本月早朝已颁行策卡";
+    if (num(g.ap, 0) <= 0) return "本月诏令已耗尽";
+    if ((g.policyCooldowns && g.policyCooldowns[card.id]) > 0) return "冷却中（余" + g.policyCooldowns[card.id] + "月）";
+    if (num(card.costSilver, 0) > num(g.silver, 0)) return "国库银两不足";
+    return "";
+  }
+  function openWuxingModal(g, cardId) {
+    patchWuxingCard();
+    const card = (typeof POLICY_CARDS !== "undefined" ? POLICY_CARDS : []).find(function(c) {
+      return c.id === cardId || c.name === "五行谶纬";
+    });
+    if (!card) return { ok: false, msg: "未找到《五行谶纬》" };
+    UI61.wuxing = { cardId: card.id, cat: "econ", mode: "pick", targetBuffId: null, step: 0, shuffled: null, msg: "" };
+    try {
+      if (typeof render === "function") render();
+    } catch (e) {
+    }
+    return { ok: true, cardId: card.id };
+  }
+  function startWuxingMiniGame(buffId) {
+    if (!UI61.wuxing) return;
+    const arr = WUXING_ORDER.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    UI61.wuxing.mode = "game";
+    UI61.wuxing.targetBuffId = buffId;
+    UI61.wuxing.step = 0;
+    UI61.wuxing.shuffled = arr;
+    UI61.wuxing.msg = "按五行相生之序依次点亮：金 → 水 → 木 → 火 → 土";
+  }
+  function claimWuxingBuff(g, buffId, wonMiniGame) {
+    if (!g) return { ok: false, msg: "无对局状态" };
+    patchWuxingCard();
+    const S = ensureV61(g);
+    const b = WUXING_BUFFS_V61.find(function(x) {
+      return x.id === buffId;
+    });
+    if (!b) return { ok: false, msg: "未找到祥瑞" };
+    if (S.wuxingBuffs.indexOf(b.id) >= 0) return { ok: false, msg: "已拥有该永久祥瑞" };
+    const card = (typeof POLICY_CARDS !== "undefined" ? POLICY_CARDS : []).find(function(c) {
+      return UI61.wuxing && c.id === UI61.wuxing.cardId || c.name === "五行谶纬";
+    });
+    if (card && typeof playPolicyCard === "function") {
+      const prevLen = g.v60 && Array.isArray(g.v60.permBuffs) ? g.v60.permBuffs.length : 0;
+      _wuxingCommitting = true;
+      let res = null;
+      try {
+        res = playPolicyCard(g, metaOf(), card.id);
+      } finally {
+        _wuxingCommitting = false;
+      }
+      if (g.v60 && Array.isArray(g.v60.permBuffs) && g.v60.permBuffs.length > prevLen) {
+        g.v60.permBuffs.length = prevLen;
+      }
+      if (res && res.ok === false) return res;
+      if (g.policyCooldowns) g.policyCooldowns[card.id] = 24;
+    }
+    S.wuxingBuffs.push(b.id);
+    if (g.v60 && Array.isArray(g.v60.permBuffs) && g.v60.permBuffs.indexOf(b.name) < 0) {
+      g.v60.permBuffs.push(b.name);
+    }
+    let bonusTxt = "";
+    if (wonMiniGame) {
+      S.wuxingGamesWon = (S.wuxingGamesWon || 0) + 1;
+      g.silver = (g.silver || 0) + 15e4;
+      g.popularity = clampN((g.popularity || 50) + 3, 0, 100);
+      bonusTxt = " · 五行排阵大捷赏银15万、民心+3！";
+    }
+    if (Array.isArray(g.chronicle)) {
+      g.chronicle.unshift("【五行谶纬】推演择取永久祥瑞【" + b.name + "】：" + b.desc + bonusTxt);
+    }
+    UI61.wuxing = null;
+    return { ok: true, msg: "✨ 五行谶纬得【" + b.name + "】" + bonusTxt, buff: b };
+  }
+  if (typeof playPolicyCard === "function") {
+    const _origPlayPolicyV61 = playPolicyCard;
+    playPolicyCard = function(g, m, cardId) {
+      patchWuxingCard();
+      let card = null;
+      try {
+        card = (typeof POLICY_CARDS !== "undefined" ? POLICY_CARDS : []).find(function(c) {
+          return c.id === cardId;
+        });
+      } catch (e) {
+      }
+      if (card && card.name === "五行谶纬" && !_wuxingCommitting) {
+        const why = checkWuxingPlayable(g, cardId);
+        if (why) return { ok: false, msg: why };
+        openWuxingModal(g, cardId);
+        return { ok: true, msg: "请于【五行推演】中择取永久祥瑞" };
+      }
+      const r = _origPlayPolicyV61.apply(this, arguments);
+      if (card && card.name === "五行谶纬" && g && g.policyCooldowns) {
+        g.policyCooldowns[card.id] = 24;
+      }
+      return r;
+    };
+  }
+  function renderWuxingModalHtml() {
+    if (!UI61.wuxing || typeof G === "undefined" || !G) return "";
+    const S = ensureV61(G);
+    const owned = S.wuxingBuffs || [];
+    const st = UI61.wuxing;
+    const catTabs = WUXING_CATS.map(function(c) {
+      const cnt = WUXING_BUFFS_V61.filter(function(b) {
+        return b.cat === c.id && owned.indexOf(b.id) >= 0;
+      }).length;
+      return '<button type="button" class="btn btn-sm ' + (st.cat === c.id && st.mode === "pick" ? "btn-gold" : "") + '" data-v61="wx-cat" data-id="' + c.id + '">' + c.name + " (" + cnt + "/6)</button>";
+    }).join("");
+    let bodyHtml = "";
+    if (st.mode === "game" && st.targetBuffId) {
+      const tb = WUXING_BUFFS_V61.find(function(x) {
+        return x.id === st.targetBuffId;
+      });
+      const nextEl = WUXING_ORDER[st.step] ? WUXING_ORDER[st.step].label : "完成";
+      const btns = (st.shuffled || WUXING_ORDER).map(function(el) {
+        const idx = WUXING_ORDER.findIndex(function(x) {
+          return x.key === el.key;
+        });
+        const done = idx < st.step;
+        return '<button type="button" class="v61-wx-orb ' + (done ? "done" : "") + '" style="--orb:' + el.color + '" data-v61="wx-orb" data-key="' + el.key + '"><span>' + el.label + "</span><small>" + (done ? "已归位" : "点亮") + "</small></button>";
+      }).join("");
+      bodyHtml = '<div class="v61-wx-game"><div class="v61-wx-game-head">🎯 选定祥瑞：<b>' + E(tb ? tb.name : "") + '</b>（通关额外赏银 15 万 + 民心 +3）</div><div class="v61-wx-game-sub">' + E(st.msg) + " · 当前进度 " + st.step + "/5（下一行：<b>" + E(nextEl) + '</b>）</div><div class="v61-wx-orbs">' + btns + '</div><div class="v61-wx-game-foot"><button type="button" class="btn btn-sm" data-v61="wx-back">◀ 返回直取</button><button type="button" class="btn btn-sm btn-gold" data-v61="wx-direct" data-id="' + E(st.targetBuffId) + '">跳过小游戏直接领取</button></div></div>';
+    } else {
+      const list = WUXING_BUFFS_V61.filter(function(b) {
+        return b.cat === st.cat;
+      });
+      bodyHtml = '<div class="v61-wx-grid">' + list.map(function(b) {
+        const has = owned.indexOf(b.id) >= 0;
+        return '<div class="v61-wx-card ' + (has ? "owned" : "") + '"><div class="v61-wx-card-top"><span class="v61-tpill tier-' + b.tier + '">' + E(b.name) + "</span>" + (has ? '<span class="badge jade">已拥有</span>' : "") + '</div><div class="v61-wx-desc">' + E(b.desc) + "</div>" + (has ? "" : '<div class="v61-wx-acts"><button type="button" class="btn btn-sm btn-gold" data-v61="wx-direct" data-id="' + b.id + '">✨ 直接择取</button><button type="button" class="btn btn-sm" data-v61="wx-play" data-id="' + b.id + '">🎮 排阵赢赏</button></div>') + "</div>";
+      }).join("") + "</div>";
+    }
+    return '<div class="v60-backdrop" id="v61-wuxing-modal" data-v61="wx-backdrop"><div class="v60-modal v61-wx-modal" role="dialog" aria-label="五行推演"><div class="v60-modal-head"><div class="v60-modal-title">☯️ 五行谶纬 · 五行推演（已得 ' + owned.length + '/24 · 冷却24月）</div><button type="button" class="btn btn-sm" data-v61="wx-close">✕ 取消</button></div><div class="v60-modal-body"><div class="v60-tabs">' + catTabs + "</div>" + bodyHtml + "</div></div></div>";
+  }
+  function traitPillsHtml(info, compact) {
+    if (!info || !info.traits || !info.traits.length) return "";
+    const tag = '<span class="v61-src-tag ' + (info.source === "原版" ? "orig" : "ext") + '">' + info.source + "</span>";
+    const pills = info.traits.map(function(tr) {
+      return '<span class="v61-tpill tier-' + tr.tier + '" title="' + E(tr.name + "：" + tr.shortDesc) + '">' + E(tr.name) + "</span>";
+    }).join("");
+    const tip = compact ? "" : '<div class="v61-trait-tip">' + info.traits.map(function(tr) {
+      return E(tr.name) + "：" + E(tr.shortDesc);
+    }).join(" ｜ ") + "</div>";
+    return '<div class="v61-trait-bar">' + tag + pills + "</div>" + tip;
+  }
+  function formatModTotals(mod) {
+    const map = [
+      ["tax", "田赋", true],
+      ["trade", "商税", true],
+      ["grain", "粮产", true],
+      ["workshop", "作坊", true],
+      ["upkeepCut", "维持减免", true],
+      ["buildRed", "建造提速", true],
+      ["combat", "全军战力", true],
+      ["cavPow", "骑兵", true],
+      ["firePow", "火器", true],
+      ["navPow", "水师", true],
+      ["wallBonus", "守城", true],
+      ["siegeBonus", "攻城", true],
+      ["morale", "士气", false],
+      ["examMoral", "科举", false],
+      ["popularity", "民心", true],
+      ["spySpeed", "查案", true],
+      ["apBonus", "诏令", false]
+    ];
+    const parts = [];
+    map.forEach(function(item) {
+      const v = mod[item[0]];
+      if (v && Math.abs(v) >= 5e-3) parts.push(item[1] + (item[2] ? fmtPct(v) : fmtNum2(v)));
+    });
+    return parts.join(" · ") || "暂无额外加成";
+  }
+  if (typeof renderCourtMinisters === "function") {
+    const _origCourtMin = renderCourtMinisters;
+    renderCourtMinisters = function() {
+      let html = _origCourtMin.apply(this, arguments);
+      try {
+        if (typeof G !== "undefined" && G && Array.isArray(G.ministers)) {
+          G.ministers.forEach(function(m) {
+            const marker = 'data-upload-portrait="' + m.id + '"';
+            const idx = html.indexOf(marker);
+            if (idx < 0) return;
+            const info = getMinisterTraits(m);
+            const inject = '<div class="v61-min-traits" data-v61-min="' + E(m.id) + '">' + traitPillsHtml(info, false) + "</div>";
+            const cardEnd = html.indexOf("</div>\n          </div>", idx);
+            if (cardEnd > idx) {
+              html = html.slice(0, cardEnd) + inject + html.slice(cardEnd);
+            }
+          });
+        }
+      } catch (e) {
+      }
+      return html;
+    };
+  }
+  if (typeof v57ModalHtml === "function") {
+    const _origV57Modal = v57ModalHtml;
+    v57ModalHtml = function(p) {
+      let html = _origV57Modal.apply(this, arguments);
+      try {
+        if (p && p.kind === "consort" && typeof G !== "undefined" && G) {
+          const c = (G.harem || []).find(function(x) {
+            return x.id === p.id || x.name === p.name;
+          }) || (typeof CONSORTS_DB !== "undefined" ? CONSORTS_DB.find(function(x) {
+            return x.id === p.id || x.name === p.name;
+          }) : null);
+          if (c) {
+            const info = getConsortTraits(c);
+            const block = '<div class="v61-con-modal-traits" id="v61-consort-traits"><b>✨ 皇2个人词条</b>' + traitPillsHtml(info, false) + "</div>";
+            const pos = html.indexOf('<div class="v57-meters"');
+            if (pos > 0) html = html.slice(0, pos) + block + html.slice(pos);
+          }
+        }
+      } catch (e) {
+      }
+      return html;
+    };
+  }
+  function enhanceDomV61() {
+    patchWuxingCard();
+    const oldWx = document.getElementById("v61-wuxing-modal");
+    if (oldWx) oldWx.remove();
+    if (UI61.wuxing && typeof G !== "undefined" && G) {
+      document.body.insertAdjacentHTML("beforeend", renderWuxingModalHtml());
+    }
+    const detail = document.getElementById("v592-detail-modal");
+    if (detail && !detail.getAttribute("data-v61-done")) {
+      const titleEl = detail.querySelector(".v592-modal-title");
+      const bodyEl = detail.querySelector(".v592-modal-body");
+      if (titleEl && bodyEl) {
+        const tt = titleEl.textContent || "";
+        if (tt.indexOf("训卡") >= 0 && typeof MINISTER_PACK_CARDS !== "undefined") {
+          const mp = MINISTER_PACK_CARDS.find(function(c) {
+            return tt.indexOf(c.name) >= 0;
+          });
+          if (mp) {
+            const aff = getTrainCardAffix(mp);
+            const oldSyn = bodyEl.querySelector(".v60-syn");
+            if (oldSyn) oldSyn.textContent = "【" + aff.origin + "·" + aff.name + "】" + aff.label;
+            const memHtml = (mp.ministers || []).map(function(mid) {
+              const row = typeof MINISTERS_DB !== "undefined" ? MINISTERS_DB.find(function(r) {
+                return r[0] === mid;
+              }) : null;
+              if (!row) return "";
+              return '<div class="v61-mem-row"><b>' + E(row[1]) + "</b>" + traitPillsHtml(getMinisterTraits(row), true) + "</div>";
+            }).join("");
+            if (memHtml) {
+              const box = document.createElement("div");
+              box.className = "v61-detail-box";
+              box.innerHTML = '<div class="v61-detail-h">📜 训卡名臣个人词条（皇2体系）</div>' + memHtml;
+              bodyEl.appendChild(box);
+            }
+            detail.setAttribute("data-v61-done", "1");
+          }
+        } else if (tt.indexOf("妃卡") >= 0 && typeof CONSORT_PACK_CARDS !== "undefined") {
+          const cp = CONSORT_PACK_CARDS.find(function(c) {
+            return tt.indexOf(c.name) >= 0;
+          });
+          if (cp) {
+            const aff = getConsortCardAffix(cp);
+            const oldSyn = bodyEl.querySelector(".v60-syn");
+            if (oldSyn) oldSyn.textContent = "【" + aff.origin + "·" + aff.name + "】" + aff.label;
+            const memHtml = (cp.consorts || []).map(function(cid) {
+              const c = typeof CONSORTS_DB !== "undefined" ? CONSORTS_DB.find(function(x) {
+                return x.id === cid;
+              }) : null;
+              if (!c) return "";
+              return '<div class="v61-mem-row"><b>' + E(c.name) + "</b>" + traitPillsHtml(getConsortTraits(c), true) + "</div>";
+            }).join("");
+            if (memHtml) {
+              const box = document.createElement("div");
+              box.className = "v61-detail-box";
+              box.innerHTML = '<div class="v61-detail-h">🌸 妃卡名妃个人词条（皇2体系）</div>' + memHtml;
+              bodyEl.appendChild(box);
+            }
+            detail.setAttribute("data-v61-done", "1");
+          }
+        }
+      }
+    }
+    const deckPanel = document.getElementById("setup-deck-panel");
+    if (deckPanel) {
+      deckPanel.querySelectorAll('[data-v47="pick-mp"][data-id]').forEach(function(el) {
+        const id = el.getAttribute("data-id");
+        const c = typeof MINISTER_PACK_CARDS !== "undefined" ? MINISTER_PACK_CARDS.find(function(x) {
+          return x.id === id;
+        }) : null;
+        if (!c) return;
+        const aff = getTrainCardAffix(c);
+        const synEl = el.querySelector(".v60-syn");
+        if (synEl) synEl.textContent = "【" + aff.origin + "·" + aff.name + "】" + aff.label;
+      });
+      deckPanel.querySelectorAll('[data-v47="pick-cp"][data-id]').forEach(function(el) {
+        const id = el.getAttribute("data-id");
+        const c = typeof CONSORT_PACK_CARDS !== "undefined" ? CONSORT_PACK_CARDS.find(function(x) {
+          return x.id === id;
+        }) : null;
+        if (!c) return;
+        const aff = getConsortCardAffix(c);
+        const synEl = el.querySelector(".v60-syn");
+        if (synEl) synEl.textContent = "【" + aff.origin + "·" + aff.name + "】" + aff.label;
+      });
+    }
+    if (typeof G === "undefined" || !G) return;
+    document.querySelectorAll('[data-v49="zichen-flip"][data-id], [data-v57="profile"][data-kind="consort"][data-id]').forEach(function(btn) {
+      const card = btn.closest(".card, .v57-zc-card, .v57-crow");
+      if (!card || card.querySelector(".v61-con-traits")) return;
+      const cid = btn.getAttribute("data-id");
+      const c = (G.harem || []).find(function(x) {
+        return x.id === cid;
+      });
+      if (!c) return;
+      const info = getConsortTraits(c);
+      const div = document.createElement("div");
+      div.className = "v61-con-traits";
+      div.setAttribute("data-v61-con", c.id);
+      div.innerHTML = traitPillsHtml(info, true);
+      const body = card.querySelector(".v57-card-body") || card;
+      body.appendChild(div);
+    });
+    document.querySelectorAll('select[id^="office-sel-"]').forEach(function(sel) {
+      const card = sel.closest(".rcard, .card");
+      if (!card || card.querySelector(".v61-office-traits")) return;
+      const val = sel.value;
+      if (!val) return;
+      const m = (G.ministers || []).find(function(x) {
+        return x.id === val;
+      });
+      if (!m) return;
+      const div = document.createElement("div");
+      div.className = "v61-office-traits v61-min-traits";
+      div.setAttribute("data-v61-min", m.id);
+      div.innerHTML = traitPillsHtml(getMinisterTraits(m), false);
+      card.appendChild(div);
+    });
+    document.querySelectorAll("[data-upload-portrait]").forEach(function(inp) {
+      const mid = inp.getAttribute("data-upload-portrait");
+      const card = inp.closest(".card");
+      if (!mid || !card || card.querySelector(".v61-min-traits")) return;
+      const m = (G.ministers || []).find(function(x) {
+        return x.id === mid;
+      });
+      if (!m) return;
+      const div = document.createElement("div");
+      div.className = "v61-min-traits";
+      div.setAttribute("data-v61-min", m.id);
+      div.innerHTML = traitPillsHtml(getMinisterTraits(m), false);
+      card.appendChild(div);
+    });
+    const v60Modal = document.getElementById("v60-modal");
+    if (v60Modal && !v60Modal.querySelector("#v61-synergy-panel")) {
+      const activeTab = v60Modal.querySelector('[data-v60="tab"][data-id="synergy"].btn-gold');
+      const mbody = v60Modal.querySelector(".v60-modal-body");
+      if (activeTab && mbody) {
+        const ms = collectMinisterTraitSummary(G);
+        const cs = collectConsortTraitSummary(G);
+        const ps = collectPackAffixSummary(G);
+        const wx = collectWuxingSummary(G);
+        const panel = document.createElement("div");
+        panel.id = "v61-synergy-panel";
+        panel.className = "v61-syn-wrap";
+        panel.innerHTML = '<div class="v60-item"><b>🏛️ 训卡专属词条（v6.1）</b>：' + (ps.train ? E(ps.train.card.name) + " 【" + ps.train.affix.origin + "·" + E(ps.train.affix.name) + "】 · 在朝 " + ps.train.inCourt + "/" + ps.train.total + " · " + (ps.train.level ? "已激活 ×" + ps.train.level : "未激活") + '<div class="v60-muted">' + E(ps.train.affix.label) + "</div>" : "未携带训卡") + '</div><div class="v60-item"><b>🌸 妃卡专属词条（v6.1）</b>：' + (ps.consort ? E(ps.consort.card.name) + " 【" + ps.consort.affix.origin + "·" + E(ps.consort.affix.name) + "】 · 在宫 " + ps.consort.inPalace + "/" + ps.consort.total + " · " + (ps.consort.level ? "已激活 ×" + ps.consort.level : "未激活") + '<div class="v60-muted">' + E(ps.consort.affix.label) + "</div>" : "未携带妃卡") + '</div><div class="v60-item"><b>📜 在朝名臣个人词条总览</b>：共 ' + (G.ministers || []).length + " 员（原版 " + ms.origCount + " · 衍伸 " + ms.extCount + " · 生效词条 " + ms.traitCount + ' 条）<div class="v60-muted">合计增益：' + E(formatModTotals(ms.mod)) + '</div></div><div class="v60-item"><b>💄 在宫名妃个人词条总览</b>：共 ' + (G.harem || []).length + " 位（原版 " + cs.origCount + " · 衍伸 " + cs.extCount + " · 生效词条 " + cs.traitCount + ' 条）<div class="v60-muted">合计增益：' + E(formatModTotals(cs.mod)) + " · 孕率" + fmtPct(cs.harem.pregRate) + " · 翻牌好感+" + cs.harem.affBonus + '</div></div><div class="v60-item"><b>☯️ 五行谶纬已得永久祥瑞（' + wx.buffs.length + "/24）</b>：" + (wx.buffs.length ? wx.buffs.map(function(bid) {
+          const b = WUXING_BUFFS_V61.find(function(x) {
+            return x.id === bid;
+          });
+          return b ? '<span class="v61-tpill tier-' + b.tier + '">' + E(b.name) + "</span>" : "";
+        }).join(" ") : '<span class="v60-muted">尚未推演（早朝拍下《五行谶纬》可自选24种永久祥瑞）</span>') + (wx.centralMult > 0 ? '<div class="v60-muted">中央官员技能效果已放大：+' + Math.round(wx.centralMult * 100) + "%</div>" : "") + "</div>";
+        mbody.querySelectorAll(".v60-item").forEach(function(n) {
+          n.remove();
+        });
+        mbody.appendChild(panel);
+      }
+    }
+  }
+  if (typeof render === "function") {
+    const _origRenderV61 = render;
+    render = function() {
+      _origRenderV61.apply(this, arguments);
+      try {
+        enhanceDomV61();
+      } catch (e) {
+        console.error("v61 dom", e);
+      }
+    };
+  }
+  window.addEventListener("click", function(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const flip = t.closest('[data-v49="zichen-flip"]');
+    if (flip && typeof G !== "undefined" && G) {
+      const cid = flip.getAttribute("data-id");
+      const c = (G.harem || []).find(function(x) {
+        return x.id === cid;
+      });
+      const before = c ? c.pregnant || 0 : 0;
+      if (c && num(G.emperorStamina, 0) >= 10) {
+        setTimeout(function() {
+          try {
+            const note = applyConsortVisitTraits(G, c, before);
+            if (note) {
+              const te = document.getElementById("toast-el");
+              if (te && te.textContent.indexOf(note) < 0) te.textContent += " 【" + note + "】";
+            }
+          } catch (err) {
+          }
+        }, 0);
+      }
+      return;
+    }
+    const v61El = t.closest("[data-v61]");
+    if (!v61El) return;
+    const act = v61El.getAttribute("data-v61");
+    if (act === "wx-backdrop" && t !== v61El) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (act === "wx-close" || act === "wx-backdrop") {
+      UI61.wuxing = null;
+      if (typeof render === "function") render();
+      return;
+    }
+    if (act === "wx-cat" && UI61.wuxing) {
+      UI61.wuxing.cat = v61El.getAttribute("data-id") || "econ";
+      UI61.wuxing.mode = "pick";
+      if (typeof render === "function") render();
+      return;
+    }
+    if (act === "wx-play" && UI61.wuxing) {
+      startWuxingMiniGame(v61El.getAttribute("data-id"));
+      if (typeof render === "function") render();
+      return;
+    }
+    if (act === "wx-back" && UI61.wuxing) {
+      UI61.wuxing.mode = "pick";
+      if (typeof render === "function") render();
+      return;
+    }
+    if (act === "wx-direct" && typeof G !== "undefined" && G) {
+      const bid = v61El.getAttribute("data-id");
+      const r = claimWuxingBuff(G, bid, false);
+      if (typeof toast === "function") toast(r.msg);
+      if (typeof render === "function") render();
+      return;
+    }
+    if (act === "wx-orb" && UI61.wuxing && UI61.wuxing.mode === "game") {
+      const key = v61El.getAttribute("data-key");
+      const expect = WUXING_ORDER[UI61.wuxing.step];
+      if (expect && key === expect.key) {
+        UI61.wuxing.step++;
+        if (UI61.wuxing.step >= WUXING_ORDER.length) {
+          const r = claimWuxingBuff(G, UI61.wuxing.targetBuffId, true);
+          if (typeof toast === "function") toast(r.msg);
+        } else {
+          UI61.wuxing.msg = "✔ " + expect.label + "行归位！下一步点亮【" + WUXING_ORDER[UI61.wuxing.step].label + "】";
+        }
+      } else {
+        UI61.wuxing.step = 0;
+        UI61.wuxing.msg = "⚠ 气脉相克，请从【金】重新按 金→水→木→火→土 依次点亮";
+      }
+      if (typeof render === "function") render();
+      return;
+    }
+  }, true);
+  patchWuxingCard();
+  window.V61_TRAITS = {
+    version: V61_VERSION,
+    MINISTER_TRAITS_V61,
+    CONSORT_TRAITS_V61,
+    MINISTER_PRESET_V61,
+    CONSORT_PRESET_V61,
+    TRAIN_CARD_AFFIX_V61,
+    CONSORT_CARD_AFFIX_V61,
+    WUXING_BUFFS_V61,
+    WUXING_ORDER,
+    getMinisterTraits,
+    getConsortTraits,
+    getTrainCardAffix,
+    getConsortCardAffix,
+    collectMinisterTraitSummary,
+    collectConsortTraitSummary,
+    collectPackAffixSummary,
+    collectWuxingSummary,
+    openWuxingModal,
+    startWuxingMiniGame,
+    claimWuxingBuff,
+    applyConsortVisitTraits,
+    getUI61: function() {
+      return UI61;
     }
   };
 })();
