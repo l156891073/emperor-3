@@ -3368,6 +3368,66 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .v62-trend-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; padding: 4px 7px; background: rgba(180,134,28,0.14); border: 1px solid rgba(180,134,28,0.42); border-radius: 6px; font-size: 11px; }
 .v62-trend-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2b2116; }
 .v62-combo-pill { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 3px; background: rgba(22,56,41,0.92); color: #9ff2c7; border: 1px solid rgba(92,214,154,0.55); vertical-align: middle; }
+
+
+/* ===== v6.3 诸子百家国家方针·墨家科技树·六部联动·三阶著书·组合大招 ===== */
+.v63-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; border-bottom:1px solid rgba(216,180,100,.28); padding-bottom:8px; }
+.v63-tab { background:rgba(20,30,46,.85); color:#d9d2c0; border:1px solid rgba(216,180,100,.32); border-radius:6px; padding:5px 10px; font-size:12px; cursor:pointer; }
+.v63-tab.on { background:linear-gradient(180deg,#d8b464,#a87d2e); color:#1a1308; font-weight:700; border-color:#f6d57a; }
+.v63-sch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:5px; margin-bottom:10px; }
+.v63-sch-chip { display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 7px; border-radius:6px; background:rgba(20,30,46,.78); border:1px solid rgba(216,180,100,.25); color:#e9e1cf; font-size:11px; cursor:pointer; }
+.v63-sch-chip.on { background:rgba(216,180,100,.22); border-color:#f6d57a; color:#fff5d6; box-shadow:0 0 0 1px rgba(246,213,122,.35); }
+.v63-sch-chip small { color:#c9b484; font-size:10px; }
+.v63-panel-box { background:rgba(14,22,36,.88); border:1px solid rgba(216,180,100,.32); border-radius:8px; padding:10px; }
+.v63-panel-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:#3a2410; font-size:13px; margin-bottom:4px; }
+.v63-panel-box .v63-panel-head { color:#f7e7be; }
+.v63-panel-sub { color:#cfc6b2; font-size:11.5px; line-height:1.45; margin-bottom:8px; }
+.v63-gauge { margin:6px 0 8px; }
+.v63-gauge-head { display:flex; justify-content:space-between; font-size:11.5px; color:#f0e4c8; margin-bottom:3px; }
+.v63-gauge-track { height:8px; background:rgba(255,255,255,.12); border-radius:99px; overflow:hidden; }
+.v63-gauge-fill { height:100%; border-radius:99px; transition:width .25s ease; }
+.v63-moh-mini { display:flex; align-items:center; flex-wrap:wrap; gap:6px; background:rgba(216,180,100,.12); border:1px solid rgba(216,180,100,.3); border-radius:6px; padding:6px 8px; font-size:11.5px; color:#f4e8ca; margin-bottom:8px; }
+.v63-decree-list { display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+.v63-decree-card { display:flex; justify-content:space-between; align-items:center; gap:8px; background:rgba(255,255,255,.04); border:1px solid rgba(216,180,100,.22); border-radius:6px; padding:7px 9px; }
+.v63-decree-info { flex:1; min-width:0; }
+.v63-decree-name { font-size:12px; font-weight:700; color:#fae8bc; }
+.v63-decree-cost { font-size:10.5px; font-weight:400; color:#c8b892; }
+.v63-decree-desc { font-size:11px; color:#d2cab8; margin-top:2px; line-height:1.35; }
+.v63-buff-strip { display:flex; flex-wrap:wrap; gap:5px; align-items:center; font-size:11px; color:#dcd2bc; margin:6px 0; }
+.v63-classic-bar { display:flex; flex-wrap:wrap; gap:6px; padding-top:6px; border-top:1px dashed rgba(216,180,100,.22); }
+.v63-tech-header { background:rgba(14,22,36,.88); border:1px solid rgba(216,180,100,.32); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:12px; color:#f3e6c8; }
+.v63-tech-actions { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+.v63-tech-sum { font-size:11px; color:#b9e2c4; line-height:1.4; }
+.v63-tech-cols { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.v63-tech-col { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.v63-col-title { font-size:12px; font-weight:700; color:#5c3a14; padding:2px 4px; }
+.v63-tech-node { background:rgba(16,26,42,.88); border:1px solid rgba(216,180,100,.24); border-radius:7px; padding:7px 8px; display:flex; flex-direction:column; gap:4px; }
+.v63-tech-node.unlocked { border-color:#7bd89c; background:rgba(20,42,34,.82); }
+.v63-tech-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; color:#f6ebd0; }
+.v63-tech-desc { font-size:11px; color:#cfc7b4; line-height:1.35; }
+.v63-syn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:7px; }
+.v63-syn-card { background:rgba(16,26,42,.88); border:1px solid rgba(216,180,100,.24); border-radius:7px; padding:8px; display:flex; flex-direction:column; gap:4px; }
+.v63-syn-card.on { border-color:#7bd89c; background:rgba(18,44,34,.84); }
+.v63-syn-top { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:#f7e7be; }
+.v63-syn-top small { color:#c9b890; font-weight:400; }
+.v63-syn-who { font-size:11px; color:#d7ceba; }
+.v63-syn-eff { font-size:11px; color:#b8e3c4; line-height:1.35; }
+.v63-doc-tier { background:rgba(14,22,36,.88); border:1px solid rgba(216,180,100,.28); border-radius:8px; padding:8px; margin-bottom:8px; }
+.v63-doc-thead { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:#f6d57a; margin-bottom:6px; }
+.v63-doc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.v63-doc-opt { background:rgba(255,255,255,.04); border:1px solid rgba(216,180,100,.22); border-radius:6px; padding:7px; display:flex; flex-direction:column; justify-content:space-between; gap:5px; }
+.v63-doc-opt.on { border-color:#7bd89c; background:rgba(22,48,38,.86); }
+.v63-doc-name { font-size:12px; color:#fae8bc; }
+.v63-doc-desc { font-size:10.5px; color:#d2cab8; line-height:1.35; }
+.v63-classic-book { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; background:rgba(216,180,100,.10); border:1px solid rgba(216,180,100,.28); border-radius:7px; padding:7px 9px; font-size:11.5px; color:#f2e5c6; }
+.v63-combo-act { margin-top:6px; padding:6px 8px; border-radius:6px; background:rgba(216,180,100,.10); border:1px dashed rgba(246,213,122,.45); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.v63-combo-act.ready { background:rgba(216,180,100,.18); border-style:solid; border-color:#f6d57a; }
+.v63-combo-act-txt { display:flex; flex-direction:column; gap:2px; font-size:11.5px; color:#fae8bc; min-width:0; }
+.v63-combo-act-txt small { font-size:10.5px; color:#d7ceba; line-height:1.3; }
+@media (max-width: 720px) {
+  .v63-tech-cols { grid-template-columns:1fr; }
+  .v63-doc-grid { grid-template-columns:1fr; }
+}
 </style>
 </head>
 <body>
@@ -31671,7 +31731,7 @@ window.Emperor3V59Art = {
   stats: v59aStats
 };
 (function() {
-  const VER_BADGE = "v6.2 皇2全模式百家·组合技·专属建筑·平衡版";
+  const VER_BADGE = "v6.3 皇2百家方针·科技树·六部联动·组合大招版";
   const STATE = { modal: null, previewId: null };
   function E(s) {
     try {
@@ -32010,7 +32070,7 @@ window.Emperor3V59Art = {
     const seal = wrap.querySelector(".setup-hero-v46 .seal");
     if (seal && seal.textContent.trim() !== VER_BADGE) seal.textContent = VER_BADGE;
     try {
-      if (document.title.indexOf("v6.2") < 0) document.title = "皇帝成长计划 3 · " + VER_BADGE;
+      if (document.title.indexOf("v6.3") < 0) document.title = "皇帝成长计划 3 · " + VER_BADGE;
     } catch (e) {
     }
   }
@@ -41393,6 +41453,1664 @@ window.Emperor3V59Art = {
       const S = ensureV62(g);
       if (typeof getActiveMods === "function") getActiveMods(g, typeof META !== "undefined" ? META : null);
       return { raw: S.balance.lastRaw, capped: S.balance.lastCapped, stage: S.balance.stage, trends: S.trends };
+    }
+  };
+})();
+(function() {
+  "use strict";
+  if (typeof window === "undefined" || window.__V63_LOADED) return;
+  window.__V63_LOADED = true;
+  function num(v, d) {
+    const n = Number(v);
+    return isFinite(n) ? n : d || 0;
+  }
+  function clampN(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function esc2(s) {
+    if (typeof window.esc === "function") return window.esc(s);
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtWan(n) {
+    const x = Math.round(num(n, 0));
+    return Math.abs(x) >= 1e4 ? (x / 1e4).toFixed(1) + "万" : String(x);
+  }
+  function addMod(dst, src, mult) {
+    if (!dst || !src) return;
+    const m = mult == null ? 1 : mult;
+    Object.keys(src).forEach(function(k) {
+      const v = Number(src[k]);
+      if (isFinite(v)) dst[k] = num(dst[k], 0) + v * m;
+    });
+  }
+  function logV63(g, text) {
+    try {
+      if (g && Array.isArray(g.chronicle)) g.chronicle.unshift("【v6.3】" + text);
+    } catch (e) {
+    }
+  }
+  function toastV63(msg) {
+    try {
+      if (typeof showToast === "function") showToast(msg);
+    } catch (e) {
+    }
+  }
+  function getSchoolId(g) {
+    try {
+      if (window.V62_API && window.V62_API.ensureV62) {
+        return window.V62_API.ensureV62(g).schools.school || "ru";
+      }
+    } catch (e) {
+    }
+    return g && g.v62 && g.v62.schools && g.v62.schools.school || "ru";
+  }
+  function getSchoolRep(g, sid) {
+    try {
+      const s = window.V62_API.ensureV62(g).schools;
+      return num(s.reputation[sid || s.school], 0);
+    } catch (e) {
+      return 0;
+    }
+  }
+  function addSchoolRepV63(g, sid, delta) {
+    try {
+      const s = window.V62_API.ensureV62(g).schools;
+      const id = sid || s.school;
+      s.reputation[id] = Math.max(0, num(s.reputation[id], 0) + delta);
+    } catch (e) {
+    }
+  }
+  const MOHIST_TECH_NODES_V63 = [
+    // 军事科技线（5 项）
+    {
+      id: "mt_flag",
+      line: "mil",
+      name: "旗语训练",
+      icon: "🚩",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { combat: 0.06, morale: 4 },
+      desc: "每级：全军战力+6%、士气+4"
+    },
+    {
+      id: "mt_blade",
+      line: "mil",
+      name: "锻刀淬火",
+      icon: "🗡️",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { combat: 0.08 },
+      desc: "每级：全军战力+8%"
+    },
+    {
+      id: "mt_arrow",
+      line: "mil",
+      name: "羽箭改良",
+      icon: "🏹",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { siege: 0.08, combat: 0.04 },
+      desc: "每级：攻城/远程+8%、全军战力+4%"
+    },
+    {
+      id: "mt_cav",
+      line: "mil",
+      name: "骑术集训",
+      icon: "🐎",
+      maxLv: 3,
+      costPerLv: 2,
+      perLv: { supplyCut: 0.1, combat: 0.06 },
+      desc: "每级：行军补给-10%、全军战力+6%"
+    },
+    {
+      id: "mt_fire",
+      line: "mil",
+      name: "神机火器",
+      icon: "💣",
+      maxLv: 3,
+      costPerLv: 2,
+      perLv: { firearms: 0.18, weaponProd: 0.3, combat: 0.06 },
+      desc: "每级：火器战力+18%、武器产量+30%"
+    },
+    // 农商城建线（5 项）
+    {
+      id: "mt_plow",
+      line: "civ",
+      name: "曲辕耕犁",
+      icon: "🌾",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { grain: 0.12 },
+      desc: "每级：全国粮产+12%"
+    },
+    {
+      id: "mt_abacus",
+      line: "civ",
+      name: "钱币算盘",
+      icon: "🧮",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { trade: 0.12 },
+      desc: "每级：商税+12%"
+    },
+    {
+      id: "mt_water",
+      line: "civ",
+      name: "水利灌溉",
+      icon: "🌊",
+      maxLv: 3,
+      costPerLv: 1,
+      perLv: { tax: 0.1, disasterCut: 0.12 },
+      desc: "每级：田赋+10%、天灾减损+12%"
+    },
+    {
+      id: "mt_stone",
+      line: "civ",
+      name: "采石图纸",
+      icon: "📐",
+      maxLv: 3,
+      costPerLv: 2,
+      perLv: { buildTimeCut: 0.25, buildCostCut: 0.15 },
+      desc: "每级：军事及宫廷建造耗时-25%、工部建费-15%"
+    },
+    {
+      id: "mt_wall",
+      line: "civ",
+      name: "铁镐筑城",
+      icon: "🏯",
+      maxLv: 3,
+      costPerLv: 2,
+      perLv: { wallBonus: 0.15, buildRed: 0.15 },
+      desc: "每级：全国城防+15%、建造减时+15%"
+    }
+  ];
+  const SCHOOL_POLICIES_V63 = {
+    mo: {
+      title: "兼爱非攻 · 墨家国家科技树",
+      passive: "开启 10 节点墨家科技树（军事+农商双线），每月自动产出科技点；工部建费与兵器消耗减免，并需防他国偷师。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_mo_research",
+          name: "⚙️ 工部合研（+2科技点）",
+          cd: 2,
+          costSilver: 3e4,
+          desc: "投入 3 万两至墨家机关坊，立即获得 +2 科技点并推进当前工程 1 月。",
+          fn: function(g, S) {
+            S.mohist.techPoints += 2;
+            accelerateConstruction(g, 1);
+            return "墨家机关坊攻克新题：科技点 +2（当前 " + S.mohist.techPoints + "），当前工程提速 1 月。";
+          }
+        },
+        {
+          id: "dec_mo_guard",
+          name: "🛡️ 刑部护研（防偷师切换）",
+          cd: 0,
+          costSilver: 0,
+          desc: "开启/关闭「刑部护研」：防备他国细作偷师墨家科技，并可反制获科技点。",
+          fn: function(g, S) {
+            S.mohist.guard = !S.mohist.guard;
+            return S.mohist.guard ? "已开启「刑部护研」：严防他国细作偷师墨家科技！" : "已关闭「刑部护研」。";
+          }
+        }
+      ]
+    },
+    ru: {
+      title: "王道皇威 · 高税稳民心流",
+      passive: "每月自动 +10 皇威、民心增速 +50%、高税率民心惩罚大幅减免（支持开重税不崩）。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_ru_amnesty",
+          name: "🕊️ 仁政大赦",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "大赦天下：民心 +8、皇威 +25、全朝大臣野心 -6。",
+          fn: function(g) {
+            g.popularity = clampN(num(g.popularity, 70) + 8, 0, 100);
+            g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 25, 0, 1e3);
+            (g.ministers || []).forEach(function(m) {
+              m.ambition = Math.max(0, num(m.ambition, 20) - 6);
+            });
+            return "颁布「仁政大赦」：民心 +8、皇威 +25、全朝野心 -6。";
+          }
+        },
+        {
+          id: "dec_ru_canon",
+          name: "📜 独尊儒术",
+          cd: 4,
+          costSilver: 3e4,
+          desc: "尊崇儒学：本季科举名臣率 +20%、全朝忠诚 +8、儒家声望 +12。",
+          fn: function(g, S) {
+            (g.ministers || []).forEach(function(m) {
+              m.loyalty = Math.min(100, num(m.loyalty, 75) + 8);
+            });
+            addSchoolRepV63(g, "ru", 12);
+            pushBuff(S, "ru_canon", "独尊儒术", 3, { examMoral: 20, tax: 0.08 });
+            return "诏令「独尊儒术」：全朝忠诚 +8、儒家声望 +12，3 月内科举名臣率 +20%！";
+          }
+        }
+      ]
+    },
+    fa: {
+      title: "严法明纪 · 稳定度与刑徒转化流",
+      passive: "维护「国家稳定度（0–100）」，高稳定度最高可减免 18% 宫廷与军费开支；支持罪犯转工匠/精兵。",
+      gaugeKey: "stateStability",
+      gaugeLabel: "国家稳定度",
+      decrees: [
+        {
+          id: "dec_fa_craft",
+          name: "🔨 大赦化匠",
+          cd: 2,
+          costSilver: 15e3,
+          desc: "将牢狱罪犯转化为工部工匠 +1,200（刑部名臣联动时翻倍至 +2,400）。",
+          fn: function(g, S) {
+            const syn = hasSynergyActive(g, "syn_xing");
+            const gain = syn ? 2400 : 1200;
+            if (!g.craftsmen) g.craftsmen = { count: 2400, cap: 6e3, wagePer100: 100 };
+            g.craftsmen.count = num(g.craftsmen.count, 0) + gain;
+            if (g.craftsmen.count > num(g.craftsmen.cap, 6e3)) g.craftsmen.cap = g.craftsmen.count + 1e3;
+            S.gauges.stateStability = clampN(S.gauges.stateStability + 4, 0, 100);
+            return "「大赦化匠」生效：工部工匠 +" + gain + (syn ? "（刑部明法肃贪翻倍！）" : "") + "，稳定度 +4。";
+          }
+        },
+        {
+          id: "dec_fa_troop",
+          name: "⚔️ 刑徒充军",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "将罪犯编入敢死营：精兵 +18,000（刑部联动 +28,000）、训练度 +8。",
+          fn: function(g, S) {
+            const syn = hasSynergyActive(g, "syn_xing");
+            const gain = syn ? 28e3 : 18e3;
+            if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+            g.military.trainedTroops = num(g.military.trainedTroops, 0) + gain;
+            g.military.training = clampN(num(g.military.training, 45) + 8, 0, 100);
+            g.manpower = num(g.manpower, 0) + 5e3;
+            return "「刑徒充军」生效：全国精兵 +" + gain.toLocaleString() + "、训练度 +8！";
+          }
+        },
+        {
+          id: "dec_fa_audit",
+          name: "⚖️ 严法核账",
+          cd: 3,
+          costSilver: 0,
+          desc: "严查贪墨：追缴 +12 万两入国库、国家稳定度 +10、全朝野心 -8。",
+          fn: function(g, S) {
+            const syn = hasSynergyActive(g, "syn_xing");
+            const gain = syn ? 18e4 : 12e4;
+            g.silver = num(g.silver, 0) + gain;
+            S.gauges.stateStability = clampN(S.gauges.stateStability + 10, 0, 100);
+            (g.ministers || []).forEach(function(m) {
+              m.ambition = Math.max(0, num(m.ambition, 20) - 8);
+            });
+            return "「严法核账」追缴贪银 +" + fmtWan(gain) + "两，国家稳定度 +10，野心 -8！";
+          }
+        }
+      ]
+    },
+    bing: {
+      title: "军心战政 · 急征破阵体系",
+      passive: "维护「军心值（0–100）」，直接按比例放大全军战力（最高+16%）与士气（最高+16）。",
+      gaugeKey: "armyHeart",
+      gaugeLabel: "全国军心",
+      decrees: [
+        {
+          id: "dec_bing_draft",
+          name: "🥁 严训急征",
+          cd: 3,
+          costSilver: 25e3,
+          desc: "军心 +15、全国精兵 +15,000、当季全军战力 +18%。",
+          fn: function(g, S) {
+            S.gauges.armyHeart = clampN(S.gauges.armyHeart + 15, 0, 100);
+            if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+            g.military.trainedTroops = num(g.military.trainedTroops, 0) + 15e3;
+            g.military.training = clampN(num(g.military.training, 45) + 10, 0, 100);
+            pushBuff(S, "bing_draft", "严训急征", 3, { combat: 0.18, morale: 12 });
+            return "「严训急征」：军心 +15、精兵 +15,000，当季全军战力 +18%！";
+          }
+        },
+        {
+          id: "dec_bing_strat",
+          name: "🏹 奇正破阵",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "压低敌国威慑 -12，当季攻城效率 +22%、行军补给 -15%。",
+          fn: function(g, S) {
+            if (g.aiV54) g.aiV54.threat = clampN(num(g.aiV54.threat, 20) - 12, 0, 100);
+            pushBuff(S, "bing_strat", "奇正破阵", 3, { siege: 0.22, supplyCut: 0.15 });
+            return "「奇正破阵」：敌国威慑 -12，3 月内攻城效率 +22%、行军补给 -15%！";
+          }
+        }
+      ]
+    },
+    nong: {
+      title: "官仓粮政 · 以粮反哺体系",
+      passive: "全国粮产大幅提升，可将盈余粮草直接转化为军团战力、军心与工部速建。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_nong_army",
+          name: "🌾 以粮励兵（耗8万石）",
+          cd: 2,
+          costSilver: 0,
+          desc: "拨付 8 万石官粮犒军：当季全军战力 +14%、军心 +12、全军士气 +12。",
+          fn: function(g, S) {
+            if (num(g.grain, 0) < 8e4) return { fail: "国库粮草不足 8 万石" };
+            g.grain -= 8e4;
+            S.gauges.armyHeart = clampN(S.gauges.armyHeart + 12, 0, 100);
+            (g.armies || []).forEach(function(a) {
+              a.morale = Math.min(135, num(a.morale, 80) + 12);
+            });
+            pushBuff(S, "nong_army", "以粮励兵", 3, { combat: 0.14, morale: 12 });
+            return "「以粮励兵」耗粮 8 万石：3 月内全军战力 +14%、军心 +12！";
+          }
+        },
+        {
+          id: "dec_nong_relief",
+          name: "🏗️ 以粮代赈（耗8万石）",
+          cd: 2,
+          costSilver: 0,
+          desc: "拨付 8 万石赈济工役：当前工程提速 2 月、工匠 +600、民心 +10。",
+          fn: function(g) {
+            if (num(g.grain, 0) < 8e4) return { fail: "国库粮草不足 8 万石" };
+            g.grain -= 8e4;
+            g.popularity = clampN(num(g.popularity, 70) + 10, 0, 100);
+            if (g.craftsmen) {
+              g.craftsmen.count = num(g.craftsmen.count, 0) + 600;
+              if (g.craftsmen.count > num(g.craftsmen.cap, 6e3)) g.craftsmen.cap = g.craftsmen.count + 500;
+            }
+            accelerateConstruction(g, 2);
+            return "「以粮代赈」：工部建造提速 2 月、工匠 +600、民心 +10！";
+          }
+        }
+      ]
+    },
+    za: {
+      title: "兼收并蓄 · 朝堂稳定与中央官技放大",
+      passive: "维护「朝堂稳定度（0–100）」，压制党争并将全朝中央官职与名臣星斗技放大 +15%～+25%（与《五行谶纬》叠加）。",
+      gaugeKey: "courtStability",
+      gaugeLabel: "朝堂稳定度",
+      decrees: [
+        {
+          id: "dec_za_harmonize",
+          name: "📚 博采众议",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "调和派系：朝堂稳定度 +14、全朝忠诚 +10、同时提升杂家与儒/法声望各 +12。",
+          fn: function(g, S) {
+            S.gauges.courtStability = clampN(S.gauges.courtStability + 14, 0, 100);
+            (g.ministers || []).forEach(function(m) {
+              m.loyalty = Math.min(100, num(m.loyalty, 75) + 10);
+            });
+            addSchoolRepV63(g, "za", 12);
+            addSchoolRepV63(g, "ru", 12);
+            return "「博采众议」：朝堂稳定度 +14、全朝忠诚 +10，杂家与儒家声望各 +12！";
+          }
+        }
+      ]
+    },
+    ming: {
+      title: "正名辨实 · 无条件延揽历史奇才",
+      passive: "以名责实，大幅提升文学与辩经收益，可直接按名籍延揽在野历史名臣入朝，不靠赌脸。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_ming_recruit",
+          name: "🎓 正名延揽（直招历史名臣）",
+          cd: 4,
+          costSilver: 35e3,
+          desc: "不靠随机抽签：直接从在野名臣库延揽 1 位未入朝的历史名臣加入朝堂！",
+          fn: function(g) {
+            const m = recruitHistoricalMinisterV63(g);
+            if (!m) return { fail: "在野历史名臣已尽数归朝" };
+            return "「正名延揽」礼聘成功：历史名臣【" + m.name + "】（" + (m.dynasty || "历代") + "）已正式入朝！";
+          }
+        },
+        {
+          id: "dec_ming_rectify",
+          name: "🗣️ 朝堂正名",
+          cd: 3,
+          costSilver: 15e3,
+          desc: "肃清流言：全朝大臣野心 -12、皇威 +35、名家声望 +15。",
+          fn: function(g) {
+            (g.ministers || []).forEach(function(m) {
+              m.ambition = Math.max(0, num(m.ambition, 20) - 12);
+            });
+            g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 35, 0, 1e3);
+            addSchoolRepV63(g, "ming", 15);
+            return "「朝堂正名」：全朝野心 -12、皇威 +35、名家声望 +15！";
+          }
+        }
+      ]
+    },
+    yi: {
+      title: "悬壶济世 · 免疫疫病与青炉丹房倍增",
+      passive: "免疫疫病天灾、每月皇帝健康 +2、青炉房炼丹药效与出丹率大幅提升。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_yi_clinic",
+          name: "🩺 太医义诊",
+          cd: 2,
+          costSilver: 2e4,
+          desc: "广施医药：皇帝健康 +8、民心 +8、兵源人口 +4,000、化解疫灾。",
+          fn: function(g) {
+            g.emperorHealth = clampN(num(g.emperorHealth, 80) + 8, 0, 100);
+            g.popularity = clampN(num(g.popularity, 70) + 8, 0, 100);
+            g.manpower = num(g.manpower, 0) + 4e3;
+            g.activeDisaster = null;
+            return "「太医义诊」：皇帝健康 +8、民心 +8、人口兵源 +4,000！";
+          }
+        },
+        {
+          id: "dec_yi_pill",
+          name: "💊 秘方炼延寿丹",
+          cd: 3,
+          costSilver: 25e3,
+          desc: "医家秘法精炼：直接向青炉房丹药柜注入 1 枚【延年益寿丹】！",
+          fn: function(g) {
+            if (!g.v60Arh || typeof g.v60Arh !== "object") g.v60Arh = {};
+            if (!g.v60Arh.cabinet || typeof g.v60Arh.cabinet !== "object") g.v60Arh.cabinet = {};
+            g.v60Arh.cabinet.yannian = num(g.v60Arh.cabinet.yannian, 0) + 1;
+            return "「秘方炼延寿丹」炼成：青炉房药柜已入库【延年益寿丹】×1（现存 " + g.v60Arh.cabinet.yannian + " 枚）！";
+          }
+        }
+      ]
+    },
+    yin: {
+      title: "观星改运 · 推演五行与策卡缩 CD",
+      passive: "化解天灾异象并转化为祥瑞，可主动大幅缩短《五行谶纬》及全部策卡冷却。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_yin_pray",
+          name: "🌟 观星祈禳",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "化解当前天灾并降下祥瑞：天命 +6、当季全产（田赋/商税/粮产）+12%。",
+          fn: function(g, S) {
+            g.activeDisaster = null;
+            g.mandate = clampN(num(g.mandate, 75) + 6, 0, 100);
+            pushBuff(S, "yin_pray", "祥瑞降世", 3, { tax: 0.12, trade: 0.12, grain: 0.12 });
+            return "「观星祈禳」：天灾已消，天命 +6，3 月内田赋/商税/粮产各 +12%！";
+          }
+        },
+        {
+          id: "dec_yin_orbit",
+          name: "🌘 推演星轨（策卡缩CD）",
+          cd: 3,
+          costSilver: 25e3,
+          desc: "立即将《五行谶纬》及全部冷却中策卡 CD 缩短 3 个月！",
+          fn: function(g, S) {
+            let cutCount = 0;
+            if (g.policyCooldowns && typeof g.policyCooldowns === "object") {
+              Object.keys(g.policyCooldowns).forEach(function(k) {
+                if (g.policyCooldowns[k] > 0) {
+                  g.policyCooldowns[k] = Math.max(0, g.policyCooldowns[k] - 3);
+                  cutCount++;
+                }
+              });
+            }
+            Object.keys(S.comboCd).forEach(function(k) {
+              if (S.comboCd[k] > 0) S.comboCd[k] = Math.max(0, S.comboCd[k] - 1);
+            });
+            return "「推演星轨」：已将 " + cutCount + " 张冷却中策卡（含《五行谶纬》）CD 缩短 3 个月！";
+          }
+        }
+      ]
+    },
+    zong: {
+      title: "合纵连横 · 不战屈敌与丝路暴利",
+      passive: "外交威慑与商贸收益倍增，能以谋略削弱敌军并攫取巨额通商银两。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_zong_split",
+          name: "🧭 连横离间",
+          cd: 3,
+          costSilver: 2e4,
+          desc: "离间诸侯：敌国威慑 -15、敌意大减，我朝皇威 +25。",
+          fn: function(g) {
+            if (g.aiV54) g.aiV54.threat = clampN(num(g.aiV54.threat, 20) - 15, 0, 100);
+            g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 25, 0, 1e3);
+            return "「连横离间」奏效：敌国威慑 -15、皇威 +25，强敌自相猜忌！";
+          }
+        },
+        {
+          id: "dec_zong_silk",
+          name: "🐪 丝路通商",
+          cd: 3,
+          costSilver: 0,
+          desc: "立获贸易红利 +16 万两银，并开启 3 月内商税 +25%！",
+          fn: function(g, S) {
+            g.silver = num(g.silver, 0) + 16e4;
+            pushBuff(S, "zong_silk", "丝路通商", 3, { trade: 0.25 });
+            return "「丝路通商」：国库进账 +16.0 万两，3 月内商税 +25%！";
+          }
+        }
+      ]
+    },
+    dao: {
+      title: "清静无为 · 休养生息与长生久视",
+      passive: "每月自动回体力 +5、健康 +2，全国粮耗 -15%、军费 -12%。",
+      gaugeKey: null,
+      decrees: [
+        {
+          id: "dec_dao_rest",
+          name: "☯️ 清静休养生息",
+          cd: 3,
+          costSilver: 0,
+          desc: "立即回满皇帝体力、健康 +6、民心 +6、并补足本月军粮 +12 万石。",
+          fn: function(g, S) {
+            g.emperorStamina = 100;
+            g.emperorHealth = clampN(num(g.emperorHealth, 80) + 6, 0, 100);
+            g.popularity = clampN(num(g.popularity, 70) + 6, 0, 100);
+            g.grain = num(g.grain, 0) + 12e4;
+            pushBuff(S, "dao_rest", "休养生息", 2, { supplyCut: 0.25, upkeepCut: 0.12 });
+            return "「清静休养生息」：体力回满、健康 +6、民心 +6，军粮免耗 +12 万石！";
+          }
+        }
+      ]
+    }
+  };
+  const SCHOOL_OFFICE_SYNERGIES_V63 = [
+    {
+      id: "syn_li",
+      name: "杏坛清吏",
+      schoolHint: "儒家",
+      icon: "📜",
+      offices: ["li"],
+      officeLabel: "吏部尚书",
+      ministers: [{ id: "m_kongzi", name: "孔子" }, { id: "m_v35_1", name: "孟子" }],
+      mod: { examMoral: 10, popularity: 0.08 },
+      monthlyText: "每月 +30 皇威、科举名臣率 +10%，解锁「清理闲官刷皇威」",
+      actionLabel: "🧹 清理闲官（+45皇威）"
+    },
+    {
+      id: "syn_gong",
+      name: "百工省费",
+      schoolHint: "墨家",
+      icon: "⚙️",
+      offices: ["gong"],
+      officeLabel: "工部尚书",
+      ministers: [{ id: "m_mozi", name: "墨子" }, { id: "m_luban", name: "鲁班" }, { id: "m_songyingxing", name: "宋应星" }],
+      mod: { buildCostCut: 0.2, buildRed: 0.15 },
+      monthlyText: "工部建造银两立减 20%、每月额外产出 +2 墨家科技点"
+    },
+    {
+      id: "syn_li2",
+      name: "纵横辞令",
+      schoolHint: "纵横家",
+      icon: "🧭",
+      offices: ["li2"],
+      officeLabel: "礼部尚书",
+      ministers: [{ id: "m_guiguzi", name: "鬼谷子" }, { id: "m_zhangyi", name: "张仪" }, { id: "m_suqin", name: "苏秦" }, { id: "m_zhenghe", name: "郑和" }],
+      mod: { trade: 0.12 },
+      monthlyText: "每月外交/贸易额外 +20 皇威、商税 +12%"
+    },
+    {
+      id: "syn_xing",
+      name: "明法肃贪",
+      schoolHint: "法家",
+      icon: "⚖️",
+      offices: ["xing"],
+      officeLabel: "刑部尚书",
+      ministers: [{ id: "m_shangyang", name: "商鞅" }, { id: "m_hanfeizi", name: "韩非子" }, { id: "m_hanfei", name: "韩非" }, { id: "m_baozheng", name: "包拯" }, { id: "m_hairui", name: "海瑞" }],
+      mod: { spySpeed: 0.25 },
+      monthlyText: "查案 +25%、刑徒转化效率翻倍、每月自动追缴贪银 +3.5 万两"
+    },
+    {
+      id: "syn_bing",
+      name: "兵圣练军",
+      schoolHint: "兵家",
+      icon: "⚔️",
+      offices: ["bing", "marshal"],
+      officeLabel: "兵部尚书 / 中央大将军",
+      ministers: [{ id: "m_sunwu", name: "孙武" }, { id: "m_baiqi", name: "白起" }, { id: "m_yuefei", name: "岳飞" }, { id: "m_hanxin", name: "韩信" }],
+      mod: { combat: 0.12, supplyCut: 0.12 },
+      monthlyText: "每月军心 +8、全军战力 +12%、行军补给 -12%"
+    },
+    {
+      id: "syn_pm",
+      name: "经世名相",
+      schoolHint: "杂家/儒法",
+      icon: "🏛️",
+      offices: ["pm"],
+      officeLabel: "中书丞相",
+      ministers: [{ id: "m_zhugeliang", name: "诸葛亮" }, { id: "m_guanzhong", name: "管仲" }, { id: "m_zhangjuzheng", name: "张居正" }, { id: "m_xiaohe", name: "萧何" }, { id: "m_wanganshi", name: "王安石" }],
+      mod: { tax: 0.1, grain: 0.1 },
+      centralMultBonus: 0.12,
+      monthlyText: "全朝中央官技 +12%、田赋 +10%、粮产 +10%"
+    },
+    {
+      id: "syn_yi",
+      name: "悬壶济世",
+      schoolHint: "医家",
+      icon: "🩺",
+      offices: ["hu", "taifu"],
+      officeLabel: "户部尚书 / 东宫太傅 / 集贤学士",
+      ministers: [{ id: "m_sunsimiao", name: "孙思邈" }, { id: "m_huatuo", name: "华佗" }, { id: "m_v35_87", name: "李时珍" }],
+      mod: { popularity: 0.06 },
+      monthlyText: "每月皇帝健康 +3、后宫安胎与孕率 +12%",
+      allowAcademy: true
+    }
+  ];
+  const DOCTRINE_TIERS_V63 = [
+    {
+      tier: 1,
+      name: "一阶 · 立言",
+      reqRep: 35,
+      options: [
+        { id: "d1_rich", name: "富国篇", icon: "💰", desc: "田赋 +10%、商税 +12%", mod: { tax: 0.1, trade: 0.12 } },
+        { id: "d1_army", name: "强军篇", icon: "⚔️", desc: "全军战力 +10%、士气 +8", mod: { combat: 0.1, morale: 8 } },
+        { id: "d1_bene", name: "仁政篇", icon: "🕊️", desc: "民心 +10%、每月皇威 +12", mod: { popularity: 0.1 }, monthly: { prestige: 12 } }
+      ]
+    },
+    {
+      tier: 2,
+      name: "二阶 · 传道",
+      reqRep: 75,
+      options: [
+        { id: "d2_office", name: "百官纲纪", icon: "🏛️", desc: "全朝中央官技额外放大 +14%", mod: {}, centralMultBonus: 0.14 },
+        { id: "d2_build", name: "省费速建", icon: "🏗️", desc: "军费 -10%、建造耗时与建费 -15%", mod: { upkeepCut: 0.1, buildRed: 0.15, buildCostCut: 0.15 } },
+        { id: "d2_long", name: "养生奇遇", icon: "🌿", desc: "每月健康 +2、体力 +4、粮产 +10%", mod: { grain: 0.1 }, monthly: { health: 2, stamina: 4 } }
+      ]
+    },
+    {
+      tier: 3,
+      name: "三阶 · 宗师",
+      reqRep: 120,
+      options: [
+        { id: "d3_world", name: "万邦来朝", icon: "🌏", desc: "商税 +18%、田赋 +12%、每月皇威 +18", mod: { trade: 0.18, tax: 0.12 }, monthly: { prestige: 18 } },
+        { id: "d3_might", name: "兵威震世", icon: "🐉", desc: "全军战力 +16%、攻城 +15%、补给 -12%", mod: { combat: 0.16, siege: 0.15, supplyCut: 0.12 } },
+        { id: "d3_sage", name: "千秋圣主", icon: "👑", desc: "中央官技 +18%、民心 +12%、每月健康 +2", mod: { popularity: 0.12 }, centralMultBonus: 0.18, monthly: { health: 2, prestige: 12 } }
+      ]
+    }
+  ];
+  const COMBO_ACTIVES_V63 = {
+    combo_hanchu3: {
+      name: "明修栈道·急征",
+      cd: 6,
+      icon: "🚩",
+      desc: "立获精兵 +20,000、兵源 +8,000，且 3 月内军费减半！",
+      fn: function(g, S) {
+        if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+        g.military.trainedTroops = num(g.military.trainedTroops, 0) + 2e4;
+        g.manpower = num(g.manpower, 0) + 8e3;
+        pushBuff(S, "cb_hanchu3", "明修栈道·军费减半", 3, { upkeepCut: 0.5 });
+        return "【汉初三杰·明修栈道】精兵 +20,000、兵源 +8,000，3 月内军费减半！";
+      }
+    },
+    combo_zhenguan_court: {
+      name: "贞观纳谏",
+      cd: 5,
+      icon: "📜",
+      desc: "全朝大臣忠诚 +15、皇威 +40、民心 +6！",
+      fn: function(g) {
+        (g.ministers || []).forEach(function(m) {
+          m.loyalty = Math.min(100, num(m.loyalty, 75) + 15);
+        });
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 40, 0, 1e3);
+        g.popularity = clampN(num(g.popularity, 70) + 6, 0, 100);
+        return "【贞观君臣·贞观纳谏】全朝忠诚 +15、皇威 +40、民心 +6！";
+      }
+    },
+    combo_4beauties: {
+      name: "绝代风华",
+      cd: 6,
+      icon: "🌺",
+      desc: "后宫和谐拉满（嫉妒清零、宠爱+6）、敌国威慑 -10、皇帝魅力 +15！",
+      fn: function(g) {
+        (g.harem || []).forEach(function(c) {
+          if (c.rank !== "冷宫罪妃") {
+            if (typeof c.jealousy === "number") c.jealousy = 0;
+            c.affection = Math.min(100, num(c.affection, 70) + 6);
+          }
+        });
+        if (g.aiV54) g.aiV54.threat = clampN(num(g.aiV54.threat, 20) - 10, 0, 100);
+        if (g.stats) g.stats.charm = num(g.stats.charm, 200) + 15;
+        return "【四大美人·绝代风华】后宫嫉妒清零、敌国威慑 -10、魅力 +15！";
+      }
+    },
+    combo_weihuo: {
+      name: "精锐特训",
+      cd: 5,
+      icon: "🐎",
+      desc: "军心 +20、全军训练度 +12、当季全军战力 +20%！",
+      fn: function(g, S) {
+        S.gauges.armyHeart = clampN(S.gauges.armyHeart + 20, 0, 100);
+        if (g.military) g.military.training = clampN(num(g.military.training, 45) + 12, 0, 100);
+        pushBuff(S, "cb_weihuo", "帝国双璧·特训", 3, { combat: 0.2, morale: 15 });
+        return "【帝国双璧·精锐特训】军心 +20、训练度 +12，3 月内全军战力 +20%！";
+      }
+    },
+    combo_wanming: {
+      name: "鸳鸯阵特训",
+      cd: 5,
+      icon: "🛡️",
+      desc: "军心 +18、精兵 +12,000、当季全军战力 +16%！",
+      fn: function(g, S) {
+        S.gauges.armyHeart = clampN(S.gauges.armyHeart + 18, 0, 100);
+        if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+        g.military.trainedTroops = num(g.military.trainedTroops, 0) + 12e3;
+        pushBuff(S, "cb_wanming", "鸳鸯阵特训", 3, { combat: 0.16 });
+        return "【大明柱石·鸳鸯阵特训】军心 +18、精兵 +12,000，当季全军战力 +16%！";
+      }
+    },
+    combo_fangdu: {
+      name: "政事堂合议",
+      cd: 5,
+      icon: "⚖️",
+      desc: "立获季税红利 +18 万两、皇帝政务 +10、皇威 +20！",
+      fn: function(g) {
+        g.silver = num(g.silver, 0) + 18e4;
+        if (g.stats) g.stats.admin = num(g.stats.admin, 200) + 10;
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 20, 0, 1e3);
+        return "【房谋杜断·政事堂合议】国库 +18.0 万两、政务 +10、皇威 +20！";
+      }
+    },
+    combo_baigong: {
+      name: "天工开物",
+      cd: 6,
+      icon: "⚙️",
+      desc: "立获 +3 墨家科技点、工部工匠 +1,000、工程提速 2 月！",
+      fn: function(g, S) {
+        S.mohist.techPoints += 3;
+        if (!g.craftsmen) g.craftsmen = { count: 2400, cap: 6e3, wagePer100: 100 };
+        g.craftsmen.count = num(g.craftsmen.count, 0) + 1e3;
+        if (g.craftsmen.count > num(g.craftsmen.cap, 6e3)) g.craftsmen.cap = g.craftsmen.count + 1e3;
+        accelerateConstruction(g, 2);
+        return "【百工格物宗师·天工开物】科技点 +3、工匠 +1,000、当前工程提速 2 月！";
+      }
+    },
+    combo_daqin2: {
+      name: "锐士破阵",
+      cd: 6,
+      icon: "⚔️",
+      desc: "精兵 +18,000、敌国威慑 -12、当季攻城战力 +18%！",
+      fn: function(g, S) {
+        if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+        g.military.trainedTroops = num(g.military.trainedTroops, 0) + 18e3;
+        if (g.aiV54) g.aiV54.threat = clampN(num(g.aiV54.threat, 20) - 12, 0, 100);
+        pushBuff(S, "cb_daqin2", "锐士破阵", 3, { siege: 0.18, combat: 0.12 });
+        return "【大秦双璧·锐士破阵】精兵 +18,000、敌国威慑 -12、当季攻城 +18%！";
+      }
+    },
+    combo_sanguo_shu: {
+      name: "出师北伐",
+      cd: 5,
+      icon: "🪶",
+      desc: "粮草 +25 万石、军心 +15、全军士气 +15！",
+      fn: function(g, S) {
+        g.grain = num(g.grain, 0) + 25e4;
+        S.gauges.armyHeart = clampN(S.gauges.armyHeart + 15, 0, 100);
+        (g.armies || []).forEach(function(a) {
+          a.morale = Math.min(135, num(a.morale, 80) + 15);
+        });
+        return "【季汉股肱·出师北伐】粮草 +25 万石、军心 +15、全军士气 +15！";
+      }
+    },
+    combo_zhenguan_love: {
+      name: "长孙内助",
+      cd: 5,
+      icon: "👑",
+      desc: "后宫嫉妒清零、皇帝健康 +8、体力 +30、全朝忠诚 +8！",
+      fn: function(g) {
+        (g.harem || []).forEach(function(c) {
+          if (typeof c.jealousy === "number") c.jealousy = 0;
+        });
+        g.emperorHealth = clampN(num(g.emperorHealth, 80) + 8, 0, 100);
+        g.emperorStamina = clampN(num(g.emperorStamina, 80) + 30, 0, 100);
+        (g.ministers || []).forEach(function(m) {
+          m.loyalty = Math.min(100, num(m.loyalty, 75) + 8);
+        });
+        return "【贞观帝后·长孙内助】后宫安和、健康 +8、体力 +30、全朝忠诚 +8！";
+      }
+    },
+    combo_mingchu: {
+      name: "奉天靖难",
+      cd: 6,
+      icon: "🐉",
+      desc: "皇威 +35、全朝野心 -10、精兵 +15,000！",
+      fn: function(g) {
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 35, 0, 1e3);
+        (g.ministers || []).forEach(function(m) {
+          m.ambition = Math.max(0, num(m.ambition, 20) - 10);
+        });
+        if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+        g.military.trainedTroops = num(g.military.trainedTroops, 0) + 15e3;
+        return "【开国文武·奉天靖难】皇威 +35、全朝野心 -10、精兵 +15,000！";
+      }
+    },
+    combo_yuehan: {
+      name: "直捣黄龙",
+      cd: 6,
+      icon: "🦅",
+      desc: "军心 +22、敌国威慑 -10、当季全军战力 +22%！",
+      fn: function(g, S) {
+        S.gauges.armyHeart = clampN(S.gauges.armyHeart + 22, 0, 100);
+        if (g.aiV54) g.aiV54.threat = clampN(num(g.aiV54.threat, 20) - 10, 0, 100);
+        pushBuff(S, "cb_yuehan", "直捣黄龙", 3, { combat: 0.22, morale: 16 });
+        return "【中兴抗金·直捣黄龙】军心 +22、敌国威慑 -10，当季全军战力 +22%！";
+      }
+    },
+    combo_chunqiu_ba: {
+      name: "尊王攘夷",
+      cd: 5,
+      icon: "🏺",
+      desc: "国库 +15 万两、皇威 +35、当季商税 +18%！",
+      fn: function(g, S) {
+        g.silver = num(g.silver, 0) + 15e4;
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 35, 0, 1e3);
+        pushBuff(S, "cb_chunqiu_ba", "尊王攘夷", 3, { trade: 0.18 });
+        return "【春秋霸佐·尊王攘夷】国库 +15.0 万两、皇威 +35、当季商税 +18%！";
+      }
+    }
+  };
+  function ensureV63(g) {
+    if (!g) return null;
+    if (!g.v63 || typeof g.v63 !== "object") g.v63 = {};
+    const S = g.v63;
+    if (!S.mohist || typeof S.mohist !== "object") {
+      S.mohist = { techPoints: 3, nodes: {}, guard: false, stolenCount: 0, interceptedCount: 0 };
+    }
+    if (!S.mohist.nodes || typeof S.mohist.nodes !== "object") S.mohist.nodes = {};
+    if (typeof S.mohist.techPoints !== "number") S.mohist.techPoints = 3;
+    if (!S.gauges || typeof S.gauges !== "object") {
+      S.gauges = { stateStability: 68, armyHeart: 65, courtStability: 70 };
+    }
+    if (!S.decreeCd || typeof S.decreeCd !== "object") S.decreeCd = {};
+    if (!S.comboCd || typeof S.comboCd !== "object") S.comboCd = {};
+    if (!S.doctrines || typeof S.doctrines !== "object") S.doctrines = {};
+    if (!Array.isArray(S.buffs)) S.buffs = [];
+    if (typeof S.liCleanTurn !== "number") S.liCleanTurn = -99;
+    return S;
+  }
+  function pushBuff(S, id, name, months, mod) {
+    S.buffs = S.buffs.filter(function(b) {
+      return b.id !== id;
+    });
+    S.buffs.push({ id, name, left: months, mod: mod || {} });
+  }
+  function accelerateConstruction(g, months) {
+    ["activeBuilding", "activeProject", "activeWorkshop"].forEach(function(k) {
+      if (g[k] && typeof g[k].monthsLeft === "number" && g[k].monthsLeft > 1) {
+        g[k].monthsLeft = Math.max(1, g[k].monthsLeft - months);
+      }
+    });
+    if (g.v62 && g.v62.empBuildings && g.v62.empBuildings.queue) {
+      Object.keys(g.v62.empBuildings.queue).forEach(function(bid) {
+        const q = g.v62.empBuildings.queue[bid];
+        if (q && q.left > 1) q.left = Math.max(1, q.left - months);
+      });
+    }
+  }
+  function recruitHistoricalMinisterV63(g) {
+    if (typeof MINISTERS_DB === "undefined" || !Array.isArray(MINISTERS_DB)) return null;
+    const ownedIds = new Set((g.ministers || []).map(function(m) {
+      return m.id;
+    }));
+    const ownedNames = new Set((g.ministers || []).map(function(m) {
+      return m.name;
+    }));
+    const pool = MINISTERS_DB.filter(function(row2) {
+      return row2 && !ownedIds.has(row2[0]) && !ownedNames.has(row2[1]);
+    });
+    if (!pool.length) return null;
+    const row = pool[Math.floor(Math.random() * Math.min(pool.length, 30))];
+    let inst = null;
+    if (typeof makeMinisterInstance === "function") {
+      inst = makeMinisterInstance(row, false);
+    } else {
+      const st = row[5] || [75, 70, 82, 84, 72, 86, 12];
+      inst = {
+        id: row[0],
+        name: row[1],
+        dynasty: row[2] || "历代",
+        school: row[3] || "ming",
+        prefOffice: row[4] || "li",
+        cmd: st[0],
+        war: st[1],
+        adm: st[2],
+        sch: st[3],
+        tech: st[4],
+        loyalty: st[5],
+        ambition: st[6],
+        skillName: row[6] || "奇才",
+        skillDesc: row[7] || "",
+        starMod: row[8] || {},
+        traits: row[9] || [],
+        flaws: row[10] || []
+      };
+    }
+    if (!Array.isArray(g.ministers)) g.ministers = [];
+    g.ministers.push(inst);
+    return inst;
+  }
+  function matchMinisterSpec(m, spec) {
+    if (!m || !spec) return false;
+    return m.id === spec.id || m.name === spec.name || spec.name === "韩非" && m.name === "韩非子";
+  }
+  function evaluateSynergiesV63(g) {
+    const offices = g && g.offices || {};
+    const mins = g && g.ministers || [];
+    const byId = {};
+    mins.forEach(function(m) {
+      byId[m.id] = m;
+    });
+    const academyIds = [];
+    if (g && g.v62 && g.v62.schools) {
+      if (g.v62.schools.deanId) academyIds.push(g.v62.schools.deanId);
+      if (g.v62.schools.scholarId) academyIds.push(g.v62.schools.scholarId);
+    }
+    return SCHOOL_OFFICE_SYNERGIES_V63.map(function(syn) {
+      let seated = null;
+      let seatedOffice = null;
+      for (let i = 0; i < syn.offices.length; i++) {
+        const ok = syn.offices[i];
+        const m = offices[ok] ? byId[offices[ok]] : null;
+        if (m && syn.ministers.some(function(sp) {
+          return matchMinisterSpec(m, sp);
+        })) {
+          seated = m;
+          seatedOffice = ok;
+          break;
+        }
+      }
+      if (!seated && syn.allowAcademy) {
+        for (let j = 0; j < academyIds.length; j++) {
+          const m = byId[academyIds[j]];
+          if (m && syn.ministers.some(function(sp) {
+            return matchMinisterSpec(m, sp);
+          })) {
+            seated = m;
+            seatedOffice = "academy";
+            break;
+          }
+        }
+      }
+      const available = mins.find(function(m) {
+        return syn.ministers.some(function(sp) {
+          return matchMinisterSpec(m, sp);
+        });
+      }) || null;
+      return {
+        syn,
+        active: !!seated,
+        seated,
+        seatedOffice,
+        available,
+        targetOffice: syn.offices[0]
+      };
+    });
+  }
+  function hasSynergyActive(g, synId) {
+    return evaluateSynergiesV63(g).some(function(x) {
+      return x.syn.id === synId && x.active;
+    });
+  }
+  function quickAssignSynergyV63(g, synId) {
+    const list = evaluateSynergiesV63(g);
+    const hit = list.find(function(x) {
+      return x.syn.id === synId;
+    });
+    if (!hit) return { ok: false, msg: "未知联动" };
+    if (hit.active) return { ok: true, msg: hit.seated.name + " 已在位激活【" + hit.syn.name + "】" };
+    if (!hit.available) return { ok: false, msg: "朝堂中暂无对应名臣（可先用名家「正名延揽」或科举寻访）" };
+    if (!g.offices) g.offices = {};
+    Object.keys(g.offices).forEach(function(ok) {
+      if (g.offices[ok] === hit.available.id) g.offices[ok] = null;
+    });
+    g.offices[hit.targetOffice] = hit.available.id;
+    const msg = "快捷任命【" + hit.available.name + "】为" + hit.syn.officeLabel + "，成功激活【" + hit.syn.name + "】！";
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg };
+  }
+  function doKongziCleanOfficesV63(g) {
+    const S = ensureV63(g);
+    if (!hasSynergyActive(g, "syn_li")) return { ok: false, msg: "需先任命孔子或孟子为吏部尚书" };
+    const turn = num(g.turn, 1);
+    if (turn - S.liCleanTurn < 2) return { ok: false, msg: "清理闲官需间隔 2 月" };
+    S.liCleanTurn = turn;
+    g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 45, 0, 1e3);
+    g.popularity = clampN(num(g.popularity, 70) + 4, 0, 100);
+    const msg = "【杏坛清吏】清理冗官闲吏，皇威 +45、民心 +4！";
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg };
+  }
+  function upgradeMohistNodeV63(g, nodeId) {
+    const S = ensureV63(g);
+    const node = MOHIST_TECH_NODES_V63.find(function(n) {
+      return n.id === nodeId;
+    });
+    if (!node) return { ok: false, msg: "未知科技节点" };
+    const lv = num(S.mohist.nodes[nodeId], 0);
+    if (lv >= node.maxLv) return { ok: false, msg: "【" + node.name + "】已满级（Lv" + node.maxLv + "）" };
+    if (S.mohist.techPoints < node.costPerLv) {
+      return { ok: false, msg: "科技点不足（需 " + node.costPerLv + " 点，现有 " + S.mohist.techPoints + " 点）" };
+    }
+    S.mohist.techPoints -= node.costPerLv;
+    S.mohist.nodes[nodeId] = lv + 1;
+    const msg = "墨家科技【" + node.name + "】升至 Lv" + (lv + 1) + "：" + node.desc;
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg, level: lv + 1 };
+  }
+  function getMohistTotalsV63(g) {
+    const S = ensureV63(g);
+    const mod = {};
+    let totalLv = 0;
+    MOHIST_TECH_NODES_V63.forEach(function(n) {
+      const lv = num(S.mohist.nodes[n.id], 0);
+      if (lv > 0) {
+        totalLv += lv;
+        addMod(mod, n.perLv, lv);
+      }
+    });
+    return { totalLv, mod };
+  }
+  function runSchoolDecreeV63(g, decreeId) {
+    const S = ensureV63(g);
+    const sid = getSchoolId(g);
+    const pol = SCHOOL_POLICIES_V63[sid];
+    if (!pol) return { ok: false, msg: "当前学派暂无专属政令" };
+    const dec = pol.decrees.find(function(d) {
+      return d.id === decreeId;
+    });
+    if (!dec) return { ok: false, msg: "该政令不属于当前学派" };
+    const leftCd = num(S.decreeCd[decreeId], 0);
+    if (leftCd > 0) return { ok: false, msg: "【" + dec.name + "】冷却中（剩余 " + leftCd + " 月）" };
+    if (dec.costSilver > 0 && num(g.silver, 0) < dec.costSilver) {
+      return { ok: false, msg: "国库银两不足（需 " + fmtWan(dec.costSilver) + "两）" };
+    }
+    const res = dec.fn(g, S);
+    if (res && typeof res === "object" && res.fail) return { ok: false, msg: res.fail };
+    if (dec.costSilver > 0) g.silver = Math.max(0, num(g.silver, 0) - dec.costSilver);
+    if (dec.cd > 0) S.decreeCd[decreeId] = dec.cd;
+    addSchoolRepV63(g, sid, 4);
+    const msg = typeof res === "string" ? res : "政令已颁行。";
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg };
+  }
+  function getSchoolDoctrineMap(g, sid) {
+    const S = ensureV63(g);
+    const id = sid || getSchoolId(g);
+    if (!S.doctrines[id] || typeof S.doctrines[id] !== "object") S.doctrines[id] = {};
+    return S.doctrines[id];
+  }
+  function pickDoctrineV63(g, tierNum, optId) {
+    const sid = getSchoolId(g);
+    const tierObj = DOCTRINE_TIERS_V63.find(function(t) {
+      return t.tier === Number(tierNum);
+    });
+    if (!tierObj) return { ok: false, msg: "未知主张阶级" };
+    const opt = tierObj.options.find(function(o) {
+      return o.id === optId;
+    });
+    if (!opt) return { ok: false, msg: "未知主张选项" };
+    const rep = getSchoolRep(g, sid);
+    if (rep < tierObj.reqRep) {
+      return { ok: false, msg: "需本派声望 ≥ " + tierObj.reqRep + "（当前 " + rep + "）" };
+    }
+    const map = getSchoolDoctrineMap(g, sid);
+    if (map[tierObj.tier] && map[tierObj.tier] !== optId) {
+      return { ok: false, msg: "本阶已选定主张，请点击「完善主张（耗15声望）」改选" };
+    }
+    map[tierObj.tier] = optId;
+    const msg = "著书立说 · " + tierObj.name + "确立【" + opt.name + "】：" + opt.desc;
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg };
+  }
+  function refineDoctrineV63(g, tierNum, newOptId) {
+    const sid = getSchoolId(g);
+    const tierObj = DOCTRINE_TIERS_V63.find(function(t) {
+      return t.tier === Number(tierNum);
+    });
+    if (!tierObj) return { ok: false, msg: "未知主张阶级" };
+    const rep = getSchoolRep(g, sid);
+    if (rep < 15) return { ok: false, msg: "完善主张需消耗 15 点本派声望（当前 " + rep + "）" };
+    const map = getSchoolDoctrineMap(g, sid);
+    if (!map[tierObj.tier]) return { ok: false, msg: "本阶尚未立言，可直接免费选择" };
+    let targetOpt = tierObj.options.find(function(o) {
+      return o.id === newOptId;
+    });
+    if (!targetOpt) {
+      const curIdx = tierObj.options.findIndex(function(o) {
+        return o.id === map[tierObj.tier];
+      });
+      targetOpt = tierObj.options[(curIdx + 1) % tierObj.options.length];
+    }
+    if (targetOpt.id === map[tierObj.tier]) {
+      return { ok: false, msg: "当前已是【" + targetOpt.name + "】" };
+    }
+    addSchoolRepV63(g, sid, -15);
+    map[tierObj.tier] = targetOpt.id;
+    const msg = "消耗 15 声望完善" + tierObj.name + "主张，改立【" + targetOpt.name + "】：" + targetOpt.desc;
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg, optId: targetOpt.id };
+  }
+  function runComboActiveV63(g, comboId) {
+    const S = ensureV63(g);
+    const act = COMBO_ACTIVES_V63[comboId];
+    if (!act) return { ok: false, msg: "该组合技无主动大招" };
+    const evals = window.V62_API && window.V62_API.evaluateCombos ? window.V62_API.evaluateCombos(g) : null;
+    const hit = evals && evals.all.find(function(x) {
+      return x.combo.id === comboId;
+    });
+    if (!hit || !hit.active) return { ok: false, msg: "组合技尚未激活，集齐成员后方可发动" };
+    const left = num(S.comboCd[comboId], 0);
+    if (left > 0) return { ok: false, msg: "【" + act.name + "】冷却中（剩余 " + left + " 月）" };
+    const msg = act.fn(g, S) || "发动【" + act.name + "】！";
+    S.comboCd[comboId] = act.cd;
+    logV63(g, msg);
+    toastV63(msg);
+    return { ok: true, msg };
+  }
+  function collectV63Mods(g) {
+    const S = ensureV63(g);
+    const mod = {};
+    let centralMultBonus = 0;
+    const sid = getSchoolId(g);
+    const moh = getMohistTotalsV63(g);
+    if (moh.totalLv > 0) {
+      addMod(mod, moh.mod, sid === "mo" ? 1 : 0.5);
+    }
+    if (sid === "ru") {
+      addMod(mod, { popularity: 0.12, tax: 0.08 });
+    } else if (sid === "fa") {
+      const stab = clampN(num(S.gauges.stateStability, 68), 0, 100);
+      addMod(mod, { upkeepCut: Number((stab / 100 * 0.18).toFixed(3)), tax: 0.06 });
+    } else if (sid === "bing") {
+      const heart = clampN(num(S.gauges.armyHeart, 65), 0, 100);
+      addMod(mod, { combat: Number((heart / 100 * 0.16).toFixed(3)), morale: Math.round(heart / 100 * 16) });
+    } else if (sid === "nong") {
+      addMod(mod, { grain: 0.16 });
+    } else if (sid === "za") {
+      const cStab = clampN(num(S.gauges.courtStability, 70), 0, 100);
+      centralMultBonus += 0.15 + cStab / 100 * 0.1;
+    } else if (sid === "dao") {
+      addMod(mod, { supplyCut: 0.15, upkeepCut: 0.12 });
+    } else if (sid === "yi") {
+      addMod(mod, { disasterCut: 0.25, popularity: 0.06 });
+    } else if (sid === "zong") {
+      addMod(mod, { trade: 0.14 });
+    }
+    evaluateSynergiesV63(g).forEach(function(x) {
+      if (x.active) {
+        addMod(mod, x.syn.mod, 1);
+        if (x.syn.centralMultBonus) centralMultBonus += x.syn.centralMultBonus;
+      }
+    });
+    const dMap = getSchoolDoctrineMap(g, sid);
+    DOCTRINE_TIERS_V63.forEach(function(t) {
+      const oid = dMap[t.tier];
+      if (!oid) return;
+      const opt = t.options.find(function(o) {
+        return o.id === oid;
+      });
+      if (opt) {
+        addMod(mod, opt.mod, 1);
+        if (opt.centralMultBonus) centralMultBonus += opt.centralMultBonus;
+      }
+    });
+    (S.buffs || []).forEach(function(b) {
+      if (b && b.left > 0 && b.mod) addMod(mod, b.mod, 1);
+    });
+    return { mod, centralMultBonus };
+  }
+  if (typeof getActiveMods === "function") {
+    const _origGetActiveModsV63 = getActiveMods;
+    getActiveMods = function(g, meta) {
+      const mods = _origGetActiveModsV63.apply(this, arguments);
+      try {
+        if (g && mods) {
+          const r = collectV63Mods(g);
+          addMod(mods, r.mod, 1);
+          if (r.centralMultBonus > 0 && g.offices && Array.isArray(g.ministers)) {
+            const byId = {};
+            g.ministers.forEach(function(m) {
+              byId[m.id] = m;
+            });
+            const cBase = {};
+            Object.keys(g.offices).forEach(function(ok) {
+              const m = g.offices[ok] ? byId[g.offices[ok]] : null;
+              if (m && m.starMod) addMod(cBase, m.starMod, 1);
+            });
+            addMod(mods, cBase, r.centralMultBonus);
+            mods._v63CentralMult = Number(r.centralMultBonus.toFixed(3));
+          }
+        }
+      } catch (e) {
+        console.error("v63 getActiveMods", e);
+      }
+      return mods;
+    };
+  }
+  function applyMonthlyV63(g) {
+    if (!g) return;
+    const S = ensureV63(g);
+    const sid = getSchoolId(g);
+    Object.keys(S.decreeCd).forEach(function(k) {
+      if (S.decreeCd[k] > 0) S.decreeCd[k]--;
+    });
+    Object.keys(S.comboCd).forEach(function(k) {
+      if (S.comboCd[k] > 0) S.comboCd[k]--;
+    });
+    S.buffs = (S.buffs || []).filter(function(b) {
+      b.left = num(b.left, 0) - 1;
+      return b.left > 0;
+    });
+    if (sid === "mo") {
+      S.mohist.techPoints += 1;
+      const moh = getMohistTotalsV63(g);
+      if (moh.totalLv >= 4 && Math.random() < 0.25) {
+        if (S.mohist.guard) {
+          S.mohist.interceptedCount++;
+          S.mohist.techPoints += 1;
+          logV63(g, "【刑部护研】成功截获他国偷师细作，反获情报：墨家科技点 +1！");
+        } else if (S.mohist.techPoints > 0) {
+          S.mohist.stolenCount++;
+          S.mohist.techPoints = Math.max(0, S.mohist.techPoints - 1);
+          logV63(g, "【偷师警报】他国细作潜入墨家机关坊窃走图纸，损失 1 点科技点！建议开启「刑部护研」。");
+        }
+      }
+    }
+    if (sid === "ru") {
+      g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 10, 0, 1e3);
+      if (g.taxRate === "heavy" || g.taxRate === "high") {
+        g.popularity = clampN(num(g.popularity, 70) + 3, 0, 100);
+      } else {
+        g.popularity = clampN(num(g.popularity, 70) + 2, 0, 100);
+      }
+    } else if (sid === "yi") {
+      g.emperorHealth = clampN(num(g.emperorHealth, 80) + 2, 0, 100);
+      if (g.activeDisaster && /疫|瘟|疾/.test(String(g.activeDisaster.name || g.activeDisaster))) {
+        g.activeDisaster = null;
+        logV63(g, "【医家济世】太医署及时控疫，瘟疫天灾已自动化解。");
+      }
+    } else if (sid === "dao") {
+      g.emperorHealth = clampN(num(g.emperorHealth, 80) + 2, 0, 100);
+      g.emperorStamina = clampN(num(g.emperorStamina, 80) + 5, 0, 100);
+    }
+    evaluateSynergiesV63(g).forEach(function(x) {
+      if (!x.active) return;
+      if (x.syn.id === "syn_li") {
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 30, 0, 1e3);
+      } else if (x.syn.id === "syn_gong") {
+        S.mohist.techPoints += 2;
+      } else if (x.syn.id === "syn_li2") {
+        g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + 20, 0, 1e3);
+      } else if (x.syn.id === "syn_xing") {
+        g.silver = num(g.silver, 0) + 35e3;
+      } else if (x.syn.id === "syn_bing") {
+        S.gauges.armyHeart = clampN(S.gauges.armyHeart + 8, 0, 100);
+      } else if (x.syn.id === "syn_yi") {
+        g.emperorHealth = clampN(num(g.emperorHealth, 80) + 3, 0, 100);
+      }
+    });
+    const dMap = getSchoolDoctrineMap(g, sid);
+    DOCTRINE_TIERS_V63.forEach(function(t) {
+      const oid = dMap[t.tier];
+      if (!oid) return;
+      const opt = t.options.find(function(o) {
+        return o.id === oid;
+      });
+      if (opt && opt.monthly) {
+        if (opt.monthly.prestige) g.imperialPrestige = clampN(num(g.imperialPrestige, 300) + opt.monthly.prestige, 0, 1e3);
+        if (opt.monthly.health) g.emperorHealth = clampN(num(g.emperorHealth, 80) + opt.monthly.health, 0, 100);
+        if (opt.monthly.stamina) g.emperorStamina = clampN(num(g.emperorStamina, 80) + opt.monthly.stamina, 0, 100);
+      }
+    });
+  }
+  if (typeof advanceMonth === "function") {
+    const _origAdvV63 = advanceMonth;
+    advanceMonth = function(g, meta) {
+      const r = _origAdvV63.apply(this, arguments);
+      try {
+        if (!r || r.ok !== false) applyMonthlyV63(g);
+      } catch (e) {
+        console.error("v63 adv", e);
+      }
+      return r;
+    };
+  }
+  const UI63 = {
+    schoolTab: "policy",
+    // "policy" | "tech" | "synergy" | "doctrine"
+    comboActiveOnly: false
+  };
+  function renderGaugeBar(label, val, color) {
+    const v = clampN(Math.round(num(val, 0)), 0, 100);
+    return '<div class="v63-gauge"><div class="v63-gauge-head"><span>' + esc2(label) + "</span><b>" + v + ' / 100</b></div><div class="v63-gauge-track"><div class="v63-gauge-fill" style="width:' + v + "%;background:" + color + ';"></div></div></div>';
+  }
+  function renderPolicyTabHtml(g, S, sc, cur, sid) {
+    const pol = SCHOOL_POLICIES_V63[sid] || SCHOOL_POLICIES_V63.ru;
+    const allIds = window.V62_API && window.V62_API.ALL_SCHOOL_IDS || Object.keys(SCHOOL_POLICIES_V63);
+    const metaMap = window.V62_API && window.V62_API.ALL_SCHOOLS_META || {};
+    const schoolBtns = allIds.map(function(id) {
+      const m = metaMap[id] || { icon: "📚", name: id, doctrine: "" };
+      const rep = num(sc.reputation[id], 0);
+      const on = id === sid;
+      return '<button class="v62-sch-btn v63-sch-chip' + (on ? " on" : "") + '" data-v62="pick-school" data-id="' + id + '"><span>' + m.icon + " <b>" + esc2(m.name) + "</b></span><small>声" + rep + "</small></button>";
+    }).join("");
+    let gaugeHtml = "";
+    if (pol.gaugeKey) {
+      const col = pol.gaugeKey === "armyHeart" ? "#e06c55" : pol.gaugeKey === "stateStability" ? "#6ec1e4" : "#d8b464";
+      gaugeHtml = renderGaugeBar(pol.gaugeLabel, S.gauges[pol.gaugeKey], col);
+    } else if (sid === "mo") {
+      const moh = getMohistTotalsV63(g);
+      gaugeHtml = '<div class="v63-moh-mini">⚙️ 墨家科技点：<b>' + S.mohist.techPoints + "</b> · 已研总级数：<b>Lv " + moh.totalLv + "/30</b> · 刑部护研：<b>" + (S.mohist.guard ? "🛡️ 已开启" : "未开启") + '</b> <button class="btn btn-sm btn-gold" data-v63="school-tab" data-id="tech">打开 10 节点科技树 →</button></div>';
+    }
+    const decreeHtml = (pol.decrees || []).map(function(d) {
+      const cd = num(S.decreeCd[d.id], 0);
+      const costTxt = d.costSilver > 0 ? " · 耗" + fmtWan(d.costSilver) + "两" : "";
+      return '<div class="v63-decree-card"><div class="v63-decree-info"><div class="v63-decree-name">' + esc2(d.name) + '<span class="v63-decree-cost">' + costTxt + (d.cd > 0 ? " · CD " + d.cd + "月" : "") + '</span></div><div class="v63-decree-desc">' + esc2(d.desc) + '</div></div><button class="btn btn-sm ' + (cd > 0 ? "" : "btn-gold") + '" data-v63="run-decree" data-id="' + d.id + '"' + (cd > 0 ? " disabled" : "") + ">" + (cd > 0 ? "冷却 " + cd + "月" : "颁行政令") + "</button></div>";
+    }).join("");
+    const activeBuffsHtml = (S.buffs || []).length ? '<div class="v63-buff-strip">✨ 当前生效政令/大招：' + S.buffs.map(function(b) {
+      return '<span class="badge jade">' + esc2(b.name) + "（余" + b.left + "月）</span>";
+    }).join(" ") + "</div>" : "";
+    return '<div class="v63-sch-grid">' + schoolBtns + '</div><div class="v63-panel-box"><div class="v63-panel-head"><span>' + cur.icon + " <b>" + esc2(cur.name) + " · " + esc2(pol.title) + '</b></span><span class="badge gold">声望 ' + num(sc.reputation[sid], 0) + '</span></div><div class="v63-panel-sub">' + esc2(pol.passive) + "</div>" + gaugeHtml + '<div class="v63-decree-list">' + decreeHtml + "</div>" + activeBuffsHtml + '<div class="v63-classic-bar"><button class="btn btn-sm" data-v62="lecture">🎤 集贤讲学（+声望）</button><button class="btn btn-sm" data-v62="debate">⚖️ 名家辩经（+声望/皇威）</button><button class="btn btn-sm" data-v63="school-tab" data-id="synergy">🏛️ 六部联动</button><button class="btn btn-sm" data-v63="school-tab" data-id="doctrine">📜 三阶著书</button></div></div>';
+  }
+  function renderTechTabHtml(g, S, sid) {
+    const moh = getMohistTotalsV63(g);
+    const milNodes = MOHIST_TECH_NODES_V63.filter(function(n) {
+      return n.line === "mil";
+    });
+    const civNodes = MOHIST_TECH_NODES_V63.filter(function(n) {
+      return n.line === "civ";
+    });
+    const renderNode = function(n) {
+      const lv = num(S.mohist.nodes[n.id], 0);
+      const maxed = lv >= n.maxLv;
+      const canBuy = !maxed && S.mohist.techPoints >= n.costPerLv;
+      return '<div class="v63-tech-node' + (lv > 0 ? " unlocked" : "") + '"><div class="v63-tech-top"><span>' + n.icon + " <b>" + esc2(n.name) + '</b></span><span class="badge ' + (maxed ? "jade" : lv > 0 ? "gold" : "") + '">Lv ' + lv + "/" + n.maxLv + '</span></div><div class="v63-tech-desc">' + esc2(n.desc) + '</div><button class="btn btn-sm ' + (canBuy ? "btn-gold" : "") + '" data-v63="up-tech" data-id="' + n.id + '"' + (maxed ? " disabled" : "") + ">" + (maxed ? "已满级" : "升级（耗 " + n.costPerLv + " 科技点）") + "</button></div>";
+    };
+    const sumParts = [];
+    if (moh.mod.combat) sumParts.push("战力+" + Math.round(moh.mod.combat * 100) + "%");
+    if (moh.mod.siege) sumParts.push("攻城+" + Math.round(moh.mod.siege * 100) + "%");
+    if (moh.mod.firearms) sumParts.push("火器+" + Math.round(moh.mod.firearms * 100) + "%");
+    if (moh.mod.grain) sumParts.push("粮产+" + Math.round(moh.mod.grain * 100) + "%");
+    if (moh.mod.trade) sumParts.push("商税+" + Math.round(moh.mod.trade * 100) + "%");
+    if (moh.mod.tax) sumParts.push("田赋+" + Math.round(moh.mod.tax * 100) + "%");
+    if (moh.mod.buildCostCut) sumParts.push("建费-" + Math.round(moh.mod.buildCostCut * 100) + "%");
+    if (moh.mod.buildTimeCut) sumParts.push("建时-" + Math.round(moh.mod.buildTimeCut * 100) + "%");
+    return '<div class="v63-tech-header"><div><b>⚙️ 墨家国家科技树</b> · 科技点：<span class="badge gold">' + S.mohist.techPoints + " 点</span> · 累计 Lv " + moh.totalLv + "/30" + (sid !== "mo" ? ' <span class="badge">他派状态保留50%底蕴</span> <button class="btn btn-sm btn-gold" data-v62="pick-school" data-id="mo">切换墨家全效</button>' : ' <span class="badge jade">墨家全效 100%</span>') + '</div><div class="v63-tech-actions"><button class="btn btn-sm btn-gold" data-v63="run-decree" data-id="dec_mo_research">⚙️ 工部合研（+2点·3万两）</button><button class="btn btn-sm ' + (S.mohist.guard ? "btn-jade" : "") + '" data-v63="toggle-guard">' + (S.mohist.guard ? "🛡️ 刑部护研：已开启" : "🛡️ 开启刑部护研（防偷师）") + '</button></div><div class="v63-tech-sum">当前累计加成：' + (sumParts.length ? sumParts.join(" · ") : "尚未研发节点，请点击下方科技升级") + '</div></div><div class="v63-tech-cols"><div class="v63-tech-col"><div class="v63-col-title">⚔️ 军事科技线（5 项）</div>' + milNodes.map(renderNode).join("") + '</div><div class="v63-tech-col"><div class="v63-col-title">🌾 农商城建线（5 项）</div>' + civNodes.map(renderNode).join("") + "</div></div>";
+  }
+  function renderSynergyTabHtml(g) {
+    const list = evaluateSynergiesV63(g);
+    const activeN = list.filter(function(x) {
+      return x.active;
+    }).length;
+    const cards = list.map(function(x) {
+      const names = x.syn.ministers.map(function(m) {
+        return m.name;
+      }).filter(function(v, i, a) {
+        return a.indexOf(v) === i;
+      }).join(" / ");
+      let statusHtml = "";
+      if (x.active) {
+        statusHtml = '<span class="badge jade">✅ 已激活（' + esc2(x.seated.name) + "在位）</span>";
+        if (x.syn.id === "syn_li") {
+          statusHtml += ' <button class="btn btn-sm btn-gold" data-v63="kongzi-clean">' + esc2(x.syn.actionLabel) + "</button>";
+        }
+      } else if (x.available) {
+        statusHtml = '<button class="btn btn-sm btn-gold" data-v63="quick-assign" data-id="' + x.syn.id + '">⚡ 快捷任命 ' + esc2(x.available.name) + " → " + esc2(x.syn.officeLabel.split(" / ")[0]) + "</button>";
+      } else {
+        statusHtml = '<span class="badge">待寻访入朝</span>';
+      }
+      return '<div class="v63-syn-card' + (x.active ? " on" : "") + '"><div class="v63-syn-top"><span>' + x.syn.icon + " <b>" + esc2(x.syn.name) + "</b> <small>[" + esc2(x.syn.officeLabel) + "]</small></span><div>" + statusHtml + '</div></div><div class="v63-syn-who">联动名臣：' + esc2(names) + '</div><div class="v63-syn-eff">' + esc2(x.syn.monthlyText) + "</div></div>";
+    }).join("");
+    return '<div class="v63-panel-head" style="margin-bottom:8px;"><span>🏛️ <b>学派 × 六部/中枢名臣联动</b>（原版《百家争鸣》配官精髓）</span><span class="badge jade">已激活 ' + activeN + " / " + list.length + '</span></div><div class="v63-syn-grid">' + cards + "</div>";
+  }
+  function renderDoctrineTabHtml(g, sc, cur, sid) {
+    const rep = num(sc.reputation[sid], 0);
+    const dMap = getSchoolDoctrineMap(g, sid);
+    const tiersHtml = DOCTRINE_TIERS_V63.map(function(t) {
+      const pickedId = dMap[t.tier] || null;
+      const unlocked = rep >= t.reqRep;
+      const optsHtml = t.options.map(function(o) {
+        const isPicked = pickedId === o.id;
+        let btnHtml = "";
+        if (isPicked) {
+          btnHtml = '<span class="badge jade">✅ 当前主张</span>';
+        } else if (!pickedId) {
+          btnHtml = '<button class="btn btn-sm ' + (unlocked ? "btn-gold" : "") + '" data-v63="pick-doc" data-tier="' + t.tier + '" data-id="' + o.id + '"' + (unlocked ? "" : " disabled") + ">" + (unlocked ? "确立主张" : "需声望 " + t.reqRep) + "</button>";
+        } else {
+          btnHtml = '<button class="btn btn-sm" data-v63="refine-doc" data-tier="' + t.tier + '" data-id="' + o.id + '">🔄 完善改选（15声望）</button>';
+        }
+        return '<div class="v63-doc-opt' + (isPicked ? " on" : "") + '"><div class="v63-doc-name">' + o.icon + " <b>" + esc2(o.name) + '</b></div><div class="v63-doc-desc">' + esc2(o.desc) + "</div><div>" + btnHtml + "</div></div>";
+      }).join("");
+      return '<div class="v63-doc-tier"><div class="v63-doc-thead"><span><b>' + esc2(t.name) + "</b>（解锁门槛：声望 " + t.reqRep + "）</span>" + (pickedId ? '<button class="btn btn-sm" data-v63="refine-doc" data-tier="' + t.tier + '" data-id="">🔄 完善主张（耗15声望）</button>' : '<span class="badge ' + (unlocked ? "gold" : "") + '">' + (unlocked ? "可选 3 选 1" : "未解锁") + "</span>") + '</div><div class="v63-doc-grid">' + optsHtml + "</div></div>";
+    }).join("");
+    const bkDone = cur.book && !!sc.books[cur.book.id];
+    const classicBook = cur.book ? '<div class="v63-classic-book"><span>📖 镇派典籍：<b>' + esc2(cur.book.name) + "</b> — " + esc2(cur.book.desc) + "</span>" + (bkDone ? '<span class="badge jade">已颁行</span>' : '<button class="btn btn-sm btn-gold" data-v62="author-book">✍️ 著书颁行</button>') + "</div>" : "";
+    return '<div class="v63-panel-head" style="margin-bottom:8px;"><span>📜 <b>' + esc2(cur.name) + ' · 三阶自选著书主张</b>（可随时消耗 15 声望完善改选）</span><span class="badge gold">当前声望 ' + rep + "</span></div>" + tiersHtml + classicBook;
+  }
+  function upgradeSchoolsModalV63(modalEl, g) {
+    const S = ensureV63(g);
+    const s62 = window.V62_API.ensureV62(g);
+    const sc = s62.schools;
+    const sid = sc.school || "ru";
+    const cur = window.V62_API.ALL_SCHOOLS_META && window.V62_API.ALL_SCHOOLS_META[sid] || { icon: "📚", name: sid, doctrine: "" };
+    const titleEl = modalEl.querySelector(".v60-modal-title");
+    if (titleEl) titleEl.textContent = "📚 集贤院 · 诸子百家国家方针（v6.3 重做版）";
+    const body = modalEl.querySelector(".v60-modal-body");
+    if (!body) return;
+    const tabs = [
+      { id: "policy", label: "🏛️ 国家方针与政令" },
+      { id: "tech", label: "⚙️ 墨家科技树（" + S.mohist.techPoints + "点）" },
+      { id: "synergy", label: "🤝 六部名臣联动" },
+      { id: "doctrine", label: "📜 三阶著书主张" }
+    ];
+    const tabHtml = '<div class="v63-tabs">' + tabs.map(function(t) {
+      return '<button class="v63-tab' + (UI63.schoolTab === t.id ? " on" : "") + '" data-v63="school-tab" data-id="' + t.id + '">' + t.label + "</button>";
+    }).join("") + "</div>";
+    let content = "";
+    if (UI63.schoolTab === "tech") content = renderTechTabHtml(g, S, sid);
+    else if (UI63.schoolTab === "synergy") content = renderSynergyTabHtml(g);
+    else if (UI63.schoolTab === "doctrine") content = renderDoctrineTabHtml(g, sc, cur, sid);
+    else content = renderPolicyTabHtml(g, S, sc, cur, sid);
+    body.innerHTML = tabHtml + content;
+    modalEl.setAttribute("data-v63-upgraded", "schools");
+  }
+  function upgradeCombosModalV63(modalEl, g) {
+    const S = ensureV63(g);
+    const titleEl = modalEl.querySelector(".v60-modal-title");
+    if (titleEl) titleEl.textContent = "✨ 历史人物组合技图鉴 · 含 13 组专属主动大招";
+    const body = modalEl.querySelector(".v60-modal-body");
+    if (!body || !window.V62_API || !window.V62_API.evaluateCombos) return;
+    const evals = window.V62_API.evaluateCombos(g);
+    const activeSkillCount = evals.all.filter(function(x) {
+      return x.active && !!COMBO_ACTIVES_V63[x.combo.id];
+    }).length;
+    const filterRow = body.querySelector(".v62-filters, .v62-combo-filters, .row-wrap");
+    if (filterRow && !filterRow.querySelector('[data-v63="filter-active-combos"]')) {
+      filterRow.insertAdjacentHTML(
+        "beforeend",
+        '<button class="btn btn-sm ' + (UI63.comboActiveOnly ? "btn-gold" : "") + '" data-v63="filter-active-combos">⚡ 含大招（13组 · 已激活' + activeSkillCount + "）</button>"
+      );
+    }
+    const cards = body.querySelectorAll(".v62-combo, .v62-combo-card");
+    const byId = {};
+    evals.all.forEach(function(it) {
+      byId[it.combo.id] = it;
+    });
+    cards.forEach(function(card) {
+      const cid = card.getAttribute("data-combo-id") || "";
+      const it = byId[cid];
+      if (!it) return;
+      const act = COMBO_ACTIVES_V63[it.combo.id];
+      if (UI63.comboActiveOnly && !act) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "";
+      if (!act || card.querySelector(".v63-combo-act")) return;
+      const cd = num(S.comboCd[it.combo.id], 0);
+      const canCast = it.active && cd <= 0;
+      const box = document.createElement("div");
+      box.className = "v63-combo-act" + (it.active ? " ready" : "");
+      box.innerHTML = '<div class="v63-combo-act-txt"><span>' + act.icon + " <b>大招【" + esc2(act.name) + "】</b></span><small>" + esc2(act.desc) + '</small></div><button class="btn btn-sm ' + (canCast ? "btn-gold" : "") + '" data-v63="combo-active" data-id="' + it.combo.id + '"' + (canCast ? "" : " disabled") + ">" + (!it.active ? "集齐激活" : cd > 0 ? "冷却 " + cd + "月" : "⚡ 发动大招") + "</button>";
+      card.appendChild(box);
+    });
+    modalEl.setAttribute("data-v63-upgraded", "combos");
+  }
+  function enhanceGameV63() {
+    if (typeof G === "undefined" || !G) return;
+    ensureV63(G);
+    const modal = document.getElementById("v62-modal");
+    if (!modal) return;
+    const titleEl = modal.querySelector(".v60-modal-title");
+    const titleTxt = titleEl ? titleEl.textContent : "";
+    if (/集贤院|诸子百家/.test(titleTxt)) {
+      upgradeSchoolsModalV63(modal, G);
+    } else if (/组合技/.test(titleTxt)) {
+      upgradeCombosModalV63(modal, G);
+    }
+  }
+  if (typeof render === "function") {
+    const _origRenderV63 = render;
+    render = function() {
+      const r = _origRenderV63.apply(this, arguments);
+      try {
+        enhanceGameV63();
+      } catch (e) {
+        console.error("v63 render", e);
+      }
+      return r;
+    };
+  }
+  if (window.V62_API && typeof window.V62_API.openModal === "function") {
+    const _origOpenV62 = window.V62_API.openModal;
+    window.V62_API.openModal = function(kind) {
+      const r = _origOpenV62.apply(this, arguments);
+      try {
+        enhanceGameV63();
+      } catch (e) {
+        console.error("v63 openModal", e);
+      }
+      return r;
+    };
+  }
+  document.addEventListener("click", function(ev) {
+    if (typeof G === "undefined" || !G) return;
+    const el63 = ev.target && ev.target.closest ? ev.target.closest("[data-v63]") : null;
+    if (el63) {
+      const act = el63.getAttribute("data-v63");
+      const id = el63.getAttribute("data-id") || "";
+      if (act === "school-tab") {
+        UI63.schoolTab = id || "policy";
+        enhanceGameV63();
+        return;
+      }
+      if (act === "run-decree") {
+        const res = runSchoolDecreeV63(G, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "up-tech") {
+        const res = upgradeMohistNodeV63(G, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "toggle-guard") {
+        const S = ensureV63(G);
+        S.mohist.guard = !S.mohist.guard;
+        toastV63(S.mohist.guard ? "已开启「刑部护研」防偷师" : "已关闭「刑部护研」");
+        enhanceGameV63();
+        return;
+      }
+      if (act === "quick-assign") {
+        const res = quickAssignSynergyV63(G, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "kongzi-clean") {
+        const res = doKongziCleanOfficesV63(G);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "pick-doc") {
+        const tier = parseInt(el63.getAttribute("data-tier") || "1", 10);
+        const res = pickDoctrineV63(G, tier, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "refine-doc") {
+        const tier = parseInt(el63.getAttribute("data-tier") || "1", 10);
+        const res = refineDoctrineV63(G, tier, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "combo-active") {
+        const res = runComboActiveV63(G, id);
+        if (!res.ok) toastV63(res.msg);
+        if (typeof render === "function") render();
+        else enhanceGameV63();
+        return;
+      }
+      if (act === "filter-active-combos") {
+        UI63.comboActiveOnly = !UI63.comboActiveOnly;
+        enhanceGameV63();
+        return;
+      }
+    }
+    const el62 = ev.target && ev.target.closest ? ev.target.closest("[data-v62]") : null;
+    if (el62) {
+      try {
+        enhanceGameV63();
+      } catch (e) {
+        console.error("v63 post-v62 click", e);
+      }
+    }
+  });
+  window.V63_API = {
+    MOHIST_TECH_NODES: MOHIST_TECH_NODES_V63,
+    SCHOOL_POLICIES: SCHOOL_POLICIES_V63,
+    SCHOOL_OFFICE_SYNERGIES: SCHOOL_OFFICE_SYNERGIES_V63,
+    DOCTRINE_TIERS: DOCTRINE_TIERS_V63,
+    COMBO_ACTIVES: COMBO_ACTIVES_V63,
+    ensureV63,
+    upgradeMohistNode: upgradeMohistNodeV63,
+    getMohistTotals: getMohistTotalsV63,
+    runSchoolDecree: runSchoolDecreeV63,
+    evaluateSynergies: evaluateSynergiesV63,
+    quickAssignSynergy: quickAssignSynergyV63,
+    doKongziCleanOffices: doKongziCleanOfficesV63,
+    pickDoctrine: pickDoctrineV63,
+    refineDoctrine: refineDoctrineV63,
+    runComboActive: runComboActiveV63,
+    collectV63Mods,
+    setSchoolTab: function(tab) {
+      UI63.schoolTab = tab;
+      enhanceGameV63();
+    },
+    openSchools: function(tab) {
+      if (tab) UI63.schoolTab = tab;
+      if (window.V62_API) window.V62_API.openModal("schools");
+    },
+    openCombos: function() {
+      if (window.V62_API) window.V62_API.openModal("combos");
     }
   };
 })();
