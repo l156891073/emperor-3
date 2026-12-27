@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="皇帝成长计划3" />
-<title>皇帝成长计划 3 · v5.7 国风立绘·佳人档案版</title>
+<title>皇帝成长计划 3 · v5.9 全立绘·特种兵·奇观·天命版</title>
 <!-- 本版 v5.8 全妃卡立绘·策卡画卷版 -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.6 深宫张力·微服私访版</title> -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.5 深宫前朝权谋·剧情包版</title> -->
@@ -2859,6 +2859,212 @@ table.v53-troops { width: 100%; border-collapse: collapse; font-size: 10px; tabl
 .v59-modal-sheet .v59-destiny b { color: #ffd978 !important; }
 .v59-modal-sheet .v59-destiny.bad b { color: #ffaba0 !important; }
 .v59-modal-sheet .v59-adv-text { color: #f5e6c8 !important; }
+
+/* ===== v5.9.2 开局页：筛选条归位 · 单层滚动 · 四类卡完整详情 ===== */
+.main-scroll.v592-setup-scroll {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px !important;
+}
+.main-scroll.v592-setup-scroll > .v51-filter { display: none !important; }
+.main-scroll.v592-setup-scroll .setup-v49-wrap {
+  flex: 1 1 0;
+  min-height: 0 !important;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+}
+.main-scroll.v592-setup-scroll .setup-hero-v46 {
+  flex: 0 0 auto;
+  margin-bottom: 4px;
+  padding: 3px 8px;
+}
+.main-scroll.v592-setup-scroll .setup-hero-v46 .seal { font-size: 11px; padding: 2px 7px; }
+.main-scroll.v592-setup-scroll .setup-land-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  align-items: stretch;
+  gap: 6px;
+}
+.main-scroll.v592-setup-scroll .setup-land-grid > .v592-left-col,
+.main-scroll.v592-setup-scroll .setup-land-grid > .v592-right-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  gap: 4px;
+}
+.main-scroll.v592-setup-scroll .v592-left-col > .card,
+.main-scroll.v592-setup-scroll .v592-left-card {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5px 7px !important;
+}
+.main-scroll.v592-setup-scroll .v592-left-col > #free-mode-panel,
+.main-scroll.v592-setup-scroll .v592-left-col > .card:not(.v592-left-card) {
+  flex: 0 0 auto;
+}
+.main-scroll.v592-setup-scroll #setup-mode-switch {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.main-scroll.v592-setup-scroll #setup-mode-switch .btn { padding: 3px 4px; font-size: 11px; white-space: nowrap; }
+.main-scroll.v592-setup-scroll .v592-left-card > .card-header { flex: 0 0 auto; margin-bottom: 3px; }
+.main-scroll.v592-setup-scroll .v592-left-card > .v35-pills { flex: 0 0 auto; margin: 0 0 3px !important; }
+.main-scroll.v592-setup-scroll .v592-left-card > .v51-filter,
+.main-scroll.v592-setup-scroll #setup-deck-panel > .v51-filter {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  gap: 4px;
+}
+.main-scroll.v592-setup-scroll .v51-filter .btn { padding: 2px 7px; font-size: 11px; min-height: 22px; }
+.main-scroll.v592-setup-scroll .v51-search { height: 22px; }
+.main-scroll.v592-setup-scroll #setup-emperor-list {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.main-scroll.v592-setup-scroll .v592-right-col > .subtabs { flex: 0 0 auto; margin-bottom: 3px !important; }
+.main-scroll.v592-setup-scroll .setup-loadout-strip-v47 {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  margin-bottom: 3px;
+}
+.main-scroll.v592-setup-scroll .setup-loadout-strip-v47 .btn { padding: 3px 7px; }
+.main-scroll.v592-setup-scroll #setup-difficulty,
+.main-scroll.v592-setup-scroll #setup-deck-panel {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none !important;
+  margin-bottom: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 7px !important;
+}
+.main-scroll.v592-setup-scroll #expert-school-picker { flex: 0 0 auto; max-height: 72px; overflow-y: auto; margin-top: 3px; }
+.main-scroll.v592-setup-scroll #custom-emperor-panel { overflow-y: auto !important; }
+
+.v592-emp-detail {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid #c9a45a;
+  background: #fff8e8;
+  color: #2a1b0e;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+.v592-emp-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.v592-port { width: 28px; height: 36px; object-fit: cover; border-radius: 4px; border: 1px solid #c9a45a; flex: 0 0 auto; }
+.v592-emp-id { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
+.v592-emp-id b { font-size: 12.5px; color: #6b3d0a; }
+.v592-emp-id span { color: #3d2a18; }
+.v592-own { font-weight: 700; color: #7a4b12 !important; }
+.v592-emp-head .v592-detail-btn { flex: 0 0 auto; font-size: 10px; padding: 2px 6px; white-space: nowrap; }
+.v592-destiny { margin-top: 2px; color: #2a1b0e; }
+.v592-destiny b { color: #8a1f14; }
+.v592-six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-top: 3px; }
+.v592-six span { display: flex; flex-direction: column; align-items: center; background: #f6ead0; border: 1px solid #e2c99a; border-radius: 4px; padding: 1px 0; }
+.v592-six em { font-style: normal; font-size: 9px; color: #6a4a28; }
+.v592-six b { font-size: 11px; color: #2a1b0e; }
+.v592-start { margin-top: 2px; color: #2f2114; }
+.v592-start b { color: #6b3d0a; }
+
+.v592-card-detail {
+  margin-top: 3px;
+  padding: 1px 6px !important;
+  font-size: 10px !important;
+  min-height: 18px;
+  color: #5a3208 !important;
+  border-color: #c9a45a !important;
+  background: #fff4dc !important;
+}
+#setup-emperor-list .rcard { position: relative; }
+#setup-emperor-list .v592-card-detail { align-self: flex-start; }
+
+.v592-full { margin-top: 3px; color: #2a1b0e; }
+.v592-desc { font-size: 10.5px; line-height: 1.4; color: #2a1b0e; overflow-wrap: anywhere; }
+.v592-members-h, .v592-meta { font-size: 10px; line-height: 1.35; color: #4a3018; margin-top: 2px; overflow-wrap: anywhere; }
+.v592-meta { font-weight: 700; color: #6b3d0a; }
+
+.v592-modal-backdrop {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(30, 18, 8, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px;
+}
+.v592-modal {
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 16px);
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #fffaf0, #f6ead0);
+  color: #2a1b0e;
+  border: 2px solid #c9a45a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.v592-modal-head { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #e2c99a; }
+.v592-modal-title { font-weight: 800; font-size: 14px; color: #5a3208; }
+.v592-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px 10px; }
+.v592-modal-hero { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.v592-modal-hero .v592-port { width: 54px; height: 70px; }
+.v592-modal-name { font-size: 16px; font-weight: 800; color: #5a3208; }
+.v592-modal-name small { font-size: 12px; font-weight: 600; color: #4a3018; }
+.v592-modal-meta { font-size: 11.5px; color: #3d2a18; margin-top: 2px; }
+.v592-sec { margin-top: 6px; }
+.v592-sec-h { font-size: 12px; font-weight: 800; color: #8a1f14; margin-bottom: 2px; }
+.v592-sec-b { font-size: 12px; line-height: 1.45; color: #2a1b0e; }
+.v592-six-lg span { padding: 3px 0; }
+.v592-member { padding: 4px 6px; margin-top: 4px; border: 1px solid #e2c99a; border-radius: 6px; background: #fffdf7; font-size: 11.5px; color: #2a1b0e; }
+.v592-member b { color: #5a3208; }
+.v592-sub { color: #4a3018; font-size: 10.5px; }
+.v592-stats { color: #6b3d0a; font-weight: 700; }
+.v592-skill { color: #2a1b0e; margin-top: 1px; }
+
+
+/* v5.9.2 compact setup so emperor list keeps usable height */
+.main-scroll.v592-setup-scroll .v592-left-card > .card-header { margin-bottom: 2px; min-height: 0; }
+.main-scroll.v592-setup-scroll .v592-left-card .card-title { font-size: 12px; }
+.main-scroll.v592-setup-scroll .v592-left-card > .v35-pills { margin: 0 0 2px !important; }
+.main-scroll.v592-setup-scroll .v592-left-card > .v35-pills .btn { padding: 2px 6px; min-height: 20px; font-size: 10.5px; }
+.main-scroll.v592-setup-scroll .v51-filter { flex-wrap: nowrap; }
+.main-scroll.v592-setup-scroll .v51-filter .v35-pills { margin: 0 !important; flex-wrap: nowrap; }
+.main-scroll.v592-setup-scroll .v592-emp-detail { padding: 3px 6px; }
+.main-scroll.v592-setup-scroll .v592-port { width: 22px; height: 28px; }
+.main-scroll.v592-setup-scroll .v592-six { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 1px; }
+.main-scroll.v592-setup-scroll .v592-six span { flex-direction: row; gap: 2px; background: transparent; border: 0; padding: 0; }
+.main-scroll.v592-setup-scroll .v592-six em { font-size: 10px; }
+.main-scroll.v592-setup-scroll .v592-six b { font-size: 10.5px; }
+.main-scroll.v592-setup-scroll .v592-start { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main-scroll.v592-setup-scroll .setup-loadout-strip-v47 { min-height: 0; }
+.main-scroll.v592-setup-scroll .v592-right-col > .subtabs { padding-bottom: 0; }
+.main-scroll.v592-setup-scroll #setup-emperor-list {
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+.main-scroll.v592-setup-scroll #setup-emperor-list > .rcard {
+  min-height: max-content;
+  height: auto;
+  align-self: start;
+}
+.main-scroll.v592-setup-scroll .v592-start { white-space: normal; overflow: visible; text-overflow: clip; }
 </style>
 </head>
 <body>
@@ -20114,7 +20320,7 @@ function rarityTagV51(r) {
 function injectFilterV51(html, scope, anchor) {
   const bar = filterBarV51(scope);
   const i = html.indexOf(anchor);
-  if (i < 0) return bar + html;
+  if (i < 0) return scope === "setup" || scope === "setupEmp" ? html : bar + html;
   return html.slice(0, i) + bar + html.slice(i);
 }
 const _renderSetupV51 = renderSetupScreen;
@@ -20122,10 +20328,7 @@ renderSetupScreen = function() {
   let html = _renderSetupV51();
   html = html.replace("择定帝卡（30位历史帝王）", "择定帝卡（" + EMPERORS.length + "位）");
   html = html.replace("全部(30)", "全部(" + EMPERORS.length + ")");
-  if (html.indexOf("v51-filter") < 0) {
-    html = injectFilterV51(html, "setup", '<div class="card" id="setup-deck-panel"');
-    if (html.indexOf('data-v51-scope="setup"') < 0) html = injectFilterV51(html, "setupEmp", "择定帝卡");
-  }
+  html = html.replace(/<div class="v51-filter" data-v51-scope="setup(?:Emp)?">[\s\S]*?<\/div>\s*(?=<)/, "");
   return html;
 };
 const _renderCourtPolicyV51 = renderCourtPolicyV47;
@@ -20140,19 +20343,24 @@ renderGachaView = function() {
   const gh = gi >= 0 ? html.lastIndexOf('<div class="card-header"', gi) : -1;
   return gh >= 0 ? html.slice(0, gh) + filterBarV51("gacha") + html.slice(gh) : filterBarV51("gacha") + html;
 };
+function v51FilterRootFor(scope, bar) {
+  if (scope === "setupEmp") {
+    return document.getElementById("setup-emperor-list") || null;
+  }
+  if (scope === "setup") {
+    return document.getElementById("setup-deck-panel") || null;
+  }
+  return bar ? bar.parentElement : null;
+}
 function applyDomCardFilterV51() {
-  const scopes = [
-    { scope: "setup", root: document.getElementById("setup-deck-panel") },
-    { scope: "setup", root: document.querySelector(".setup-left, #setup-emperor-list") },
-    { scope: "court", root: document.querySelector("[data-v47='court-pol-cat']") && document.querySelector("[data-v47='court-pol-cat']").closest(".card") },
-    { scope: "gacha", root: document.querySelector(".hall-grid-2-land") }
-  ];
   document.querySelectorAll(".v51-filter").forEach((bar) => {
     const scope = bar.getAttribute("data-v51-scope");
     const f = cardFilterStateV51(scope);
-    const container = bar.parentElement;
+    const container = v51FilterRootFor(scope, bar);
     if (!container) return;
     container.querySelectorAll(".rcard").forEach((card) => {
+      if (scope === "setupEmp" && card.closest("#setup-deck-panel, #setup-difficulty")) return;
+      if (scope === "setup" && !card.closest("#setup-deck-panel")) return;
       const cls = card.className || "";
       let rar = "white";
       ["gold", "orange", "purple", "blue", "white"].forEach((r) => {
@@ -31159,6 +31367,439 @@ window.Emperor3V59Art = {
   decorate: v59aDecorate,
   stats: v59aStats
 };
+(function() {
+  const VER_BADGE = "v5.9 全立绘·特种兵·奇观·天命版";
+  const STATE = { modal: null, previewId: null };
+  function E(s) {
+    try {
+      return esc(s == null ? "" : String(s));
+    } catch (e) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+  }
+  function num(v) {
+    return typeof v === "number" && isFinite(v) ? v : null;
+  }
+  function wan(v) {
+    const n = num(v);
+    if (n == null) return "";
+    if (Math.abs(n) >= 1e4) {
+      const w = n / 1e4;
+      return Math.round(w * 10) / 10 + "万";
+    }
+    return String(n);
+  }
+  function rarityName(r) {
+    try {
+      return RARITY_INFO[r] && RARITY_INFO[r].name || r || "";
+    } catch (e) {
+      return r || "";
+    }
+  }
+  function ministerRow(id) {
+    try {
+      return MINISTERS_DB.find((r) => r[0] === id) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function consortObj(id) {
+    try {
+      return CONSORTS_DB.find((c) => c.id === id) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function capitalName(e) {
+    try {
+      const info = typeof EMPEROR_START_INFO_V35 !== "undefined" ? EMPEROR_START_INFO_V35[e.id] : null;
+      if (info && info.capitalName) return info.capitalName;
+    } catch (err) {
+    }
+    try {
+      const c = CITIES_BASE.find((x) => x.id === e.capital);
+      if (c && c.name) return c.name;
+    } catch (err) {
+    }
+    return e.capital || "";
+  }
+  function factionName(e) {
+    try {
+      const info = typeof EMPEROR_START_INFO_V35 !== "undefined" ? EMPEROR_START_INFO_V35[e.id] : null;
+      if (info && info.faction) return info.faction;
+    } catch (err) {
+    }
+    return e.dynasty || "";
+  }
+  function emperorSix(e) {
+    if (e.v51Six) {
+      const s2 = e.v51Six;
+      return [["文学", s2.intel], ["武艺", s2.war], ["才艺", s2.talent], ["道德", s2.moral], ["体能", s2.stamina], ["魅力", s2.charm]];
+    }
+    const s = e.stats || {};
+    return [["统御", s.cmd], ["谋略", s.scheme], ["政理", s.admin], ["格物", s.tech], ["魅力", s.charm], ["运势", s.luck]];
+  }
+  function emperorDestiny(e) {
+    const t = e.uniqueTrait || {};
+    return { name: e.skillName || t.name || "", desc: e.skillDesc || t.desc || "" };
+  }
+  function emperorDrawback(e) {
+    if (e.drawbackDesc) return e.drawbackDesc;
+    if (e.negativeTrait && e.negativeTrait.desc) return (e.negativeTrait.name && e.negativeTrait.name !== "短处" ? e.negativeTrait.name + "：" : "") + e.negativeTrait.desc;
+    return "";
+  }
+  function emperorStartLine(e) {
+    const r = e.startRes || {};
+    const parts = [];
+    if (num(r.silver) != null) parts.push("银 " + wan(r.silver) + "两");
+    if (num(r.grain) != null) parts.push("粮 " + wan(r.grain));
+    if (num(r.manpower) != null) parts.push("兵源 " + wan(r.manpower));
+    if (num(r.iron) != null) parts.push("铁 " + wan(r.iron));
+    const cap = capitalName(e);
+    if (cap) parts.push("都城 " + cap);
+    const mins = (e.starterMinisters || []).map((id) => {
+      const m = ministerRow(id);
+      return m ? m[1] : "";
+    }).filter(Boolean);
+    if (mins.length) parts.push("随驾 " + mins.join("、"));
+    return parts.join(" · ");
+  }
+  function sixHtml(e, cls) {
+    return '<div class="' + cls + '">' + emperorSix(e).map(([k, v]) => "<span><em>" + k + "</em><b>" + (num(v) != null ? v : "—") + "</b></span>").join("") + "</div>";
+  }
+  function empPortraitHtml(e) {
+    try {
+      if (typeof Emperor3V59Art !== "undefined" && Emperor3V59Art.emperorUrl) {
+        const u = Emperor3V59Art.emperorUrl(e.id) || Emperor3V59Art.emperorUrl(e);
+        if (u) return '<img class="v592-port" alt="' + E(e.name) + '" src="' + u + '">';
+      }
+    } catch (err) {
+    }
+    try {
+      if (typeof v59aEmperorUrl === "function") {
+        const u = v59aEmperorUrl(e);
+        if (u) return '<img class="v592-port" alt="' + E(e.name) + '" src="' + u + '">';
+      }
+    } catch (err) {
+    }
+    return "";
+  }
+  function isOwnedEmp(id) {
+    try {
+      return isCardOwnedV47(META, "emperors", id);
+    } catch (e) {
+      return false;
+    }
+  }
+  function detailPanelHtml(e) {
+    const d = emperorDestiny(e);
+    const owned = isOwnedEmp(e.id);
+    const selected = UI.setup && UI.setup.emperorId === e.id;
+    return '<div class="v592-emp-detail" id="v592-emp-detail" data-emp="' + E(e.id) + '"><div class="v592-emp-head">' + empPortraitHtml(e) + '<div class="v592-emp-id"><b>' + E(e.name) + "</b> <span>" + E(e.title || "") + '</span><span class="rtag r-' + E(e.rarity) + '">' + E(rarityName(e.rarity)) + '</span><span class="v592-own">' + (selected ? "✔ 已选" : owned ? "已拥有" : "🔒 未解锁") + '</span></div><button type="button" class="btn btn-sm btn-gold v592-detail-btn" data-v592="emp-detail" data-id="' + E(e.id) + '">🔍 查看完整本纪/天命</button></div><div class="v592-destiny" id="v592-emp-destiny"><b>天命·' + E(d.name) + "</b>：" + E(d.desc) + '</div><div id="v592-emp-stats">' + sixHtml(e, "v592-six") + '</div><div class="v592-start" id="v592-emp-start"><b>开局国情</b> ' + E(emperorStartLine(e)) + "</div></div>";
+  }
+  function emperorModalHtml(e) {
+    const d = emperorDestiny(e);
+    const owned = isOwnedEmp(e.id);
+    const draw = emperorDrawback(e);
+    const mins = (e.starterMinisters || []).map((id) => ministerRow(id)).filter(Boolean);
+    return '<div class="v592-modal-backdrop" id="v592-card-modal" data-v592="modal-backdrop"><div class="v592-modal" role="dialog" aria-label="帝卡本纪详情"><div class="v592-modal-head"><div class="v592-modal-title">👑 帝卡本纪 · ' + E(e.name) + '</div><button type="button" class="btn btn-sm" data-v592="modal-close">✕ 关闭</button></div><div class="v592-modal-body"><div class="v592-modal-hero">' + empPortraitHtml(e) + '<div><div class="v592-modal-name">' + E(e.name) + " <small>" + E(e.title || "") + '</small></div><div class="v592-modal-meta">' + E(factionName(e)) + (e.era ? " · 年号 " + E(e.era) : "") + (e.dynasty && e.dynasty !== factionName(e) ? " · " + E(e.dynasty) : "") + ' · <span class="rtag r-' + E(e.rarity) + '">' + E(rarityName(e.rarity)) + "</span> · " + (owned ? "已拥有" : "🔒 未解锁（仍可查看本纪）") + '</div></div></div><div class="v592-sec"><div class="v592-sec-h">天命 / 本纪技能</div><div class="v592-sec-b"><b>天命·' + E(d.name) + "</b>：" + E(d.desc) + "</div></div>" + (draw ? '<div class="v592-sec"><div class="v592-sec-h">短处</div><div class="v592-sec-b">' + E(draw) + "</div></div>" : "") + '<div class="v592-sec"><div class="v592-sec-h">初始六维属性</div>' + sixHtml(e, "v592-six v592-six-lg") + '</div><div class="v592-sec"><div class="v592-sec-h">开局国情</div><div class="v592-sec-b">' + E(emperorStartLine(e)) + "</div></div>" + (mins.length ? '<div class="v592-sec"><div class="v592-sec-h">开局随驾名臣</div>' + mins.map(ministerLineHtml).join("") + "</div>" : "") + "</div></div></div>";
+  }
+  const MIN_STAT_LABELS = ["统", "武", "政", "谋", "艺", "德"];
+  function ministerLineHtml(m) {
+    const st = Array.isArray(m[5]) ? m[5] : [];
+    const stats = MIN_STAT_LABELS.map((lab, i) => num(st[i]) != null ? lab + st[i] : "").filter(Boolean).join(" ");
+    const traits = Array.isArray(m[9]) ? m[9].join("、") : "";
+    return '<div class="v592-member"><b>' + E(m[1]) + "</b>" + (m[2] ? ' <span class="v592-sub">' + E(m[2]) + "</span>" : "") + (stats ? ' <span class="v592-stats">' + E(stats) + "</span>" : "") + (m[6] ? '<div class="v592-skill">★ ' + E(m[6]) + (m[7] ? "：" + E(m[7]) : "") + "</div>" : "") + (traits ? '<div class="v592-sub">特质：' + E(traits) + "</div>" : "") + "</div>";
+  }
+  function consortLineHtml(c) {
+    const bits = [];
+    if (num(c.age) != null) bits.push(c.age + "岁");
+    if (num(c.charm) != null) bits.push("魅力" + c.charm);
+    if (num(c.talent) != null) bits.push("才艺" + c.talent);
+    if (num(c.scheme) != null) bits.push("心计" + c.scheme);
+    const traits = Array.isArray(c.posTraits) ? c.posTraits.join("、") : "";
+    return '<div class="v592-member"><b>' + E(c.name) + "</b>" + (c.title ? ' <span class="v592-sub">' + E(c.title) + "</span>" : "") + (bits.length ? ' <span class="v592-stats">' + E(bits.join(" · ")) + "</span>" : "") + (c.starSkill ? '<div class="v592-skill">★ ' + E(c.starSkill) + "</div>" : "") + (traits ? '<div class="v592-sub">特质：' + E(traits) + "</div>" : "") + "</div>";
+  }
+  function packMembersHtml(kind, card) {
+    if (kind === "mp") {
+      const ms = (card.ministers || []).map(ministerRow).filter(Boolean);
+      return '<div class="v592-members"><div class="v592-members-h">名臣 ' + ms.length + " 位：" + E(ms.map((m) => m[1]).join("、")) + "</div></div>";
+    }
+    const cs = (card.consorts || []).map(consortObj).filter(Boolean);
+    return '<div class="v592-members"><div class="v592-members-h">妃嫔 ' + cs.length + " 位：" + E(cs.map((c) => c.name + (num(c.charm) != null ? "(魅力" + c.charm + ")" : "")).join("、")) + "</div></div>";
+  }
+  const POL_TYPE_LABEL = { permanent: "永久", sustained: "持续", cooldown: "冷却", passive: "被动·常驻", instant: "瞬发", reform: "永久变法" };
+  function policyMetaLine(pc) {
+    const bits = [];
+    bits.push(POL_TYPE_LABEL[pc.type] || pc.type || "");
+    if (num(pc.costSilver) != null) bits.push("耗银 " + wan(pc.costSilver) + "两");
+    if (pc.type === "sustained" && num(pc.dur) != null) bits.push("持续 " + pc.dur + " 月");
+    if (num(pc.cd) != null && pc.cd > 0) bits.push("冷却 " + pc.cd + " 月");
+    return bits.filter(Boolean).join(" · ");
+  }
+  function deckModalHtml(kind, card) {
+    let title = "", body = "";
+    if (kind === "mp") {
+      const ms = (card.ministers || []).map(ministerRow).filter(Boolean);
+      title = "🎖️ 训卡 · " + card.name;
+      body = '<div class="v592-sec"><div class="v592-sec-h">完整效果</div><div class="v592-sec-b">' + E(card.desc || "") + '</div></div><div class="v592-sec"><div class="v592-sec-h">所含名臣（' + ms.length + "）</div>" + ms.map(ministerLineHtml).join("") + "</div>";
+    } else if (kind === "cp") {
+      const cs = (card.consorts || []).map(consortObj).filter(Boolean);
+      title = "🏮 妃卡 · " + card.name;
+      body = '<div class="v592-sec"><div class="v592-sec-h">完整效果</div><div class="v592-sec-b">' + E(card.desc || "") + '</div></div><div class="v592-sec"><div class="v592-sec-h">所含妃嫔（' + cs.length + "）</div>" + cs.map(consortLineHtml).join("") + "</div>";
+    } else {
+      title = "🃏 策卡 · 《" + card.name + "》";
+      body = '<div class="v592-modal-meta">' + E(card.cat || "") + ' · <span class="rtag r-' + E(card.rarity) + '">' + E(rarityName(card.rarity)) + "</span> · " + E(policyMetaLine(card)) + '</div><div class="v592-sec"><div class="v592-sec-h">完整效果</div><div class="v592-sec-b">' + E(card.desc || "") + "</div></div>";
+      try {
+        const t = POLICY_TYPES[card.type];
+        if (t && t.desc) body += '<div class="v592-sec"><div class="v592-sec-h">类型说明</div><div class="v592-sec-b">' + E(t.badge + "：" + t.desc) + "</div></div>";
+      } catch (e) {
+      }
+    }
+    return '<div class="v592-modal-backdrop" id="v592-card-modal" data-v592="modal-backdrop"><div class="v592-modal" role="dialog"><div class="v592-modal-head"><div class="v592-modal-title">' + E(title) + ' <span class="rtag r-' + E(card.rarity) + '">' + E(rarityName(card.rarity)) + '</span></div><button type="button" class="btn btn-sm" data-v592="modal-close">✕ 关闭</button></div><div class="v592-modal-body">' + body + "</div></div></div>";
+  }
+  function makeBar(scope) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = filterBarV51(scope).trim();
+    return tmp.firstElementChild;
+  }
+  function placeFilters() {
+    const ms = document.querySelector(".main-scroll");
+    if (!ms) return;
+    const list = document.getElementById("setup-emperor-list");
+    let empBar = ms.querySelector('.v51-filter[data-v51-scope="setupEmp"]');
+    ms.querySelectorAll('.v51-filter[data-v51-scope="setup"]').forEach((b) => {
+      if (!b.closest("#setup-deck-panel")) b.remove();
+    });
+    if (list) {
+      if (!empBar) empBar = makeBar("setupEmp");
+      const anchor = list.parentElement.querySelector("#v592-emp-detail") || list;
+      if (empBar.nextElementSibling !== anchor || empBar.parentElement !== list.parentElement) list.parentElement.insertBefore(empBar, anchor);
+    } else if (empBar) {
+      empBar.remove();
+    }
+    const bars = [...ms.querySelectorAll('.v51-filter[data-v51-scope="setupEmp"]')];
+    bars.forEach((b, i) => {
+      if (i > 0) b.remove();
+    });
+    const deck = document.getElementById("setup-deck-panel");
+    if (deck) {
+      let deckBar = deck.querySelector('.v51-filter[data-v51-scope="setup"]');
+      if (!deckBar) deckBar = makeBar("setup");
+      if (deck.firstElementChild !== deckBar) deck.insertBefore(deckBar, deck.firstElementChild);
+    }
+  }
+  function leftEmperorCard() {
+    const grid = document.querySelector(".setup-land-grid");
+    if (!grid) return null;
+    const left = grid.children[0];
+    if (!left) return null;
+    const header = [...left.querySelectorAll(".card-title")].find((t) => t.textContent.indexOf("择定帝卡") >= 0);
+    return header ? header.closest(".card") : null;
+  }
+  function tagEmperorCards(card) {
+    const grid = card.querySelector(".grid-2");
+    if (!grid) return null;
+    grid.id = "setup-emperor-list";
+    grid.classList.add("v592-emp-list");
+    const cat = UI.setupEmpCat || "all";
+    const filtered = EMPERORS.filter((e) => cat === "all" || e.category === cat);
+    const cards = [...grid.children].filter((c) => c.classList.contains("rcard"));
+    cards.forEach((el, i) => {
+      const e = filtered[i];
+      if (!e) return;
+      el.setAttribute("data-v592-emp", e.id);
+      if (!el.querySelector(".v592-card-detail")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm v592-card-detail";
+        btn.setAttribute("data-v592", "emp-detail");
+        btn.setAttribute("data-id", e.id);
+        btn.textContent = "详情";
+        const body = el.querySelector(".v59a-body") || el;
+        body.appendChild(btn);
+      }
+    });
+    return grid;
+  }
+  function currentDetailEmperor() {
+    const id = STATE.previewId || UI.setup && UI.setup.emperorId;
+    return EMPERORS.find((e) => e.id === id) || EMPERORS.find((e) => e.id === (UI.setup && UI.setup.emperorId)) || EMPERORS[0];
+  }
+  function enhanceEmperorColumn() {
+    const card = leftEmperorCard();
+    if (!card) return;
+    card.classList.add("v592-left-card");
+    const grid = tagEmperorCards(card);
+    if (!grid) return;
+    const e = currentDetailEmperor();
+    let panel = card.querySelector("#v592-emp-detail");
+    const html = detailPanelHtml(e);
+    if (panel) panel.remove();
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    grid.parentElement.insertBefore(tmp.firstElementChild, grid);
+  }
+  function cardBody(el) {
+    return el.querySelector(":scope > .v58-card-body, :scope > .v59a-body") || el;
+  }
+  function enhanceDeck() {
+    const deck = document.getElementById("setup-deck-panel");
+    if (!deck) return;
+    deck.querySelectorAll('[data-v47="pick-mp"][data-id]').forEach((el) => {
+      const id = el.getAttribute("data-id");
+      if (!id || el.querySelector(".v592-full")) return;
+      const c = MINISTER_PACK_CARDS.find((x) => x.id === id);
+      if (!c) return;
+      const body = cardBody(el);
+      [...body.querySelectorAll("div")].forEach((d) => {
+        if (d.children.length === 0 && /…$/.test((d.textContent || "").trim()) && (c.desc || "").indexOf((d.textContent || "").trim().slice(0, -1)) === 0) d.remove();
+      });
+      const box = document.createElement("div");
+      box.className = "v592-full";
+      box.innerHTML = '<div class="v592-desc">' + E(c.desc || "") + "</div>" + packMembersHtml("mp", c) + '<button type="button" class="btn btn-sm v592-card-detail" data-v592="deck-detail" data-kind="mp" data-id="' + E(id) + '">详情</button>';
+      body.appendChild(box);
+    });
+    deck.querySelectorAll('[data-v47="pick-cp"][data-id]').forEach((el) => {
+      const id = el.getAttribute("data-id");
+      if (!id || el.querySelector(".v592-full")) return;
+      const c = CONSORT_PACK_CARDS.find((x) => x.id === id);
+      if (!c) return;
+      const body = cardBody(el);
+      [...body.querySelectorAll("div")].forEach((d) => {
+        if (d.children.length === 0 && /…$/.test((d.textContent || "").trim()) && (c.desc || "").indexOf((d.textContent || "").trim().slice(0, -1)) === 0) d.remove();
+      });
+      const box = document.createElement("div");
+      box.className = "v592-full";
+      box.innerHTML = '<div class="v592-desc">' + E(c.desc || "") + "</div>" + packMembersHtml("cp", c) + '<button type="button" class="btn btn-sm v592-card-detail" data-v592="deck-detail" data-kind="cp" data-id="' + E(id) + '">详情</button>';
+      body.appendChild(box);
+    });
+    deck.querySelectorAll('[data-v47="toggle-pol"][data-id]').forEach((el) => {
+      const id = el.getAttribute("data-id");
+      if (!id || el.querySelector(".v592-full")) return;
+      const pc = POLICY_CARDS.find((x) => x.id === id);
+      if (!pc) return;
+      const body = cardBody(el);
+      const box = document.createElement("div");
+      box.className = "v592-full";
+      box.innerHTML = '<div class="v592-desc">' + E(pc.desc || "") + '</div><div class="v592-meta">' + E(policyMetaLine(pc)) + '</div><button type="button" class="btn btn-sm v592-card-detail" data-v592="deck-detail" data-kind="pol" data-id="' + E(id) + '">详情</button>';
+      body.appendChild(box);
+    });
+  }
+  function layoutSetup() {
+    const ms = document.querySelector(".main-scroll");
+    const wrap = ms && ms.querySelector(".setup-v49-wrap");
+    if (!ms || !wrap) return;
+    ms.classList.add("v592-setup-scroll");
+    const grid = wrap.querySelector(".setup-land-grid");
+    if (grid) {
+      [...grid.children].forEach((col, i) => col.classList.add(i === 0 ? "v592-left-col" : "v592-right-col"));
+    }
+    const pack = document.getElementById("v55-setup-pack");
+    const hero = wrap.querySelector(".setup-hero-v46-actions");
+    if (pack && hero && !hero.contains(pack)) {
+      const row = pack.parentElement;
+      pack.classList.add("btn-sm");
+      hero.insertBefore(pack, hero.firstChild);
+      if (row && row.classList.contains("row-wrap") && !row.querySelector("button")) row.remove();
+    }
+    const seal = wrap.querySelector(".setup-hero-v46 .seal");
+    if (seal && seal.textContent.indexOf("v5.9") < 0) seal.textContent = VER_BADGE;
+    try {
+      if (document.title.indexOf("v5.9") < 0) document.title = "皇帝成长计划 3 · " + VER_BADGE;
+    } catch (e) {
+    }
+  }
+  function renderModal() {
+    const old = document.getElementById("v592-card-modal");
+    if (old) old.remove();
+    if (!STATE.modal) return;
+    let html = "";
+    if (STATE.modal.kind === "emp") {
+      const e = EMPERORS.find((x) => x.id === STATE.modal.id);
+      if (e) html = emperorModalHtml(e);
+    } else if (STATE.modal.kind === "mp") {
+      const c = MINISTER_PACK_CARDS.find((x) => x.id === STATE.modal.id);
+      if (c) html = deckModalHtml("mp", c);
+    } else if (STATE.modal.kind === "cp") {
+      const c = CONSORT_PACK_CARDS.find((x) => x.id === STATE.modal.id);
+      if (c) html = deckModalHtml("cp", c);
+    } else if (STATE.modal.kind === "pol") {
+      const c = POLICY_CARDS.find((x) => x.id === STATE.modal.id);
+      if (c) html = deckModalHtml("pol", c);
+    }
+    if (html) document.body.insertAdjacentHTML("beforeend", html);
+  }
+  function enhanceSetup() {
+    const ms = document.querySelector(".main-scroll");
+    if (!ms || !ms.querySelector(".setup-v49-wrap")) {
+      if (ms) ms.classList.remove("v592-setup-scroll");
+      const old = document.getElementById("v592-card-modal");
+      if (old && (!UI || UI.screen !== "setup")) {
+        old.remove();
+        STATE.modal = null;
+      }
+      return;
+    }
+    layoutSetup();
+    enhanceEmperorColumn();
+    placeFilters();
+    enhanceDeck();
+    try {
+      applyDomCardFilterV51();
+    } catch (e) {
+    }
+    renderModal();
+  }
+  const _renderV592 = render;
+  render = function() {
+    _renderV592();
+    try {
+      enhanceSetup();
+    } catch (e) {
+      console.error("v592 setup", e);
+    }
+  };
+  window.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const btn = t.closest("[data-v592]");
+    if (btn) {
+      const act = btn.getAttribute("data-v592");
+      if (act === "modal-backdrop" && t !== btn) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (act === "emp-detail") {
+        STATE.modal = { kind: "emp", id: btn.getAttribute("data-id") };
+        STATE.previewId = btn.getAttribute("data-id");
+        render();
+      } else if (act === "deck-detail") {
+        STATE.modal = { kind: btn.getAttribute("data-kind"), id: btn.getAttribute("data-id") };
+        render();
+      } else if (act === "modal-close" || act === "modal-backdrop") {
+        STATE.modal = null;
+        render();
+      }
+      return;
+    }
+    const empCard = t.closest("[data-v592-emp]");
+    if (empCard && UI && UI.screen === "setup") {
+      const id = empCard.getAttribute("data-v592-emp");
+      const owned = isOwnedEmp(id);
+      STATE.previewId = id;
+      if (!owned) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        render();
+      }
+      if (owned) STATE.previewId = id;
+    }
+  }, true);
+  try {
+    render();
+  } catch (e) {
+  }
+})();
 
 </script>
 </body>
