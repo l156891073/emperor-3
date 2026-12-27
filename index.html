@@ -31731,7 +31731,7 @@ window.Emperor3V59Art = {
   stats: v59aStats
 };
 (function() {
-  const VER_BADGE = "v6.3 皇2百家方针·科技树·六部联动·组合大招版";
+  const VER_BADGE = "v6.4 奏折朱批·内阁奏章版 · v6.3 皇2百家方针·科技树·六部联动·组合大招版";
   const STATE = { modal: null, previewId: null };
   function E(s) {
     try {
@@ -43111,6 +43111,1236 @@ window.Emperor3V59Art = {
     },
     openCombos: function() {
       if (window.V62_API) window.V62_API.openModal("combos");
+    }
+  };
+})();
+(function() {
+  "use strict";
+  if (typeof window === "undefined" || window.__V64_LOADED) return;
+  window.__V64_LOADED = true;
+  function num(v, d) {
+    const n = Number(v);
+    return isFinite(n) ? n : d || 0;
+  }
+  function clampN(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function esc2(s) {
+    if (typeof window.esc === "function") return window.esc(s);
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtWan(n) {
+    const x = Math.round(num(n, 0));
+    return Math.abs(x) >= 1e4 ? (x / 1e4).toFixed(1) + "万" : String(x);
+  }
+  function game() {
+    try {
+      return typeof G !== "undefined" && G ? G : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function toast64(msg) {
+    try {
+      if (typeof showToast === "function") showToast(msg);
+    } catch (e) {
+    }
+  }
+  function log64(g, text) {
+    try {
+      if (g && Array.isArray(g.chronicle)) g.chronicle.unshift("【v6.4】" + text);
+    } catch (e) {
+    }
+  }
+  function rerender() {
+    try {
+      if (typeof render === "function") render();
+    } catch (e) {
+      console.error("v64 render", e);
+    }
+    paint();
+  }
+  function turnOf(g) {
+    return num(g && g.turn, 0);
+  }
+  function ministers(g) {
+    return g && Array.isArray(g.ministers) ? g.ministers : [];
+  }
+  function findMin(g, id) {
+    return id ? ministers(g).find(function(m) {
+      return m.id === id;
+    }) || null : null;
+  }
+  function ownedCities(g) {
+    try {
+      return CITIES_BASE.filter(function(c) {
+        return g.cities && g.cities[c.id] && g.cities[c.id].owner === "player";
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+  function isPrince(h) {
+    return h && h.gender !== "女" && h.gender !== "princess";
+  }
+  function prestige(g) {
+    return num(g.imperialPrestige, 300);
+  }
+  function addPrestige(g, d) {
+    g.imperialPrestige = clampN(prestige(g) + d, 0, 1e3);
+  }
+  function addPop(g, d) {
+    g.popularity = clampN(num(g.popularity, 70) + d, 0, 100);
+  }
+  function gauges(g) {
+    try {
+      if (window.V63_API && window.V63_API.ensureV63) return window.V63_API.ensureV63(g).gauges;
+    } catch (e) {
+    }
+    if (!g.v63) g.v63 = {};
+    if (!g.v63.gauges) g.v63.gauges = { stateStability: 68, armyHeart: 65, courtStability: 70 };
+    return g.v63.gauges;
+  }
+  function addArmyHeart(g, d) {
+    const q = gauges(g);
+    q.armyHeart = clampN(num(q.armyHeart, 65) + d, 0, 100);
+    (g.armies || []).forEach(function(a) {
+      a.morale = clampN(num(a.morale, 80) + d, 0, 135);
+    });
+  }
+  function addStability(g, d) {
+    const q = gauges(g);
+    q.stateStability = clampN(num(q.stateStability, 68) + d, 0, 100);
+  }
+  function isMing(g) {
+    return /明/.test(String(g && g.dynasty || ""));
+  }
+  function cardCabinetOn(g) {
+    try {
+      if ((g.usedPolicies || []).indexOf("pc_cz_neige") >= 0) return true;
+      if (g.activePolicies && g.activePolicies.pc_cz_neige != null) return true;
+    } catch (e) {
+    }
+    return false;
+  }
+  function ensureV64(g) {
+    if (!g) return null;
+    if (!g.v64 || typeof g.v64 !== "object") g.v64 = {};
+    const S = g.v64;
+    if (!Array.isArray(S.memorials)) S.memorials = [];
+    if (!Array.isArray(S.archive)) S.archive = [];
+    if (typeof S.seq !== "number") S.seq = 1;
+    if (typeof S.delegate !== "boolean") S.delegate = false;
+    if (typeof S.delegateMonths !== "number") S.delegateMonths = 0;
+    if (typeof S.power !== "number") S.power = 12;
+    if (typeof S.eunuch !== "number") S.eunuch = 18;
+    if (!S.cabinet || typeof S.cabinet !== "object") S.cabinet = {};
+    const C = S.cabinet;
+    if (typeof C.unlocked !== "boolean") C.unlocked = false;
+    if (typeof C.chief !== "string" && C.chief !== null) C.chief = null;
+    if (C.deputy === void 0) C.deputy = null;
+    if (!Array.isArray(C.members)) C.members = [null, null, null];
+    while (C.members.length < 3) C.members.push(null);
+    if (typeof C.points !== "number") C.points = 0;
+    C.points = clampN(Math.round(C.points), 0, 1e3);
+    if (C.lastTicketTurn === void 0) C.lastTicketTurn = -1;
+    if (C.pending === void 0) C.pending = null;
+    if (!C.resets || typeof C.resets !== "object") C.resets = {};
+    if (!Array.isArray(C.usedCards)) C.usedCards = [];
+    if (typeof C.talentMonths !== "number") C.talentMonths = 0;
+    if (typeof C.adminMonths !== "number") C.adminMonths = 0;
+    if (!Array.isArray(C.log)) C.log = [];
+    if (!S.seeded) {
+      S.seeded = true;
+      seedInitial(g, S);
+    }
+    if (!C.unlocked && (isMing(g) || cardCabinetOn(g))) {
+      C.unlocked = true;
+      C.unlockBy = isMing(g) ? "大明旧制" : "《内阁制》策卡";
+    }
+    ["chief", "deputy"].forEach(function(k) {
+      if (C[k] && !findMin(g, C[k])) C[k] = null;
+    });
+    C.members = C.members.map(function(id) {
+      return id && findMin(g, id) ? id : null;
+    });
+    return S;
+  }
+  function pmOf(g) {
+    return g && g.offices ? findMin(g, g.offices.pm) : null;
+  }
+  function chiefOf(g, S) {
+    return findMin(g, S.cabinet.chief) || null;
+  }
+  function powerHolder(g, S) {
+    return chiefOf(g, S) || pmOf(g);
+  }
+  const DISASTERS = ["洪水", "大旱", "蝗灾", "瘟疫", "地震"];
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function newMem(S, o) {
+    o.id = "m64_" + S.seq++;
+    o.status = "pending";
+    o.read = false;
+    return o;
+  }
+  function makeDisaster(g, S) {
+    const cs = ownedCities(g);
+    const c = cs.length ? pick(cs) : null;
+    const kind = g.activeDisaster && g.activeDisaster.name ? String(g.activeDisaster.name) : pick(DISASTERS);
+    const place = c ? c.name : "京畿";
+    return newMem(S, {
+      cat: "disaster",
+      catName: "紧急灾情折",
+      icon: "🌊",
+      from: (c ? c.name : "京畿") + "知府",
+      title: place + "急报：" + kind + "为患",
+      text: place + "申报" + kind + "，田庐受损、流民渐多，请朝廷速拨赈银安抚百姓，迟则恐生变乱。",
+      cityId: c ? c.id : null,
+      cost: 4e4
+    });
+  }
+  function makeImpeach(g, S) {
+    const ms = ministers(g);
+    if (!ms.length) return null;
+    const sorted = ms.slice().sort(function(a, b) {
+      return num(b.amb, 10) - num(b.moral, 70) - (num(a.amb, 10) - num(a.moral, 70));
+    });
+    const t = sorted[Math.floor(Math.random() * Math.min(3, sorted.length))];
+    return newMem(S, {
+      cat: "impeach",
+      catName: "御史弹劾折",
+      icon: "⚖️",
+      from: "都察院御史",
+      title: "弹劾" + t.name + "贪墨不法",
+      text: "御史奏：" + t.name + "（野心" + num(t.amb, 10) + "、道德" + num(t.moral, 70) + "）任内收受贿赂、侵吞公帑，请陛下明断。",
+      targetId: t.id,
+      targetName: t.name
+    });
+  }
+  function makeMilitary(g, S) {
+    const a = (g.armies || [])[0];
+    const where = a && a.name ? a.name : "边镇守军";
+    const heart = num(gauges(g).armyHeart, 65);
+    return newMem(S, {
+      cat: "military",
+      catName: "军报犒赏折",
+      icon: "⚔️",
+      from: "兵部·" + where,
+      title: where + "请赏军报",
+      text: "前线军报：" + where + "连月戍边，士卒辛劳，军心 " + heart + "。请拨银犒赏三军，以振士气。",
+      cost: 3e4
+    });
+  }
+  function makeMinistry(g, S) {
+    const kinds = [
+      { sub: "gong", from: "工部", title: "工部营造回执", text: "工部奏：各处营造如期推进，工匠勤勉，请陛下御览回执并嘉勉。", silver: 0, prestige: 4 },
+      { sub: "hu", from: "户部", title: "户部税赋盈亏奏", text: "户部奏：本季钱粮核算已毕，请准予照册入库并严核州县亏空。", silver: 25e3, prestige: 0 },
+      { sub: "li", from: "礼部", title: "礼部科举祭祀请示", text: "礼部奏：请按时开科取士、举行太庙祭祀，以正风化、安天下士心。", silver: 0, prestige: 6 }
+    ];
+    const k = pick(kinds);
+    return newMem(S, { cat: "ministry", sub: k.sub, catName: "部院请示折", icon: "📜", from: k.from, title: k.title, text: k.text, rewardSilver: k.silver, rewardPrestige: k.prestige });
+  }
+  function makeSpy(g, S) {
+    const ms = ministers(g).slice().sort(function(a, b) {
+      return num(b.amb, 0) - num(a.amb, 0);
+    });
+    if (ms.length && Math.random() < 0.6) {
+      const t = ms[0];
+      return newMem(S, { cat: "spy", sub: "amb", catName: "东厂密报折", icon: "🕵️", from: "东厂提督", title: "密报：" + t.name + "门下宾客渐多", text: "东厂密奏：" + t.name + "近日广结朝臣、门庭若市，野心 " + num(t.amb, 0) + "，恐有不臣之心。", targetId: t.id, targetName: t.name });
+    }
+    let clue = "在野贤才";
+    try {
+      const owned = new Set(ministers(g).map(function(m) {
+        return m.id;
+      }));
+      const pool = MINISTERS_DB.filter(function(r) {
+        return !owned.has(r[0]);
+      });
+      if (pool.length) clue = pool[Math.floor(Math.random() * Math.min(pool.length, 40))][1];
+    } catch (e) {
+    }
+    return newMem(S, { cat: "spy", sub: "talent", catName: "东厂密报折", icon: "🕵️", from: "东厂番子", title: "密报：民间贤才" + clue + "行踪", text: "东厂密奏：闻民间有贤才【" + clue + "】，才学出众而尚未入仕，陛下可遣使征召。", clueName: clue });
+  }
+  function makeConfront(g, S) {
+    const h = powerHolder(g, S);
+    return newMem(S, { cat: "confront", catName: "权臣干政", icon: "🔥", from: "内阁·言官", title: "权臣干政：" + (h ? h.name : "辅政大臣") + "专擅票拟", text: (h ? h.name : "辅政大臣") + "久掌辅政，权欲已达 " + Math.round(S.power) + "，票拟多不待圣裁即先行。朝野议论纷纷，请陛下裁夺。", urgent: true });
+  }
+  function seedInitial(g, S) {
+    [makeDisaster, makeImpeach, makeMilitary, makeMinistry].forEach(function(f) {
+      const m = f(g, S);
+      if (m) S.memorials.push(m);
+    });
+  }
+  function monthlyMemorials(g, S) {
+    const makers = [makeDisaster, makeImpeach, makeMilitary, makeMinistry, makeSpy];
+    const n = 3 + (Math.random() < 0.5 ? 1 : 0);
+    const order = makers.slice().sort(function() {
+      return Math.random() - 0.5;
+    });
+    for (let i = 0; i < n; i++) {
+      const m = order[i % order.length](g, S);
+      if (m) S.memorials.push(m);
+    }
+    const pend = S.memorials.filter(function(m) {
+      return m.status === "pending" && m.cat !== "confront";
+    });
+    if (pend.length > 14) {
+      pend.slice(0, pend.length - 14).forEach(function(m) {
+        resolveMemorial(g, m.id, "hold", true);
+      });
+    }
+  }
+  function pendingList(S) {
+    return S.memorials.filter(function(m) {
+      return m.status === "pending";
+    });
+  }
+  function pendingCount(g) {
+    const S = ensureV64(g);
+    return S ? pendingList(S).length : 0;
+  }
+  function optionsFor(m) {
+    if (m.cat === "disaster") return [
+      { key: "approve", label: "拨款赈灾（-" + fmtWan(m.cost) + "两）", cls: "btn-gold" },
+      { key: "delegate", label: "交丞相/首辅处理", cls: "btn-jade" },
+      { key: "hold", label: "留中不发", cls: "" }
+    ];
+    if (m.cat === "impeach") return [
+      { key: "approve", label: "依律严办抄家", cls: "btn-cinnabar" },
+      { key: "investigate", label: "暗中核查", cls: "btn-jade" },
+      { key: "hold", label: "留中姑息", cls: "" }
+    ];
+    if (m.cat === "military") return [
+      { key: "approve", label: "拨银犒赏（-" + fmtWan(m.cost) + "两）", cls: "btn-gold" },
+      { key: "praise", label: "传旨嘉奖", cls: "btn-jade" },
+      { key: "hold", label: "暂缓犒赏", cls: "" }
+    ];
+    if (m.cat === "ministry") return [
+      { key: "approve", label: "准奏·御览嘉勉", cls: "btn-gold" },
+      { key: "hold", label: "留中", cls: "" }
+    ];
+    if (m.cat === "spy") return m.sub === "talent" ? [
+      { key: "approve", label: "遣使征召贤才", cls: "btn-gold" },
+      { key: "hold", label: "留中不发", cls: "" }
+    ] : [
+      { key: "approve", label: "密旨申饬（降野心）", cls: "btn-cinnabar" },
+      { key: "investigate", label: "继续密查", cls: "btn-jade" },
+      { key: "hold", label: "留中不问", cls: "" }
+    ];
+    if (m.cat === "confront") return [
+      { key: "approve", label: "御前申斥削权", cls: "btn-cinnabar" },
+      { key: "reject", label: "收回辅政权", cls: "btn-gold" },
+      { key: "hold", label: "姑息纵容", cls: "" }
+    ];
+    return [{ key: "approve", label: "准奏", cls: "btn-gold" }];
+  }
+  function stampFor(key, byDelegate) {
+    if (byDelegate) return "已批·首辅代办";
+    if (key === "hold") return "已批·留中";
+    if (key === "reject") return "已批·驳回";
+    if (key === "delegate") return "已批·首辅代办";
+    return "已批·准奏";
+  }
+  function resolveMemorial(g, id, key, byDelegate) {
+    const S = ensureV64(g);
+    const m = S.memorials.find(function(x) {
+      return x.id === id && x.status === "pending";
+    });
+    if (!m) return { ok: false, msg: "该奏折已批阅" };
+    const d = { silver: 0, pop: 0, prestige: 0 };
+    const s0 = num(g.silver, 0), p0 = num(g.popularity, 0), w0 = prestige(g);
+    let msg = "";
+    if (m.cat === "disaster") {
+      const st = m.cityId && g.cities ? g.cities[m.cityId] : null;
+      if (key === "approve") {
+        if (g.silver < m.cost) return { ok: false, msg: "国库不足，赈灾需 " + fmtWan(m.cost) + " 两" };
+        g.silver -= m.cost;
+        addPop(g, 4);
+        if (st) st.order = clampN(num(st.order, 70) + 8, 0, 100);
+        addStability(g, 3);
+        msg = "拨款 " + fmtWan(m.cost) + " 两赈济灾民，民心 +4、地方治安回稳。";
+      } else if (key === "delegate") {
+        const cands = [chiefOf(g, S), pmOf(g)].filter(Boolean);
+        const best = cands.sort(function(a, b) {
+          return Math.max(num(b.adm), num(b.sch)) - Math.max(num(a.adm), num(a.sch));
+        })[0];
+        const capable = best && (num(best.adm) >= 85 || num(best.sch) >= 85);
+        if (capable && Math.random() < 0.85) {
+          addPop(g, 3);
+          if (st) st.order = clampN(num(st.order, 70) + 6, 0, 100);
+          msg = best.name + "（政" + num(best.adm) + "/智" + num(best.sch) + "）调度有方，开仓劝捐平息灾情，未动国库一两！民心 +3。";
+        } else {
+          const half = Math.round(m.cost / 2);
+          const pay = Math.min(num(g.silver), half);
+          g.silver -= pay;
+          addPop(g, 1);
+          msg = (best ? best.name : "地方官") + (best ? "才具不足（政" + num(best.adm) + "/智" + num(best.sch) + "，需≥85）" : "无人主事") + "，仍动用 " + fmtWan(pay) + " 两赈济，民心 +1。";
+        }
+      } else {
+        addPop(g, -5);
+        if (st) st.order = clampN(num(st.order, 70) - 10, 0, 100);
+        addStability(g, -4);
+        msg = "灾情折留中不发，百姓怨望，民心 -5，地方恐生变乱。";
+        if (st && st.order < 30) st.order = clampN(st.order - 5, 0, 100);
+      }
+    } else if (m.cat === "impeach") {
+      const t = findMin(g, m.targetId);
+      if (key === "approve") {
+        const loot = 6e4 + Math.round(num(t && t.amb, 10) * 1500);
+        g.silver += loot;
+        addPrestige(g, 12);
+        if (t) {
+          t.loyalty = clampN(num(t.loyalty, 70) - 15, 0, 100);
+          const minor = !g.offices || Object.keys(g.offices).every(function(k) {
+            return g.offices[k] !== t.id;
+          });
+          if (minor && ministers(g).length > 6 && num(t.moral, 70) < 60) {
+            g.ministers = g.ministers.filter(function(x) {
+              return x.id !== t.id;
+            });
+            msg = "依律严办，" + t.name + "被抄家罢黜，追赃 " + fmtWan(loot) + " 两，皇威 +12。";
+          } else msg = "依律严办" + (t ? t.name : "") + "，抄家追赃 " + fmtWan(loot) + " 两，皇威 +12，其忠诚 -15。";
+        } else msg = "涉案官员已离朝，仍追赃 " + fmtWan(loot) + " 两，皇威 +12。";
+      } else if (key === "investigate") {
+        g.silver += 2e4;
+        addPrestige(g, 4);
+        if (t) t.loyalty = clampN(num(t.loyalty, 70) - 4, 0, 100);
+        msg = "密令暗中核查，追回赃银 2.0万两，皇威 +4。";
+      } else {
+        if (t) t.loyalty = clampN(num(t.loyalty, 70) + 6, 0, 100);
+        g.emperorMoral = clampN(num(g.emperorMoral, num(g.moral, 60)) - 3, 0, 100);
+        if (typeof g.moral === "number") g.moral = clampN(g.moral - 3, 0, 100);
+        msg = "弹劾折留中姑息，" + (t ? t.name : "涉案者") + "感恩忠诚 +6，然纲纪松弛，道德 -3。";
+      }
+    } else if (m.cat === "military") {
+      if (key === "approve") {
+        if (g.silver < m.cost) return { ok: false, msg: "国库不足，犒赏需 " + fmtWan(m.cost) + " 两" };
+        g.silver -= m.cost;
+        addArmyHeart(g, 8);
+        if (!g.military) g.military = { trainedTroops: 3e3, training: 45 };
+        g.military.training = clampN(num(g.military.training, 45) + 5, 0, 100);
+        msg = "拨银 " + fmtWan(m.cost) + " 两犒赏三军，军心/士气 +8、训练度 +5。";
+      } else if (key === "praise") {
+        addArmyHeart(g, 3);
+        addPrestige(g, 2);
+        msg = "传旨嘉奖前线将士，军心 +3、皇威 +2。";
+      } else {
+        addArmyHeart(g, -6);
+        msg = "犒赏暂缓，军中颇有怨言，军心 -6。";
+      }
+    } else if (m.cat === "ministry") {
+      if (key === "approve") {
+        if (m.rewardSilver) g.silver += m.rewardSilver;
+        if (m.rewardPrestige) addPrestige(g, m.rewardPrestige);
+        if (m.sub === "gong") addStability(g, 2);
+        if (m.sub === "li") addPop(g, 1);
+        msg = "朱批准奏：" + m.title + "，" + (m.rewardSilver ? "核补入库 +" + fmtWan(m.rewardSilver) + " 两" : "") + (m.rewardPrestige ? "皇威 +" + m.rewardPrestige : "") + (m.sub === "gong" ? "、稳定度 +2" : "") + (m.sub === "li" ? "、民心 +1" : "") + "。";
+      } else msg = m.title + "留中。";
+    } else if (m.cat === "spy") {
+      const t = findMin(g, m.targetId);
+      if (m.sub === "talent") {
+        if (key === "approve") {
+          const inst = recruitFamous(g, m.clueName);
+          msg = inst ? "遣使征召，贤才【" + inst.name + "】入朝为官！" : "贤才已另有任用，使者空手而归。";
+        } else msg = "贤才线索留中。";
+      } else if (key === "approve") {
+        if (t) t.amb = Math.max(0, num(t.amb, 10) - 8);
+        addPrestige(g, 3);
+        msg = "密旨申饬" + (t ? t.name : "") + "，其野心 -8，皇威 +3。";
+      } else if (key === "investigate") {
+        if (t) t.amb = Math.max(0, num(t.amb, 10) - 3);
+        msg = "东厂继续密查，" + (t ? t.name : "其") + "有所收敛，野心 -3。";
+      } else msg = "密报留中不问。";
+    } else if (m.cat === "confront") {
+      if (key === "approve") {
+        S.power = clampN(S.power - 22, 0, 100);
+        addPrestige(g, 10);
+        const h = powerHolder(g, S);
+        if (h) h.loyalty = clampN(num(h.loyalty, 70) - 6, 0, 100);
+        msg = "御前申斥，权臣收敛，权欲 -22、皇威 +10。";
+      } else if (key === "reject") {
+        S.power = clampN(S.power - 30, 0, 100);
+        S.delegate = false;
+        addPrestige(g, 6);
+        msg = "收回辅政代批之权，权欲 -30，皇威 +6。";
+      } else {
+        S.power = clampN(S.power + 6, 0, 100);
+        addPrestige(g, -12);
+        msg = "姑息纵容，权臣愈发专擅，权欲 +6、皇威 -12。";
+      }
+    }
+    m.status = "done";
+    m.read = true;
+    m.choice = key;
+    m.stamp = stampFor(key, byDelegate && m.cat !== "confront");
+    m.result = msg;
+    m.doneTurn = turnOf(g);
+    d.silver = num(g.silver, 0) - s0;
+    d.pop = num(g.popularity, 0) - p0;
+    d.prestige = prestige(g) - w0;
+    S.memorials = S.memorials.filter(function(x) {
+      return x.id !== m.id;
+    });
+    S.archive.unshift(m);
+    if (S.archive.length > 40) S.archive.length = 40;
+    log64(g, "朱批【" + m.title + "】" + m.stamp + "：" + msg);
+    return { ok: true, msg, delta: d, memorial: m };
+  }
+  function defaultKey(g, S, m) {
+    if (m.cat === "disaster") {
+      const cands = [chiefOf(g, S), pmOf(g)].filter(Boolean);
+      if (cands.some(function(x) {
+        return num(x.adm) >= 85 || num(x.sch) >= 85;
+      })) return "delegate";
+      return g.silver >= m.cost ? "approve" : "delegate";
+    }
+    if (m.cat === "impeach") return "investigate";
+    if (m.cat === "military") return "praise";
+    if (m.cat === "confront") return null;
+    return "approve";
+  }
+  function quickApprove(g, opts) {
+    const S = ensureV64(g);
+    opts = opts || {};
+    const tot = { silver: 0, pop: 0, prestige: 0, n: 0 };
+    pendingList(S).slice().forEach(function(m) {
+      if (opts.routineOnly && m.cat === "confront") return;
+      const k = opts.delegate ? m.cat === "disaster" ? "delegate" : defaultKey(g, S, m) : defaultKey(g, S, m);
+      if (!k) return;
+      const r = resolveMemorial(g, m.id, k, !!opts.delegate);
+      if (r.ok) {
+        tot.n++;
+        tot.silver += r.delta.silver;
+        tot.pop += r.delta.pop;
+        tot.prestige += r.delta.prestige;
+      }
+    });
+    const msg = (opts.delegate ? "辅政代批 " : "一键速批 ") + tot.n + " 本奏折：银两 " + (tot.silver >= 0 ? "+" : "") + fmtWan(tot.silver) + "、民心 " + (tot.pop >= 0 ? "+" : "") + tot.pop + "、皇威 " + (tot.prestige >= 0 ? "+" : "") + tot.prestige;
+    return { ok: true, msg, total: tot };
+  }
+  function recruitFamous(g, preferName) {
+    try {
+      const ownedIds = new Set(ministers(g).map(function(m) {
+        return m.id;
+      }));
+      const ownedNames = new Set(ministers(g).map(function(m) {
+        return m.name;
+      }));
+      let pool = MINISTERS_DB.filter(function(r) {
+        return r && !ownedIds.has(r[0]) && !ownedNames.has(r[1]);
+      });
+      if (!pool.length) return null;
+      let row = preferName ? pool.find(function(r) {
+        return r[1] === preferName;
+      }) : null;
+      if (!row) {
+        pool = pool.slice().sort(function(a, b) {
+          return ((b[5] || [])[2] || 0) + ((b[5] || [])[3] || 0) - (((a[5] || [])[2] || 0) + ((a[5] || [])[3] || 0));
+        });
+        row = pool[Math.floor(Math.random() * Math.min(pool.length, 12))];
+      }
+      const inst = makeMinisterInstance(row, false);
+      g.ministers.push(inst);
+      return inst;
+    } catch (e) {
+      return null;
+    }
+  }
+  const TIERS = {
+    normal: { id: "normal", name: "常例拟票", base: 120, silver: 8e3, stamina: 0, power: 0, desc: "稳健" },
+    joint: { id: "joint", name: "阁臣联署", base: 240, silver: 2e4, stamina: 4, power: 4, desc: "高效" },
+    grand: { id: "grand", name: "首辅总揽大议", base: 380, silver: 45e3, stamina: 8, power: 10, desc: "爆发冲刺" }
+  };
+  function cabinetMembers(g, S) {
+    const C = S.cabinet;
+    return [C.chief, C.deputy].concat(C.members).map(function(id) {
+      return findMin(g, id);
+    }).filter(Boolean);
+  }
+  function cabinetBonus(g, S) {
+    const ms = cabinetMembers(g, S);
+    if (!ms.length) return { bonus: 0, avg: 0, n: 0 };
+    const avg = ms.reduce(function(s, m) {
+      return s + (num(m.adm, 60) + num(m.sch, 60)) / 2;
+    }, 0) / ms.length;
+    return { bonus: clampN(Math.round(avg / 100 * 60), 0, 60), avg: Math.round(avg), n: ms.length };
+  }
+  function isFreeUnlock(g) {
+    return g.difficultyId === "novice" || /custom|sandbox/.test(String(g.mode || g.gameMode || ""));
+  }
+  function unlockCabinet(g, by) {
+    const S = ensureV64(g);
+    if (S.cabinet.unlocked) return { ok: false, msg: "内阁制已启用" };
+    if (!isFreeUnlock(g)) {
+      if (g.silver < 6e4) return { ok: false, msg: "颁布内阁制需 6.0万两" };
+      if (prestige(g) < 20) return { ok: false, msg: "皇威不足（需 20）" };
+      g.silver -= 6e4;
+      addPrestige(g, -10);
+    }
+    S.cabinet.unlocked = true;
+    S.cabinet.unlockBy = by || "御笔颁布";
+    log64(g, "颁布内阁制，设首辅、次辅与群辅，票拟批红自此而行。");
+    return { ok: true, msg: "内阁制已颁布！可择贤入阁、票拟积攒奏章，并可任意立储。" };
+  }
+  function appoint(g, slot, idx, minId) {
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    if (!C.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    if (minId && !findMin(g, minId)) return { ok: false, msg: "未找到该大臣" };
+    const val = minId || null;
+    if (val) {
+      if (C.chief === val) C.chief = null;
+      if (C.deputy === val) C.deputy = null;
+      C.members = C.members.map(function(x) {
+        return x === val ? null : x;
+      });
+    }
+    if (slot === "chief") C.chief = val;
+    else if (slot === "deputy") C.deputy = val;
+    else C.members[clampN(idx, 0, 2)] = val;
+    const m = findMin(g, val);
+    return { ok: true, msg: m ? "已任命 " + m.name + " 入阁" : "已空出阁位" };
+  }
+  function autoPickCabinet(g) {
+    const S = ensureV64(g);
+    if (!S.cabinet.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    const sorted = ministers(g).slice().sort(function(a, b) {
+      return num(b.adm) + num(b.sch) - (num(a.adm) + num(a.sch));
+    });
+    const C = S.cabinet;
+    C.chief = sorted[0] ? sorted[0].id : null;
+    C.deputy = sorted[1] ? sorted[1].id : null;
+    C.members = [0, 1, 2].map(function(i) {
+      return sorted[i + 2] ? sorted[i + 2].id : null;
+    });
+    return { ok: true, msg: "一键择贤入阁：" + sorted.slice(0, 5).map(function(m) {
+      return m.name;
+    }).join("、") };
+  }
+  function skillText(m) {
+    if (!m) return "—";
+    return (m.skillName ? "《" + m.skillName + "》" : "") + (m.skillDesc || "");
+  }
+  function proposeTier(g, tierId) {
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    const t = TIERS[tierId];
+    if (!C.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    if (!t) return { ok: false, msg: "未知票拟档位" };
+    if (C.pending) return { ok: false, msg: "上月票拟尚未批红，请先朱批/驳回/交司礼监" };
+    if (C.lastTicketTurn === turnOf(g)) return { ok: false, msg: "本月内阁已票拟，请推进下月" };
+    if (!C.chief) return { ok: false, msg: "请先任命内阁首辅" };
+    if (g.silver < t.silver) return { ok: false, msg: "国库不足（需 " + fmtWan(t.silver) + " 两）" };
+    if (t.stamina && num(g.emperorStamina, 80) < t.stamina) return { ok: false, msg: "体力不足（需 " + t.stamina + "）" };
+    g.silver -= t.silver;
+    if (t.stamina) g.emperorStamina = Math.max(0, num(g.emperorStamina, 80) - t.stamina);
+    const b = cabinetBonus(g, S);
+    const gain = t.base + b.bonus;
+    S.power = clampN(S.power + t.power, 0, 100);
+    C.lastTicketTurn = turnOf(g);
+    C.pending = { tier: t.id, name: t.name, base: t.base, bonus: b.bonus, gain, turn: turnOf(g) };
+    return { ok: true, msg: "内阁呈上「" + t.name + "」票拟：基础+" + t.base + " + 阁臣加成+" + b.bonus + " = +" + gain + " 奏章，请御笔批红。" };
+  }
+  function stampTicket(g, mode) {
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    if (!C.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    const p = C.pending;
+    let msg = "";
+    if (mode === "approve") {
+      if (!p) return { ok: false, msg: "当前没有待批红的内阁票拟" };
+      const before = C.points;
+      C.points = clampN(C.points + p.gain, 0, 1e3);
+      cabinetMembers(g, S).forEach(function(m) {
+        m.loyalty = clampN(num(m.loyalty, 70) + 5, 0, 100);
+      });
+      msg = "朱批准奏「" + p.name + "」：奏章 +" + (C.points - before) + "（" + before + " → " + C.points + "），阁臣忠诚 +5。";
+      C.pending = null;
+    } else if (mode === "reject") {
+      S.power = clampN(S.power - 8, 0, 100);
+      addPrestige(g, 10);
+      msg = "驳回重拟：首辅权欲 -8、皇威 +10" + (p ? "，「" + p.name + "」作废未计入奏章。" : "。");
+      C.pending = null;
+    } else if (mode === "eunuch") {
+      S.power = clampN(S.power - 15, 0, 100);
+      S.eunuch = clampN(S.eunuch + 8, 0, 100);
+      msg = "交司礼监批红：首辅权欲 -15、司礼监权势 +8";
+      if (p) {
+        const before = C.points;
+        C.points = clampN(C.points + p.gain, 0, 1e3);
+        msg += "，司礼监代批「" + p.name + "」奏章 +" + (C.points - before);
+        C.pending = null;
+      } else {
+        const q = quickApprove(g, { routineOnly: true, delegate: true });
+        msg += "，并代为处理积压奏折 " + q.total.n + " 本";
+      }
+      msg += "。";
+      if (S.eunuch >= 75) msg += " ⚠ 司礼监权势过高，宜防宦官坐大！";
+    } else return { ok: false, msg: "未知批红方式" };
+    C.log.unshift(msg);
+    if (C.log.length > 12) C.log.length = 12;
+    log64(g, msg);
+    return { ok: true, msg };
+  }
+  const EXCHANGES = [
+    { id: "talent", name: "广开贤路", cost: 150, desc: "未来 6 个月科举名臣出现率大幅提升" },
+    { id: "grace", name: "恩威并施", cost: 200, desc: "全朝在职大臣忠诚 +8，朝堂稳定度 +10" },
+    { id: "visit", name: "名臣拜访", cost: 240, desc: "立即引荐 1 位尚未入朝的历史名臣" },
+    { id: "glory", name: "盛世大典", cost: 300, desc: "皇威 +60、全国民心 +5、国库 +10万两、行政效率提升 6 月" }
+  ];
+  function exchange(g, id) {
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    if (!C.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    const ex = EXCHANGES.find(function(x) {
+      return x.id === id;
+    });
+    if (!ex) return { ok: false, msg: "未知兑换" };
+    if (C.points < ex.cost) return { ok: false, msg: "奏章点数不足（需 " + ex.cost + "，现有 " + C.points + "）" };
+    let msg = "";
+    if (id === "talent") {
+      C.talentMonths = 6;
+      msg = "广开贤路：未来 6 个月科举名臣出现率大幅提升！";
+    } else if (id === "grace") {
+      ministers(g).forEach(function(m) {
+        m.loyalty = clampN(num(m.loyalty, 70) + 8, 0, 100);
+      });
+      addStability(g, 10);
+      msg = "恩威并施：全朝大臣忠诚 +8、朝堂稳定度 +10。";
+    } else if (id === "visit") {
+      const inst = recruitFamous(g);
+      if (!inst) return { ok: false, msg: "天下名臣皆已入朝" };
+      msg = "🎉 名臣拜访：【" + inst.name + "】（" + (inst.era || "") + "）应诏入朝！";
+      UI64.notice = { name: inst.name, era: inst.era || "", skill: inst.skillName || "", desc: inst.skillDesc || "", adm: num(inst.adm), sch: num(inst.sch) };
+    } else if (id === "glory") {
+      addPrestige(g, 60);
+      addPop(g, 5);
+      g.silver = num(g.silver, 0) + 1e5;
+      C.adminMonths = 6;
+      msg = "盛世大典：皇威 +60、民心 +5、国库 +10万两，行政效率提升 6 个月。";
+    }
+    C.points = clampN(C.points - ex.cost, 0, 1e3);
+    log64(g, msg + "（奏章 -" + ex.cost + "）");
+    return { ok: true, msg };
+  }
+  function cardById(id) {
+    try {
+      return POLICY_CARDS.find(function(c) {
+        return c.id === id;
+      }) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function resetCost(card) {
+    if (!card) return 400;
+    return card.rarity === "gold" || card.rarity === "orange" || card.memorial || card.commemorative ? 800 : 400;
+  }
+  function usedCardList(g, S) {
+    const ids = new Set(S.cabinet.usedCards);
+    (g.usedPolicies || []).forEach(function(id) {
+      ids.add(id);
+    });
+    Object.keys(g.policyCooldowns || {}).forEach(function(k) {
+      if (g.policyCooldowns[k] > 0) ids.add(k);
+    });
+    return Array.from(ids).map(function(id) {
+      return cardById(id) || { id, name: id, rarity: "blue" };
+    });
+  }
+  function resetCard(g, id) {
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    if (!C.unlocked) return { ok: false, msg: "请先启用内阁制" };
+    const card = cardById(id);
+    const cnt = num(C.resets[id], 0);
+    if (cnt >= 2) return { ok: false, msg: "《" + (card ? card.name : id) + "》已重置 2/2 次，不可再重置" };
+    const inUsed = (g.usedPolicies || []).indexOf(id) >= 0;
+    const inCd = g.policyCooldowns && g.policyCooldowns[id] > 0;
+    if (!inUsed && !inCd) return { ok: false, msg: "该策卡当前可用，无需重置" };
+    const cost = resetCost(card);
+    if (C.points < cost) return { ok: false, msg: "奏章点数不足（需 " + cost + "）" };
+    C.points = clampN(C.points - cost, 0, 1e3);
+    if (inUsed) g.usedPolicies = g.usedPolicies.filter(function(x) {
+      return x !== id;
+    });
+    if (g.policyCooldowns && g.policyCooldowns[id] != null) delete g.policyCooldowns[id];
+    C.resets[id] = cnt + 1;
+    const msg = "锦·重置策卡：《" + (card ? card.name : id) + "》恢复可用（已重置 " + C.resets[id] + "/2），奏章 -" + cost;
+    log64(g, msg);
+    return { ok: true, msg };
+  }
+  function cabinetCrown(g, heirId) {
+    const S = ensureV64(g);
+    if (!S.cabinet.unlocked) return { ok: false, msg: "启用内阁制后方可任意立储" };
+    const h = (g.heirs || []).find(function(x) {
+      return x.id === heirId;
+    });
+    if (!h) return { ok: false, msg: "未找到皇嗣" };
+    if (!isPrince(h)) return { ok: false, msg: "请选择皇子立为太子" };
+    if (h.isCrown) return { ok: false, msg: h.name + " 已是皇太子" };
+    g.heirs.forEach(function(x) {
+      x.isCrown = x.id === heirId;
+    });
+    g.mandate = clampN(num(g.mandate, 70) + 3, 0, 100);
+    const msg = "【内阁密建储君】不拘嫡长顺位，密建【" + h.name + "】为皇太子，不损皇威，天命 +3。";
+    log64(g, msg);
+    return { ok: true, msg };
+  }
+  function monthlyV64(g) {
+    const S = ensureV64(g);
+    monthlyMemorials(g, S);
+    if (S.delegate) {
+      S.delegateMonths++;
+      S.power = clampN(S.power + 6, 0, 100);
+      const h = powerHolder(g, S);
+      if (h) h.amb = clampN(num(h.amb, 10) + 2, 0, 100);
+      quickApprove(g, { routineOnly: true, delegate: true });
+    }
+    if (S.power >= 75 && !S.memorials.some(function(m) {
+      return m.cat === "confront" && m.status === "pending";
+    })) {
+      S.memorials.unshift(makeConfront(g, S));
+    }
+    const C = S.cabinet;
+    if (C.talentMonths > 0) C.talentMonths--;
+    if (C.adminMonths > 0) {
+      C.adminMonths--;
+      g.silver = num(g.silver, 0) + 15e3;
+    }
+    if (!C.unlocked && cardCabinetOn(g)) {
+      C.unlocked = true;
+      C.unlockBy = "《内阁制》策卡";
+    }
+  }
+  if (typeof advanceMonth === "function") {
+    const _adv = advanceMonth;
+    advanceMonth = function(g, meta) {
+      const r = _adv.apply(this, arguments);
+      try {
+        if (g && (!r || r.ok !== false)) monthlyV64(g);
+      } catch (e) {
+        console.error("v64 month", e);
+      }
+      return r;
+    };
+  }
+  if (typeof playPolicyCard === "function") {
+    const _play = playPolicyCard;
+    playPolicyCard = function(g, meta, cardId) {
+      const r = _play.apply(this, arguments);
+      try {
+        if (g && r && r.ok !== false) {
+          const S = ensureV64(g);
+          if (S.cabinet.usedCards.indexOf(cardId) < 0) S.cabinet.usedCards.push(cardId);
+          if (cardId === "pc_cz_neige" && !S.cabinet.unlocked) {
+            S.cabinet.unlocked = true;
+            S.cabinet.unlockBy = "《内阁制》策卡";
+          }
+        }
+      } catch (e) {
+      }
+      return r;
+    };
+  }
+  if (typeof holdImperialExam === "function") {
+    const _exam = holdImperialExam;
+    holdImperialExam = function(g, meta, tier) {
+      const r = _exam.apply(this, arguments);
+      try {
+        if (g && r && r.ok && !r.isFamous) {
+          const S = ensureV64(g);
+          if (S.cabinet.talentMonths > 0 && Math.random() < 0.6) {
+            const inst = recruitFamous(g);
+            if (inst) {
+              r.isFamous = true;
+              r.minister = inst;
+              r.msg = (r.msg || "") + " 【广开贤路】另有名臣【" + inst.name + "】同登金榜！";
+            }
+          }
+        }
+      } catch (e) {
+      }
+      return r;
+    };
+  }
+  function inheritMods(g, mods) {
+    if (!g || !mods) return;
+    const S = ensureV64(g);
+    const C = S.cabinet;
+    if (!C.unlocked) return;
+    const pmId = g.offices ? g.offices.pm : null;
+    [[C.chief, 1], [C.deputy, 0.5]].forEach(function(pair) {
+      const m = findMin(g, pair[0]);
+      if (!m || m.id === pmId) return;
+      const mult = pair[1];
+      if (m.starMod) Object.keys(m.starMod).forEach(function(k) {
+        const v = Number(m.starMod[k]);
+        if (isFinite(v)) mods[k] = num(mods[k], 0) + v * mult;
+      });
+      let tier = 1;
+      try {
+        if (typeof getOfficeTier === "function") tier = getOfficeTier(m, "pm");
+      } catch (e) {
+      }
+      mods.tax = num(mods.tax, 0) + 0.04 * tier * mult;
+    });
+    if (C.adminMonths > 0) mods.tax = num(mods.tax, 0) + 0.06;
+  }
+  if (typeof getActiveMods === "function") {
+    const _mods = getActiveMods;
+    getActiveMods = function(g, meta) {
+      const mods = _mods.apply(this, arguments);
+      try {
+        inheritMods(g, mods);
+      } catch (e) {
+        console.error("v64 mods", e);
+      }
+      return mods;
+    };
+  }
+  const UI64 = { panel: null, tab: "pending", pick: null, notice: null, lastMsg: "" };
+  function injectStyle() {
+    if (document.getElementById("v64-style")) return;
+    const st = document.createElement("style");
+    st.id = "v64-style";
+    st.textContent = [
+      "#app{position:relative;}body.force-landscape-v46 #app{position:fixed;max-width:none !important;width:100vh !important;width:100dvh !important;height:100vw !important;height:100dvw !important;}#v64-overlay{z-index:9990;}",
+      ".v64-courtbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;padding:6px;border:1px solid rgba(212,175,55,.45);border-radius:10px;background:linear-gradient(90deg,rgba(90,20,16,.55),rgba(40,28,12,.6));}",
+      ".v64-entry{position:relative;flex:1 1 30%;min-width:0;border:1px solid #d4af37;border-radius:8px;background:linear-gradient(#7a1f1a,#4a100c);color:#ffe9b0;font-weight:700;font-size:13px;padding:8px 6px;}",
+      ".v64-entry small{display:block;font-weight:400;font-size:10px;color:#f3d9a0;opacity:.9;}",
+      ".v64-dot{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0241b;color:#fff;font-size:11px;line-height:18px;text-align:center;box-shadow:0 0 0 2px #fff3d0;font-weight:700;}",
+      ".v64-yx{position:relative;}",
+      ".v64-overlay{position:absolute;inset:0;overflow:hidden;z-index:9990;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;}",
+      ".v64-sheet{width:100%;max-width:520px;max-height:94%;overflow-y:auto;overflow-x:hidden;background:#f7ecd2;color:#3a2412;border-radius:14px 14px 0 0;border:2px solid #b8860b;padding:10px 10px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;}",
+      ".v64-sheet *{box-sizing:border-box;max-width:100%;}",
+      ".v64-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;}",
+      ".v64-title{font-size:16px;font-weight:800;color:#7a1f1a;}",
+      ".v64-close{border:1px solid #7a1f1a;background:#fff8e6;color:#7a1f1a;border-radius:8px;padding:5px 10px;font-weight:700;}",
+      ".v64-tabs{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;}",
+      ".v64-tab{flex:1;border:1px solid #b8860b;background:#fff8e6;color:#5a3a12;border-radius:8px;padding:6px 4px;font-size:12px;font-weight:700;}",
+      ".v64-tab.on{background:#7a1f1a;color:#ffe9b0;}",
+      ".v64-mem{position:relative;border:1px solid #c9a45a;border-radius:10px;background:#fffaf0;padding:8px;margin-bottom:8px;overflow:hidden;}",
+      ".v64-mem.urgent{border-color:#c0392b;background:#fff0ec;}",
+      ".v64-mem h4{margin:2px 0;font-size:13.5px;color:#5a1a12;}",
+      ".v64-mem p{margin:3px 0;font-size:12px;line-height:1.45;}",
+      ".v64-meta{font-size:11px;color:#8a6a3a;}",
+      ".v64-opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}",
+      ".v64-opts button,.v64-btn{border:1px solid #8a6a3a;background:#fff3d6;color:#3a2412;border-radius:7px;padding:6px 8px;font-size:12px;font-weight:600;}",
+      ".v64-opts button.gold,.v64-btn.gold{background:linear-gradient(#f2cf6b,#c99a2e);border-color:#8a6a12;}",
+      ".v64-opts button.red,.v64-btn.red{background:#9b241c;color:#fff;border-color:#6a120c;}",
+      ".v64-opts button.jade,.v64-btn.jade{background:#d8efe0;border-color:#3c8a5a;}",
+      ".v64-stamp{display:inline-block;border:2px solid #c0392b;color:#c0392b;border-radius:6px;padding:1px 6px;font-weight:800;font-size:12px;transform:rotate(-8deg);animation:v64stamp .45s ease-out;background:rgba(255,255,255,.6);}",
+      "@keyframes v64stamp{0%{transform:scale(2.2) rotate(-20deg);opacity:0;}100%{transform:scale(1) rotate(-8deg);opacity:1;}}",
+      ".v64-deleg{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;padding:6px;border-radius:8px;background:#f1e2bd;margin-bottom:6px;flex-wrap:wrap;}",
+      ".v64-warn{color:#b3201a;font-weight:700;font-size:12px;}",
+      ".v64-bar{position:relative;height:22px;border-radius:11px;background:#e6d3a3;border:1px solid #8a6a12;overflow:hidden;margin:4px 0;}",
+      ".v64-bar i{display:block;height:100%;background:linear-gradient(90deg,#c0392b,#e0a526,#f6d365);transition:width .4s;}",
+      ".v64-bar span{position:absolute;inset:0;text-align:center;font-size:12px;font-weight:800;color:#3a1408;line-height:22px;text-shadow:0 0 3px #fff;}",
+      ".v64-sticky{position:sticky;top:-10px;z-index:3;box-shadow:0 2px 6px rgba(90,50,10,.25);}",
+      ".v64-sec{border:1px solid #c9a45a;border-radius:10px;background:#fffaf0;padding:8px;margin-bottom:8px;}",
+      ".v64-sec h4{margin:0 0 5px;font-size:13.5px;color:#7a1f1a;}",
+      ".v64-slot{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:12px;}",
+      ".v64-slot b{flex:0 0 62px;color:#5a1a12;}",
+      ".v64-slot select{flex:1;min-width:0;font-size:12px;padding:5px;border-radius:6px;border:1px solid #b8860b;background:#fff;color:#3a2412;}",
+      ".v64-tier{display:block;width:100%;text-align:left;margin-bottom:6px;border:1px solid #b8860b;border-radius:9px;background:#fff6df;padding:7px 8px;color:#3a2412;}",
+      ".v64-tier b{color:#9b241c;font-size:13px;}",
+      ".v64-tier small{display:block;font-size:11px;color:#6a4a1a;margin-top:2px;}",
+      ".v64-tier:disabled{opacity:.5;}",
+      ".v64-meter{display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0;}",
+      ".v64-meter span{flex:0 0 84px;}",
+      ".v64-meter .v64-bar{flex:1;height:14px;margin:0;}",
+      ".v64-meter .v64-bar span{line-height:14px;font-size:10px;}",
+      ".v64-ex{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px dashed #d8bf86;padding:5px 0;font-size:12px;}",
+      ".v64-ex div{flex:1;min-width:0;}",
+      ".v64-msg{font-size:12px;color:#7a1f1a;background:#fff1c9;border-radius:6px;padding:5px 6px;margin:4px 0;}",
+      ".v64-notice{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:9999;width:86%;max-width:360px;background:#fff6df;border:3px solid #c0392b;border-radius:12px;padding:12px;color:#3a2412;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);}",
+      ".v64-row{display:flex;gap:6px;flex-wrap:wrap;}"
+    ].join("\n");
+    document.head.appendChild(st);
+  }
+  function dotHtml(n) {
+    return n > 0 ? '<span class="v64-dot" data-v64-dot="1">' + n + "</span>" : "";
+  }
+  function ensureEntries() {
+    const g = game();
+    if (!g || typeof UI === "undefined") return;
+    injectStyle();
+    const S = ensureV64(g);
+    const n = pendingList(S).length;
+    if (UI.tab === "court") {
+      const host = document.querySelector(".court-v49-body") || document.querySelector(".court-v49-shell") || document.querySelector(".main-scroll");
+      if (host && !document.getElementById("v64-courtbar")) {
+        const bar2 = document.createElement("div");
+        bar2.id = "v64-courtbar";
+        bar2.className = "v64-courtbar";
+        host.insertBefore(bar2, host.firstChild);
+      }
+      const bar = document.getElementById("v64-courtbar");
+      if (bar) {
+        bar.innerHTML = '<button class="v64-entry" data-v64="open-mem" id="v64-court-mem">📜 【奏】奏折<small>朱批 · 待批 ' + n + "</small>" + dotHtml(n) + '</button><button class="v64-entry" data-v64="open-cab" id="v64-court-cab">🏛️ 【内阁】<small>' + (S.cabinet.unlocked ? "奏章 " + S.cabinet.points + "/1000" : "尚未启用") + '</small></button><button class="v64-entry" data-v64="toggle-deleg" id="v64-court-deleg">🖋️ 辅政<small>' + (S.delegate ? "已开启" : "关闭") + "</small></button>";
+      }
+    }
+    if (UI.tab === "yangxin") {
+      const scroll = document.querySelector(".main-scroll");
+      if (scroll && !document.getElementById("v64-yx-bar")) {
+        const bar2 = document.createElement("div");
+        bar2.id = "v64-yx-bar";
+        bar2.className = "v64-courtbar";
+        const nav = scroll.querySelector(".subtabs");
+        if (nav && nav.nextSibling) scroll.insertBefore(bar2, nav.nextSibling);
+        else scroll.insertBefore(bar2, scroll.firstChild);
+      }
+      const bar = document.getElementById("v64-yx-bar");
+      if (bar) {
+        bar.innerHTML = '<button class="v64-entry v64-yx" data-v64="open-mem" id="v64-yx-mem">📜 【查看奏折】<small>待批 ' + n + " 本</small>" + dotHtml(n) + '</button><button class="v64-entry" data-v64="open-cab" id="v64-yx-cab">🏛️ 【内阁】<small>奏章 ' + S.cabinet.points + '/1000</small></button><button class="v64-entry" data-v64="toggle-deleg" id="v64-yx-deleg">🖋️ 辅政<small>' + (S.delegate ? "已开启" : "关闭") + "</small></button>";
+      }
+    }
+  }
+  function memorialHtml(g, S) {
+    const pend = pendingList(S);
+    let h = '<div class="v64-head"><div class="v64-title">📜 御前奏折 · 朱批</div><button class="v64-close" data-v64="close">关闭 ✕</button></div>';
+    h += '<div class="v64-deleg"><span>🖋️ 丞相/内阁辅政：<b>' + (S.delegate ? "开启" : "关闭") + '</b>（每月代批常规奏折，权欲 +6/月）<br>首辅/丞相权欲 <b class="' + (S.power >= 75 ? "v64-warn" : "") + '">' + Math.round(S.power) + "</b>/100" + (S.power >= 75 ? ' <span class="v64-warn">⚠ 权臣干政风险！</span>' : "") + '</span><button class="v64-btn ' + (S.delegate ? "red" : "jade") + '" data-v64="toggle-deleg">' + (S.delegate ? "关闭辅政" : "开启辅政") + "</button></div>";
+    h += '<div class="v64-tabs"><button class="v64-tab ' + (UI64.tab === "pending" ? "on" : "") + '" data-v64="tab" data-id="pending">待批奏折（' + pend.length + '）</button><button class="v64-tab ' + (UI64.tab === "archive" ? "on" : "") + '" data-v64="tab" data-id="archive">已批档案（' + S.archive.length + '）</button><button class="v64-tab" data-v64="quick" style="background:#c99a2e;">⚡ 一键速批</button></div>';
+    if (UI64.lastMsg) h += '<div class="v64-msg">' + esc2(UI64.lastMsg) + "</div>";
+    if (UI64.tab === "archive") {
+      if (!S.archive.length) h += '<div class="v64-meta">尚无已批奏折。</div>';
+      S.archive.forEach(function(m) {
+        h += '<div class="v64-mem"><div class="v64-meta">' + m.icon + " " + esc2(m.catName) + " · " + esc2(m.from) + "</div><h4>" + esc2(m.title) + '</h4><span class="v64-stamp">' + esc2(m.stamp) + "</span><p>" + esc2(m.result || "") + "</p></div>";
+      });
+      return h;
+    }
+    if (!pend.length) h += '<div class="v64-meta">案头已清，暂无待批奏折。推进月份后各部院将呈递新折。</div>';
+    pend.forEach(function(m) {
+      m.read = true;
+      h += '<div class="v64-mem ' + (m.urgent ? "urgent" : "") + '" data-mem-id="' + m.id + '"><div class="v64-meta">' + m.icon + " " + esc2(m.catName) + " · 呈：" + esc2(m.from) + "</div><h4>" + esc2(m.title) + "</h4><p>" + esc2(m.text) + "</p>";
+      if (m.cat === "disaster") {
+        const cands = [chiefOf(g, S), pmOf(g)].filter(Boolean);
+        const best = cands.sort(function(a, b) {
+          return Math.max(num(b.adm), num(b.sch)) - Math.max(num(a.adm), num(a.sch));
+        })[0];
+        const ok = best && (num(best.adm) >= 85 || num(best.sch) >= 85);
+        h += '<div class="v64-meta">承办：' + (best ? esc2(best.name) + "（政" + num(best.adm) + "/智" + num(best.sch) + "）" + (ok ? " ✅ 高才，约 85% 可不费一两平灾" : " ❌ 政治/智慧未达 85，仍需半数赈银") : "无丞相/首辅，仍需半数赈银") + "</div>";
+      }
+      h += '<div class="v64-opts">' + optionsFor(m).map(function(o) {
+        const cls = o.cls === "btn-gold" ? "gold" : o.cls === "btn-cinnabar" ? "red" : o.cls === "btn-jade" ? "jade" : "";
+        return '<button class="' + cls + '" data-v64="resolve" data-id="' + m.id + '" data-key="' + o.key + '">' + esc2(o.label) + "</button>";
+      }).join("") + "</div></div>";
+    });
+    return h;
+  }
+  function slotHtml(g, S, slot, idx, label, inherit) {
+    const C = S.cabinet;
+    const cur = slot === "member" ? C.members[idx] : C[slot];
+    const m = findMin(g, cur);
+    const opts = ['<option value="">— 空缺 —</option>'].concat(ministers(g).map(function(x) {
+      return '<option value="' + esc2(x.id) + '"' + (x.id === cur ? " selected" : "") + ">" + esc2(x.name) + "（政" + num(x.adm) + " 智" + num(x.sch) + "）</option>";
+    })).join("");
+    return '<div class="v64-slot"><b>' + label + '</b><select data-v64-slot="' + slot + '" data-idx="' + idx + '">' + opts + "</select></div>" + (m ? '<div class="v64-meta" style="margin:-2px 0 5px 68px;">' + esc2(skillText(m)) + (inherit ? ' · <b style="color:#9b241c;">继承丞相技能 ' + inherit + "</b>" : "") + "</div>" : inherit ? '<div class="v64-meta" style="margin:-2px 0 5px 68px;">继承丞相技能 ' + inherit + "</div>" : "");
+  }
+  function cabinetHtml(g, S) {
+    const C = S.cabinet;
+    let h = '<div class="v64-head"><div class="v64-title">🏛️ 内阁 · 票拟批红</div><button class="v64-close" data-v64="close">关闭 ✕</button></div>';
+    if (UI64.lastMsg) h += '<div class="v64-msg">' + esc2(UI64.lastMsg) + "</div>";
+    if (!C.unlocked) {
+      h += '<div class="v64-sec"><h4>内阁制尚未启用</h4><p style="font-size:12px;">大明帝王开局自带内阁制；其他朝代可拍出《内阁制》策卡，或直接颁布。</p><button class="v64-btn gold" data-v64="unlock">' + (isFreeUnlock(g) ? "颁布内阁制（本局免费）" : "颁布内阁制（6.0万两 · 皇威 -10）") + "</button></div>";
+      return h;
+    }
+    h += '<div class="v64-meta">内阁制已启用（' + esc2(C.unlockBy || "御笔颁布") + "）</div>";
+    h += '<div class="v64-sec v64-sticky" id="v64-points-sec"><h4>📜 内阁奏章</h4><div class="v64-bar" id="v64-points-bar"><i style="width:' + C.points / 10 + '%"></i><span>内阁奏章：' + C.points + " / 1000</span></div>";
+    const b = cabinetBonus(g, S);
+    h += '<div class="v64-meta">阁臣加成：在阁 ' + b.n + " 人，平均政治/智慧 " + b.avg + " → <b>+" + b.bonus + "</b>（上限 +60）</div></div>";
+    h += '<div class="v64-sec" id="v64-roster"><h4>👥 内阁班子（首辅 + 次辅 + 3 群辅）</h4>';
+    h += slotHtml(g, S, "chief", 0, "内阁首辅", "100%");
+    h += slotHtml(g, S, "deputy", 0, "内阁次辅", "50%");
+    for (let i = 0; i < 3; i++) h += slotHtml(g, S, "member", i, "内阁群辅", "");
+    h += '<button class="v64-btn gold" data-v64="auto-pick">✨ 一键择贤入阁</button></div>';
+    const usedThisMonth = C.lastTicketTurn === turnOf(g);
+    h += '<div class="v64-sec" id="v64-tiers"><h4>🖋️ 本月内阁票拟议政（每月一档）</h4>';
+    Object.keys(TIERS).forEach(function(k) {
+      const t = TIERS[k];
+      h += '<button class="v64-tier" data-v64="tier" data-id="' + t.id + '"' + (usedThisMonth || C.pending ? " disabled" : "") + "><b>" + t.name + "：基础 +" + t.base + " 点 + 阁臣加成 +" + b.bonus + " = +" + (t.base + b.bonus) + "</b><small>耗银 " + fmtWan(t.silver) + " 两" + (t.stamina ? " · 体力 -" + t.stamina : "") + " · 首辅权欲 +" + t.power + " · " + t.desc + "</small></button>";
+    });
+    if (C.pending) h += '<div class="v64-msg">待批红票拟：「' + esc2(C.pending.name) + "」基础+" + C.pending.base + " + 阁臣加成+" + C.pending.bonus + " = <b>+" + C.pending.gain + "</b> 奏章</div>";
+    else if (usedThisMonth) h += '<div class="v64-meta">本月已票拟，下月可再议。</div>';
+    h += "</div>";
+    h += '<div class="v64-sec" id="v64-balance"><h4>⚖️ 三路批红 · 司礼监制衡</h4>';
+    h += '<div class="v64-meter"><span>首辅权欲</span><div class="v64-bar"><i style="width:' + S.power + '%;background:#9b241c;"></i><span>' + Math.round(S.power) + "/100</span></div></div>";
+    h += '<div class="v64-meter"><span>司礼监权势</span><div class="v64-bar"><i style="width:' + S.eunuch + '%;background:#4a3a8a;"></i><span>' + Math.round(S.eunuch) + "/100</span></div></div>";
+    if (S.power >= 75) h += '<div class="v64-warn">⚠ 首辅权欲 ≥ 75，谨防权臣干政！可用驳回重拟或司礼监批红压制。</div>';
+    if (S.eunuch >= 75) h += '<div class="v64-warn">⚠ 司礼监权势 ≥ 75，谨防宦官坐大！</div>';
+    h += '<div class="v64-row" style="margin-top:5px;"><button class="v64-btn red" data-v64="stamp" data-id="approve">🔴 朱批准奏</button><button class="v64-btn" data-v64="stamp" data-id="reject">驳回重拟</button><button class="v64-btn jade" data-v64="stamp" data-id="eunuch">交司礼监批红</button></div>';
+    h += '<div class="v64-meta">朱批准奏：落地票拟奏章，阁臣忠诚 +5 ｜ 驳回重拟：权欲 -8、皇威 +10 ｜ 司礼监批红：权欲 -15、司礼监 +8，并代处理票拟/积压奏折</div>';
+    if (C.log.length) h += '<div class="v64-meta" style="margin-top:4px;">' + C.log.slice(0, 3).map(esc2).join("<br>") + "</div>";
+    h += "</div>";
+    h += '<div class="v64-sec" id="v64-exchange"><h4>🎁 奏章点数兑换（献策）</h4>';
+    EXCHANGES.forEach(function(ex) {
+      h += '<div class="v64-ex"><div><b>' + ex.name + "</b>（" + ex.cost + " 点）<br><small>" + ex.desc + "</small>" + (ex.id === "talent" && C.talentMonths > 0 ? ' <small style="color:#3c8a5a;">生效中，余 ' + C.talentMonths + " 月</small>" : "") + '</div><button class="v64-btn gold" data-v64="exchange" data-id="' + ex.id + '"' + (C.points < ex.cost ? " disabled" : "") + ">兑换</button></div>";
+    });
+    h += "</div>";
+    h += '<div class="v64-sec" id="v64-reset"><h4>🃏 锦·重置策卡</h4><div class="v64-meta">普通/紫策卡 400 点，高级（金/橙）策卡 800 点；每张最多重置 2 次。</div>';
+    const used = usedCardList(g, S);
+    if (!used.length) h += '<div class="v64-meta">本局尚未使用策卡。</div>';
+    used.forEach(function(c) {
+      const cnt = num(C.resets[c.id], 0);
+      const cost = resetCost(c);
+      const spent = (g.usedPolicies || []).indexOf(c.id) >= 0 || g.policyCooldowns && g.policyCooldowns[c.id] > 0;
+      h += '<div class="v64-ex" data-card="' + esc2(c.id) + '"><div>《' + esc2(c.name) + "》<small> " + esc2(c.rarity || "") + " · " + cost + " 点 · 已重置 " + cnt + "/2 · " + (spent ? "已用/冷却中" : "可用") + '</small></div><button class="v64-btn" data-v64="reset-card" data-id="' + esc2(c.id) + '"' + (!spent || cnt >= 2 || C.points < cost ? " disabled" : "") + ">重置</button></div>";
+    });
+    h += "</div>";
+    h += '<div class="v64-sec" id="v64-heir"><h4>👑 内阁密建储君（任意立储）</h4><div class="v64-meta">内阁制下可不拘嫡长顺位，任意册立皇子为太子，且不损皇威。</div>';
+    const heirs = (g.heirs || []).filter(isPrince);
+    if (!heirs.length) h += '<div class="v64-meta">尚无皇子。</div>';
+    heirs.forEach(function(x) {
+      h += '<div class="v64-ex"><div>' + esc2(x.name) + "（" + num(x.age) + "岁）" + (x.isCrown ? ' <b style="color:#9b241c;">👑 皇太子</b>' : "") + "</div>" + (x.isCrown ? "" : '<button class="v64-btn gold" data-v64="crown" data-id="' + esc2(x.id) + '">密建为太子</button>') + "</div>";
+    });
+    h += "</div>";
+    return h;
+  }
+  function paint() {
+    try {
+      ensureEntries();
+    } catch (e) {
+      console.error("v64 entries", e);
+    }
+    const g = game();
+    let ov = document.getElementById("v64-overlay");
+    if (!g || !UI64.panel) {
+      if (ov) ov.remove();
+    } else {
+      const S = ensureV64(g);
+      if (!ov) {
+        ov = document.createElement("div");
+        ov.id = "v64-overlay";
+        ov.className = "v64-overlay";
+        (document.getElementById("app") || document.body).appendChild(ov);
+      }
+      const top = ov.firstChild ? ov.firstChild.scrollTop : 0;
+      ov.innerHTML = '<div class="v64-sheet" id="v64-sheet">' + (UI64.panel === "mem" ? memorialHtml(g, S) : cabinetHtml(g, S)) + "</div>";
+      ov.firstChild.scrollTop = top;
+    }
+    let nt = document.getElementById("v64-notice");
+    if (UI64.notice) {
+      if (!nt) {
+        nt = document.createElement("div");
+        nt.id = "v64-notice";
+        nt.className = "v64-notice";
+        (document.getElementById("app") || document.body).appendChild(nt);
+      }
+      const x = UI64.notice;
+      nt.innerHTML = '<div style="font-size:18px;font-weight:800;color:#9b241c;">🎉 名臣喜报</div><div style="font-size:15px;font-weight:700;margin:4px 0;">' + esc2(x.name) + "（" + esc2(x.era) + '）入朝</div><div style="font-size:12px;">政 ' + x.adm + " · 智 " + x.sch + "<br>" + esc2(x.skill) + "：" + esc2(x.desc) + '</div><button class="v64-btn gold" data-v64="notice-close" style="margin-top:8px;">朕知道了</button>';
+    } else if (nt) nt.remove();
+  }
+  if (typeof render === "function") {
+    const _r = render;
+    render = function() {
+      const r = _r.apply(this, arguments);
+      try {
+        paint();
+      } catch (e) {
+        console.error("v64 paint", e);
+      }
+      return r;
+    };
+  }
+  document.addEventListener("click", function(ev) {
+    const el = ev.target && ev.target.closest ? ev.target.closest("[data-v64]") : null;
+    if (!el) {
+      if (ev.target && ev.target.id === "v64-overlay") {
+        UI64.panel = null;
+        paint();
+      }
+      return;
+    }
+    const g = game();
+    if (!g) return;
+    const S = ensureV64(g);
+    const act = el.getAttribute("data-v64");
+    const id = el.getAttribute("data-id") || "";
+    let res = null;
+    if (act === "open-mem") {
+      UI64.panel = "mem";
+      UI64.lastMsg = "";
+    } else if (act === "open-cab") {
+      UI64.panel = "cab";
+      UI64.lastMsg = "";
+    } else if (act === "close") {
+      UI64.panel = null;
+      UI64.lastMsg = "";
+    } else if (act === "tab") {
+      UI64.tab = id || "pending";
+    } else if (act === "toggle-deleg") {
+      S.delegate = !S.delegate;
+      UI64.lastMsg = S.delegate ? "已开启辅政：每月自动代批常规奏折，首辅/丞相权欲 +6/月。" : "已关闭辅政，奏折由陛下亲批。";
+      toast64(UI64.lastMsg);
+    } else if (act === "resolve") {
+      res = resolveMemorial(g, id, el.getAttribute("data-key") || "approve", false);
+    } else if (act === "quick") {
+      res = quickApprove(g, {});
+      if (res.total.n === 0) res.msg = "没有可速批的常规奏折";
+    } else if (act === "unlock") {
+      res = unlockCabinet(g);
+    } else if (act === "auto-pick") {
+      res = autoPickCabinet(g);
+    } else if (act === "tier") {
+      res = proposeTier(g, id);
+    } else if (act === "stamp") {
+      res = stampTicket(g, id);
+    } else if (act === "exchange") {
+      res = exchange(g, id);
+    } else if (act === "reset-card") {
+      res = resetCard(g, id);
+    } else if (act === "crown") {
+      res = cabinetCrown(g, id);
+    } else if (act === "notice-close") {
+      UI64.notice = null;
+    }
+    if (res) {
+      UI64.lastMsg = res.msg;
+      toast64(res.msg);
+    }
+    if (act === "resolve" || act === "quick" || act === "exchange" || act === "crown" || act === "unlock" || act === "stamp" || act === "reset-card" || act === "tier" || act === "auto-pick" || act === "toggle-deleg") rerender();
+    else paint();
+  });
+  document.addEventListener("change", function(ev) {
+    const t = ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-v64-slot")) return;
+    const g = game();
+    if (!g) return;
+    const r = appoint(g, t.getAttribute("data-v64-slot"), parseInt(t.getAttribute("data-idx") || "0", 10), t.value);
+    UI64.lastMsg = r.msg;
+    rerender();
+  });
+  window.V64_API = {
+    ensureV64,
+    pendingCount,
+    resolveMemorial,
+    quickApprove,
+    unlockCabinet,
+    appoint,
+    autoPickCabinet,
+    cabinetBonus,
+    proposeTier,
+    stampTicket,
+    exchange,
+    resetCard,
+    cabinetCrown,
+    TIERS,
+    open: function(p) {
+      UI64.panel = p || "mem";
+      paint();
+    },
+    close: function() {
+      UI64.panel = null;
+      paint();
+    },
+    setTab: function(t) {
+      UI64.tab = t;
+      paint();
     }
   };
 })();
