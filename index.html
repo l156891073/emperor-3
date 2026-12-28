@@ -3429,6 +3429,16 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .v63-tech-cols { grid-template-columns:1fr; }
   .v63-doc-grid { grid-template-columns:1fr; }
 }
+
+/* ===== v6.5.2 卡片搜索与品质筛选强隐藏（压过 .v58-card / .v59a-pcard 的 display:flex !important） ===== */
+.v51-hidden, .rcard.v51-hidden, .v58-card.v51-hidden, .v58-xcard.v51-hidden, .v59a-pcard.v51-hidden, [hidden].v51-hidden {
+  display: none !important;
+}
+.v51-search-wrap { display: inline-flex; align-items: center; position: relative; min-width: 92px; flex: 1 1 100px; max-width: 195px; }
+.v51-search-wrap .v51-search { width: 100%; padding-right: 22px; box-sizing: border-box; }
+.v51-clear { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); border: none; background: rgba(120,53,15,.16); color: #5a1a12; border-radius: 50%; width: 16px; height: 16px; line-height: 15px; text-align: center; font-size: 11px; padding: 0; cursor: pointer; display: none; }
+.v51-clear.show { display: inline-block; }
+.v51-empty-hint { grid-column: 1 / -1; text-align: center; padding: 10px 8px; font-size: 12px; color: #7c5c38; background: rgba(212,175,55,.08); border: 1px dashed rgba(180,134,28,.4); border-radius: 8px; margin: 4px 0; }
 </style>
 </head>
 <body>
@@ -20733,11 +20743,15 @@ function matchCardFilterV51(card, scope) {
 function filterBarV51(scope) {
   const f = cardFilterStateV51(scope);
   const rar = [["all", "全部"], ["white", "白"], ["blue", "蓝"], ["purple", "紫"], ["orange", "橙"], ["gold", "金"]];
+  const hasQ = !!(f.q && f.q.trim());
   return `<div class="v51-filter" data-v51-scope="${scope}">
     <div class="v35-pills" style="margin:0 0 4px;gap:3px;">
       ${rar.map(([id, lab]) => `<button type="button" class="btn btn-sm ${f.rarity === id ? "btn-gold" : ""} v51-rar-${id}" data-v51="rar" data-scope="${scope}" data-id="${id}">${lab}</button>`).join("")}
     </div>
-    <input class="v51-search" data-v51="search" data-scope="${scope}" value="${esc(f.q || "")}" placeholder="搜索卡名" />
+    <span class="v51-search-wrap">
+      <input type="text" class="v51-search" data-v51="search" data-scope="${scope}" value="${esc(f.q || "")}" placeholder="搜索卡名/人物" autocomplete="off" />
+      <button type="button" class="v51-clear ${hasQ ? "show" : ""}" data-v51="clear" data-scope="${scope}" title="清空搜索">×</button>
+    </span>
   </div>`;
 }
 function rarityTagV51(r) {
@@ -20777,28 +20791,56 @@ function v51FilterRootFor(scope, bar) {
   if (scope === "setup") {
     return document.getElementById("setup-deck-panel") || null;
   }
-  return bar ? bar.parentElement : null;
+  if (bar && bar.parentElement && bar.parentElement.querySelector(".rcard")) {
+    return bar.parentElement;
+  }
+  return bar && bar.closest(".main-scroll") || document.querySelector(".main-scroll") || (bar ? bar.parentElement : null);
+}
+function v51DetectRarity(card) {
+  const dr = card.getAttribute && card.getAttribute("data-rarity");
+  if (dr && ["gold", "orange", "purple", "blue", "white"].indexOf(dr) >= 0) return dr;
+  const cls = card.className || "";
+  for (const r of ["gold", "orange", "purple", "blue", "white"]) {
+    if (cls.indexOf("r-" + r) >= 0) return r;
+  }
+  const tag = card.querySelector && card.querySelector(".rtag");
+  if (tag) {
+    const tc = tag.className || "";
+    for (const r of ["gold", "orange", "purple", "blue", "white"]) {
+      if (tc.indexOf("r-" + r) >= 0) return r;
+    }
+  }
+  return "white";
 }
 function applyDomCardFilterV51() {
   document.querySelectorAll(".v51-filter").forEach((bar) => {
     const scope = bar.getAttribute("data-v51-scope");
     const f = cardFilterStateV51(scope);
+    const q = (f.q || "").trim().toLowerCase();
+    bar.querySelectorAll('[data-v51="rar"]').forEach((btn) => {
+      btn.classList.toggle("btn-gold", (btn.getAttribute("data-id") || "all") === (f.rarity || "all"));
+    });
+    const clr = bar.querySelector(".v51-clear");
+    if (clr) clr.classList.toggle("show", !!q);
+    const inp = bar.querySelector(".v51-search");
+    if (inp && document.activeElement !== inp && inp.value !== (f.q || "")) inp.value = f.q || "";
     const container = v51FilterRootFor(scope, bar);
     if (!container) return;
+    let total = 0, shown = 0;
     container.querySelectorAll(".rcard").forEach((card) => {
       if (scope === "setupEmp" && card.closest("#setup-deck-panel, #setup-difficulty")) return;
       if (scope === "setup" && !card.closest("#setup-deck-panel")) return;
-      const cls = card.className || "";
-      let rar = "white";
-      ["gold", "orange", "purple", "blue", "white"].forEach((r) => {
-        if (cls.indexOf("r-" + r) >= 0) rar = r;
-      });
-      const text = card.textContent || "";
+      total++;
+      const rar = v51DetectRarity(card);
+      const text = ((card.textContent || "") + " " + (card.getAttribute("data-search") || "")).toLowerCase();
       let ok = true;
       if (f.rarity && f.rarity !== "all" && rar !== f.rarity) ok = false;
-      const q = (f.q || "").trim();
       if (q && text.indexOf(q) < 0) ok = false;
-      card.style.display = ok ? "" : "none";
+      card.classList.toggle("v51-hidden", !ok);
+      card.hidden = !ok;
+      if (!ok) card.style.setProperty("display", "none", "important");
+      else card.style.removeProperty("display");
+      if (ok) shown++;
       if (!card.querySelector(".v51-badge")) {
         const tag = document.createElement("span");
         tag.className = "rtag r-" + rar + " v51-badge";
@@ -20807,6 +20849,18 @@ function applyDomCardFilterV51() {
         row.appendChild(tag);
       }
     });
+    let hint = container.querySelector('.v51-empty-hint[data-scope="' + scope + '"]');
+    if (total > 0 && shown === 0) {
+      if (!hint) {
+        hint = document.createElement("div");
+        hint.className = "v51-empty-hint";
+        hint.setAttribute("data-scope", scope);
+        container.appendChild(hint);
+      }
+      hint.textContent = "无匹配卡片（" + (f.rarity && f.rarity !== "all" ? "品质:" + (RARITY_BADGE_V51[f.rarity] || f.rarity) + " " : "") + (q ? "搜索:「" + f.q.trim() + "」" : "") + "）";
+    } else if (hint) {
+      hint.remove();
+    }
   });
 }
 const _renderV51 = render;
@@ -20835,21 +20889,36 @@ render = function() {
   promoteHistoricalV51(G);
 };
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-v51]");
+  const el = e.target && e.target.closest ? e.target.closest("[data-v51]") : null;
   if (!el) return;
   const act = el.getAttribute("data-v51");
   if (act === "rar") {
+    e.preventDefault();
     const scope = el.getAttribute("data-scope");
     cardFilterStateV51(scope).rarity = el.getAttribute("data-id") || "all";
-    render();
+    applyDomCardFilterV51();
+  } else if (act === "clear") {
+    e.preventDefault();
+    const scope = el.getAttribute("data-scope");
+    cardFilterStateV51(scope).q = "";
+    const bar = el.closest(".v51-filter");
+    const inp = bar && bar.querySelector(".v51-search");
+    if (inp) {
+      inp.value = "";
+      inp.focus();
+    }
+    applyDomCardFilterV51();
   }
 }, true);
-document.addEventListener("input", (e) => {
+function onV51SearchEvent(e) {
   const el = e.target;
   if (!el || !el.classList || !el.classList.contains("v51-search")) return;
   const scope = el.getAttribute("data-scope");
   cardFilterStateV51(scope).q = el.value || "";
   applyDomCardFilterV51();
+}
+["input", "change", "search", "keyup", "compositionend"].forEach((ev) => {
+  document.addEventListener(ev, onV51SearchEvent, true);
 });
 function isExpertV52(G2) {
   return !!(G2 && G2.mode === "expert");
@@ -44491,6 +44560,7 @@ window.Emperor3V59Art = {
     hubTab: "emperor",
     // emperor | active | codex
     setupCat: "all",
+    setupQuery: "",
     codexCat: "all",
     msg: "",
     swapTarget: null
@@ -45704,8 +45774,9 @@ window.Emperor3V59Art = {
     ).join("") + '<button type="button" class="v65-preset-btn" data-v65="clear-mandates">清空</button></div>';
     const catBarHtml = '<div class="v65-cat-bar">' + CATS.map(
       (c) => '<button type="button" class="btn btn-sm ' + (UI65.setupCat === c.id ? "btn-gold" : "") + '" data-v65="setup-cat" data-id="' + c.id + '">' + c.label + "</button>"
-    ).join("") + "</div>";
-    const list = MANDATES_V65.filter((m) => UI65.setupCat === "all" || m.cat === UI65.setupCat);
+    ).join("") + '<input type="search" class="v51-search" style="max-width:130px;margin-left:auto;" data-v65-search="setup" value="' + E(UI65.setupQuery || "") + '" placeholder="搜索天命/帝卡" /></div>';
+    const mq = (UI65.setupQuery || "").trim().toLowerCase();
+    const list = MANDATES_V65.filter((m) => (UI65.setupCat === "all" || m.cat === UI65.setupCat) && (!mq || (m.name + " " + m.source + " " + m.desc).toLowerCase().indexOf(mq) >= 0));
     const gridHtml = '<div class="v60-grid">' + list.map((m) => {
       const unlocked = isMandateUnlockedV65(m.id);
       const ownedEmp = isEmperorOwnedV65(m.sourceEmperorId);
@@ -46075,6 +46146,23 @@ window.Emperor3V59Art = {
       return;
     }
   }, true);
+  ["input", "change", "search", "compositionend"].forEach((ev) => {
+    window.addEventListener(ev, function(e) {
+      const el = e.target;
+      if (!el || !el.getAttribute || el.getAttribute("data-v65-search") !== "setup") return;
+      UI65.setupQuery = el.value || "";
+      const pos = el.selectionStart;
+      enhanceSetupMandatesV65();
+      const ni = document.querySelector('[data-v65-search="setup"]');
+      if (ni) {
+        ni.focus();
+        try {
+          ni.setSelectionRange(pos, pos);
+        } catch (err) {
+        }
+      }
+    }, true);
+  });
   if (typeof render === "function") {
     const _origRender65 = render;
     render = function() {
