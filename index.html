@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="皇帝成长计划3" />
 <title>皇帝成长计划 3 · v5.9 全立绘·特种兵·奇观·天命版</title>
-<!-- 当前版本 v6.5 帝王机制·历史觉醒·五大流派机制天命版 -->
+<!-- 当前版本 v6.6 四时辰日常·中枢官技·真机制策卡版 --><!-- 上一版 v6.5 帝王机制·历史觉醒·五大流派机制天命版 -->
 <!-- 本版 v5.8 全妃卡立绘·策卡画卷版 -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.6 深宫张力·微服私访版</title> -->
 <!-- 上一版 <title>皇帝成长计划 3 · v5.5 深宫前朝权谋·剧情包版</title> -->
@@ -3439,6 +3439,29 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .v51-clear { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); border: none; background: rgba(120,53,15,.16); color: #5a1a12; border-radius: 50%; width: 16px; height: 16px; line-height: 15px; text-align: center; font-size: 11px; padding: 0; cursor: pointer; display: none; }
 .v51-clear.show { display: inline-block; }
 .v51-empty-hint { grid-column: 1 / -1; text-align: center; padding: 10px 8px; font-size: 12px; color: #7c5c38; background: rgba(212,175,55,.08); border: 1px dashed rgba(180,134,28,.4); border-radius: 8px; margin: 4px 0; }
+
+/* ===== v6.5.3 顶栏单行不换行、紧凑防重叠 ===== */
+.topbar-v45, .topbar-v50 {
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.topbar-v45::-webkit-scrollbar, .topbar-v50::-webkit-scrollbar { display: none; }
+.topbar-v45-left, .topbar-v45-res, .topbar-v50-left, .topbar-v50-right {
+  flex-wrap: nowrap !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.topbar-v45 .btn, .topbar-v45 .tb50-incognito, .topbar-v50 .btn, .topbar-v50 .tb50-incognito {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  min-height: 24px !important;
+  line-height: 1.2 !important;
+}
 </style>
 </head>
 <body>
@@ -4254,7 +4277,7 @@ const MINISTERS_V2_RAW = [
   ["m_yuqian", "于谦", "大明", "ru", "bing", [92, 84, 96, 90, 76, 99, 6], "社稷柱石", "任兵部尚书/守城时：城防+35%、士气+20", { wallBonus: 0.35, morale: 20 }, ["两袖清风", "死忠社稷"], ["嫉恶如仇"]],
   ["m_zhenghe", "郑和", "大明", "zong", "li2", [90, 82, 86, 88, 92, 97, 8], "七下西洋", "任礼部尚书/统军时：水师+32%、海贸+28%", { navPow: 0.32, trade: 0.28 }, ["航海巨擘", "忠贞不二"], ["远航耗资"]],
   ["m_yaoguangxiao", "姚广孝", "大明", "za", "pm", [86, 74, 90, 98, 82, 80, 22], "黑衣定策", "任丞相/军师时：掷骰+2、查案+25%", { diceBonus: 2, spySpeed: 0.25 }, ["黑衣奇谋", "料敌如神"], ["世俗非议"], { name: "靖难秘策", desc: "立刻征召精兵源+8000、士气+12", manpower: 8e3 }],
-  ["m_wangyangming", "王阳明", "大明", "ru", "marshal", [95, 84, 94, 96, 84, 96, 10], "知行合一·平叛", "任大将军/统军时：全军战力+22%、叛乱-30%", { combat: 0.22, rebelCut: 0.3 }, ["心学圣人", "文武全才"], ["清流猜忌"]],
+  ["m_wangyangming", "王阳明", "大明", "ru", "marshal", [95, 84, 94, 96, 84, 96, 10], "知行合一·平叛", "在朝/统军：每月皇帝武术+4、统御+4；全军战力+22%、叛乱-30%", { combat: 0.22, rebelCut: 0.3 }, ["心学圣人", "文武全才"], ["清流猜忌"]],
   ["m_hairui", "海瑞", "大明", "ru", "xing", [66, 58, 94, 84, 68, 99, 4], "刚峰铁面", "任刑部尚书时：查案+45%、民心+15%", { spySpeed: 0.45, popularity: 0.15 }, ["清廉刚正", "不畏权贵"], ["迂腐执拗"]],
   ["m_zhengchenggong", "郑成功", "大明", "bing", "zongbing", [94, 90, 82, 88, 88, 98, 10], "收复大员", "任总兵/统军时：水师+35%、海贸+20%", { navPow: 0.35, trade: 0.2 }, ["国姓忠烈", "海战奇才"], ["性急严苛"]],
   ["m_liubowen", "刘伯温", "大明", "za", "pm", [86, 66, 94, 99, 90, 90, 14], "三分天下·神算", "任丞相/军师时：掷骰+2、商税+16%", { diceBonus: 2, trade: 0.16 }, ["千古谋臣", "通晓星象"], ["清高孤傲"], { name: "大明律定鼎", desc: "民心+10、国库银+3500", silver: 3500, popularity: 10 }],
@@ -4284,7 +4307,7 @@ const MINISTERS_V2_RAW = [
   ["m_guozhiyi", "郭子仪", "大唐", "bing", "marshal", [95, 88, 88, 90, 72, 98, 8], "再造大唐", "任大将军/统军时：全军战力+22%、士气+20", { combat: 0.22, morale: 20 }, ["汾阳福将", "忠贯日月"], ["治军偏宽"]],
   ["m_gaoxianzhi", "高仙芝", "大唐", "bing", "zongbing", [92, 90, 72, 86, 70, 80, 22], "远征葱岭", "任总兵/统军时：山地雪地战力+25%", { combat: 0.2, cavPow: 0.15 }, ["西域名将", "万里奇袭"], ["贪恋战利"]],
   ["m_libai", "李白", "大唐", "dao", "li2", [62, 78, 72, 76, 74, 88, 12], "谪仙诗剑", "任礼部尚书时：魅力外交+20%、民心+15%", { popularity: 0.15, trade: 0.12 }, ["诗仙风雅", "豪侠仗义"], ["嗜酒疏狂"]],
-  ["m_sunsimiao", "孙思邈", "大唐", "dao", "taifu", [55, 50, 84, 82, 96, 99, 2], "千金药方[免官常驻]", "免官常驻光环：全军战损-16%、民心稳升", { casualtyCut: 0.16, popularity: 0.08 }, ["药王悬壶", "淡泊名利"], ["不涉军务"], null, 1],
+  ["m_sunsimiao", "孙思邈", "大唐", "dao", "taifu", [55, 50, 84, 82, 96, 99, 2], "千金药方[免官常驻]", "免官常驻：每月皇帝体力+8、健康+4；全军战损-16%、民心稳升", { casualtyCut: 0.16, popularity: 0.08 }, ["药王悬壶", "淡泊名利"], ["不涉军务"], null, 1],
   ["m_yangsu", "杨素", "大隋", "bing", "marshal", [92, 88, 86, 90, 78, 76, 32], "横江灭陈", "任大将军/统军时：水陆战力+20%", { combat: 0.2, navPow: 0.15 }, ["悍将权臣", "多谋善断"], ["骄横难制"]],
   ["m_gaojiong", "高颎", "大隋", "fa", "pm", [86, 74, 96, 92, 76, 94, 14], "开皇之治", "任丞相时：田赋+20%、粮产+18%", { tax: 0.2, grain: 0.18 }, ["开国贤相", "公正廉明"], ["直率遭忌"], { name: "输籍定样", desc: "国库银+4500、粮+4500", silver: 4500, grain: 4500 }],
   ["m_peiju", "裴矩", "大隋", "zong", "li2", [76, 60, 90, 94, 82, 84, 20], "西域图记", "任礼部尚书时：丝路商税+24%", { trade: 0.24 }, ["外交奇才", "纵横西域"], ["见风使舵"]],
@@ -4354,11 +4377,11 @@ const MINISTERS_V2_RAW = [
   ["m_fanli", "范蠡", "春秋", "dao", "hu", [84, 72, 94, 96, 80, 92, 8], "陶朱商圣", "任户部尚书时：商税与海贸+32%", { trade: 0.32 }, ["商圣智谋", "急流勇退"], ["不恋官场"]],
   ["m_suqin", "苏秦", "战国", "zong", "li2", [70, 56, 84, 97, 70, 74, 28], "六国合纵", "任礼部尚书时：外交商税+24%、查案+20%", { trade: 0.24, spySpeed: 0.2 }, ["纵横宗师", "舌战群儒"], ["多变难测"]],
   ["m_zhangyi", "张仪", "战国", "zong", "li2", [72, 58, 86, 98, 70, 70, 30], "连横破敌", "任礼部尚书时：敌士气-18、商税+20%", { enemyMoraleCut: 18, trade: 0.2 }, ["连横奇才", "离间圣手"], ["言而无信"]],
-  ["m_laozi", "老子", "春秋", "dao", "taifu", [50, 45, 92, 98, 88, 99, 0], "道德清静[免官常驻]", "免官常驻光环：军民维护-15%、民心+10%", { upkeepCut: 0.15, popularity: 0.1 }, ["道家始祖", "无为而治"], ["不问征伐"], null, 1],
-  ["m_luban", "鲁班", "春秋", "mo", "gong", [62, 55, 78, 74, 100, 94, 4], "公输天巧[免官常驻]", "免官常驻光环：工匠池+1200、建造减时14%", { craftsmen: 1200, buildRed: 0.14 }, ["百工鼻祖", "攻城巧械"], ["不善治政"], null, 1],
-  ["m_mozi", "墨子", "战国", "mo", "gong", [84, 78, 86, 90, 99, 98, 4], "兼爱非攻·墨守", "任工部尚书时：城防+35%、建造减时24%", { wallBonus: 0.35, buildRed: 0.24 }, ["墨家巨子", "守城机关"], ["反对穷兵"]],
+  ["m_laozi", "老子", "春秋", "dao", "taifu", [50, 45, 92, 98, 88, 99, 0], "道德清静[免官常驻]", "免官常驻：每月皇帝道德+5、体力+6；军民维护-15%、民心+10%", { upkeepCut: 0.15, popularity: 0.1 }, ["道家始祖", "无为而治"], ["不问征伐"], null, 1],
+  ["m_luban", "鲁班", "春秋", "mo", "gong", [62, 55, 78, 74, 100, 94, 4], "木匠鼻祖·匠心流长[免官常驻]", "免官常驻/工部尚书：建造进度+14%、每季返还建造耗银15%、工匠池+1200", { craftsmen: 1200, buildRed: 0.14, buildRefund: 0.15 }, ["百工鼻祖", "攻城巧械"], ["不善治政"], null, 1],
+  ["m_mozi", "墨子", "战国", "mo", "gong", [84, 78, 86, 90, 99, 98, 4], "兼爱非攻·墨守", "任工部尚书时：全国建设耗银-20%、兵器产量+25%、城防+30%", { wallBonus: 0.3, buildRed: 0.2, buildCostCut: 0.2, weaponYield: 0.25 }, ["墨家巨子", "守城机关"], ["反对穷兵"]],
   ["m_hanfeizi", "韩非子", "战国", "fa", "xing", [60, 46, 94, 98, 76, 88, 12], "法术势", "任刑部尚书时：查案+40%、赋税+16%", { spySpeed: 0.4, tax: 0.16 }, ["法家集大成", "洞悉权术"], ["口吃不善辩"]],
-  ["m_kongzi", "孔子", "春秋", "ru", "taifu", [64, 68, 94, 90, 74, 100, 2], "万世师表", "任太傅时：科举+22、民心+18%", { examMoral: 22, popularity: 0.18 }, ["至圣先师", "有教无类"], ["固守周礼"]],
+  ["m_kongzi", "孔子", "春秋", "ru", "taifu", [64, 68, 94, 90, 74, 100, 2], "万世师表", "任太傅/中枢时：每月皇帝文学+5、道德+5、魅力+3；科举+22、民心+18%", { examMoral: 22, popularity: 0.18 }, ["至圣先师", "有教无类"], ["固守周礼"]],
   ["m_wenchong", "闻仲", "大商", "bing", "marshal", [94, 92, 86, 88, 74, 98, 8], "太师北伐", "任大将军/统军时：重步与攻城+22%", { combat: 0.22, siegeBonus: 0.18 }, ["托孤重臣", "刚烈忠贞"], ["严酷难容"]],
   ["m_bigan", "比干", "大商", "ru", "pm", [64, 54, 92, 84, 70, 99, 4], "七窍玲珑", "任丞相时：民心+18%、田赋+14%", { popularity: 0.18, tax: 0.14 }, ["千古忠烈", "仁厚直谏"], ["不善权变"]],
   ["m_jiangziya", "姜子牙", "大周", "bing", "pm", [96, 82, 95, 99, 82, 94, 8], "六韬封神", "任丞相/军师时：掷骰+2、全军战力+16%", { diceBonus: 2, combat: 0.16 }, ["百家宗师", "大器晚成"], ["年高体迈"]],
@@ -4834,7 +4857,7 @@ const DESTINY_TRAITS = [
   { id: "dt_spring", name: "华清知音", romance: true, rarity: "purple", desc: "群芳夜宴银两与体力消耗-20%", mod: {} },
   { id: "dt_poetry", name: "诗酒唱和", romance: true, rarity: "purple", desc: "才艺雅集好感额外+25%，商税+4%", mod: { trade: 0.04 } },
   { id: "dt_harmony", name: "六宫调和", romance: true, rarity: "gold", desc: "每月后宫妒意增长-2，夜宴弹劾惩罚减半", mod: {} },
-  { id: "dt_lantern", name: "夜游灯市", romance: true, rarity: "blue", desc: "微服寻芳概率+50%，夜宴邀请好感门槛-5；每月天命-1", mod: {} },
+  { id: "dt_lantern", name: "夜游灯市", romance: true, rarity: "blue", desc: "微服寻芳概率+50%，夜宴邀请好感门槛-5；每月国运-1", mod: {} },
   { id: "dt_tiankehan", name: "天可汗", rarity: "gold", desc: "精骑冲锋+20%，士气+12", mod: { cavPow: 0.2, morale: 12 } },
   { id: "dt_industrial", name: "工业先驱", rarity: "gold", desc: "工匠池+1500，建造减时20%，作坊+25%", mod: { craftsmen: 1500, buildRed: 0.2, workshop: 0.25 } },
   { id: "dt_ironblood", name: "铁血统帅", rarity: "gold", desc: "全军战力+15%，攻城破口+20%", mod: { combat: 0.15, siegeBonus: 0.2 } },
@@ -4879,12 +4902,12 @@ const POLICY_CARDS = [
   { id: "pc_i_chaojia", name: "抄家助饷", cat: "权谋", type: "instant", rarity: "purple", starter: true, desc: "瞬发：清查贪墨豪强，立得白银+6500、粮+3000", instant: { silver: 6500, grain: 3e3 } },
   { id: "pc_i_jianbi", name: "坚壁清野", cat: "军事", type: "instant", rarity: "blue", desc: "瞬发：全国已占城池守军+600、城墙全满", instant: { fortifyAll: true } },
   { id: "pc_i_huoshao", name: "火烧连营", cat: "军事", type: "instant", rarity: "purple", desc: "瞬发：全军士气+25、立得煤铁+2200", instant: { moraleAll: 25, iron: 2200 } },
-  { id: "pc_i_dashe", name: "大赦天下", cat: "内政", type: "instant", rarity: "white", desc: "瞬发：民心+15、天命+10、全臣忠诚+8", instant: { popularity: 15, mandate: 10, loyalty: 8 } },
+  { id: "pc_i_dashe", name: "大赦天下", cat: "内政", type: "instant", rarity: "white", desc: "瞬发：民心+15、国运+10、全臣忠诚+8", instant: { popularity: 15, mandate: 10, loyalty: 8 } },
   { id: "pc_i_qinwang", name: "募兵勤王", cat: "军事", type: "instant", rarity: "blue", starter: true, desc: "瞬发：立召精壮兵源+15000、军粮+4000", instant: { manpower: 15e3, grain: 4e3 } },
   { id: "pc_i_baochao", name: "宝钞救急", cat: "经济", type: "instant", rarity: "purple", desc: "瞬发：立发内帑白银+8000（民心-4）", instant: { silver: 8e3, popularity: -4 } },
   { id: "pc_i_huangzhuang", name: "清理皇庄", cat: "经济", type: "instant", rarity: "white", desc: "瞬发：收缴皇庄余粮+6000、银+3500", instant: { silver: 3500, grain: 6e3 } },
   { id: "pc_i_junxie", name: "督造红夷炮", cat: "工坊", type: "instant", rarity: "purple", desc: "瞬发：立得煤铁+3500、木材+1500、石料+1500", instant: { iron: 3500, wood: 1500, stone: 1500 } },
-  { id: "pc_i_longqing", name: "隆庆开关", cat: "航海", type: "instant", rarity: "gold", desc: "瞬发：美洲白银入港，立得白银+9500、天命+6", instant: { silver: 9500, mandate: 6 } },
+  { id: "pc_i_longqing", name: "隆庆开关", cat: "航海", type: "instant", rarity: "gold", desc: "瞬发：美洲白银入港，立得白银+9500、国运+6", instant: { silver: 9500, mandate: 6 } },
   { id: "pc_i_mingjun", name: "罪己诏安民", cat: "内政", type: "instant", rarity: "white", desc: "瞬发：民心+18、全臣忠诚+10", instant: { popularity: 18, loyalty: 10 } },
   { id: "pc_i_sishi", name: "密探总动员", cat: "权谋", type: "instant", rarity: "blue", desc: "瞬发：立刻补充2名特质密探并银+2500", instant: { silver: 2500, recruitSpy: true } },
   // === 14 [主动·持续X月] (Strictly 1 use per run, occupies sustained slot!) ===
@@ -7198,7 +7221,7 @@ function runCensusV4(G2) {
   ensureV4State(G2);
   if (G2.ap <= 0) return { ok: false, msg: "本月诏令不足" };
   if (G2.turn - G2.lastCensusTurn < 3) return { ok: false, msg: "户口普查每3个月方可推行一次" };
-  const cost = 5e4;
+  const cost = 8e3;
   if (G2.silver < cost) return { ok: false, msg: "白银不足，户口普查需" + fmtSilver(cost) + "两" };
   G2.ap -= 1;
   G2.silver -= cost;
@@ -7217,7 +7240,7 @@ function runCensusV4(G2) {
   return { ok: true, msg: "户口普查完成（耗银" + fmtSilver(cost) + "两）！全国人口 +" + fmtNum(totalPopAdded) + "，壮丁 +" + fmtNum(mpGain) };
 }
 function getDevelopCityCostV4(st) {
-  return 6e4 + (st.dev || 1) * 3e4;
+  return 5e3 + (st.dev || 1) * 7e3;
 }
 function developCityV4(G2, cityId) {
   ensureV4State(G2);
@@ -8365,7 +8388,21 @@ function computeQuarterlyLedger(G2, meta, monthOverride) {
   const mineWorkshopIncome = Math.round(baseMineSilver * (1 + mods.workshop + mods.ironMod * 0.25));
   const royalIncome = (G2.worldRoyalIncome || 0) * Q_SCALE;
   const totalSilverIn = fieldTax + tradeIncome + saltIncome + mineWorkshopIncome + royalIncome;
-  const ministerSalary = Math.round(G2.ministers.length * 6e3 * (1 - mods.upkeepCut));
+  const centralIds = new Set(Object.values(G2.offices || {}).filter(Boolean));
+  const localIds = /* @__PURE__ */ new Set();
+  for (const st of Object.values(G2.cities || {})) {
+    if (st && st.owner === "player") {
+      if (st.governorId) localIds.add(st.governorId);
+      if (st.commanderId) localIds.add(st.commanderId);
+    }
+  }
+  let rawMinSalary = 0;
+  for (const m of G2.ministers || []) {
+    if (centralIds.has(m.id)) rawMinSalary += 2400;
+    else if (localIds.has(m.id)) rawMinSalary += 1800;
+    else rawMinSalary += 1200;
+  }
+  const ministerSalary = Math.round(rawMinSalary * (1 - mods.upkeepCut));
   const craftsmenWage = Math.round((G2.craftsmen.count || 0) * 1);
   let armyUpkeepRaw = 0;
   let armyGrainRaw = 0;
@@ -8375,11 +8412,11 @@ function computeQuarterlyLedger(G2, meta, monthOverride) {
     armyUpkeepRaw += tr * 7.2 * stationedMult;
     armyGrainRaw += tr * 6.4 * stationedMult;
   }
-  const standingReserveUpkeep = Math.round((G2.military.trainedTroops || 0) * 3.2);
-  const armyUpkeep = Math.round((armyUpkeepRaw + standingReserveUpkeep + garrisonCount * 1.8) * (1 - mods.upkeepCut));
-  const cityMaint = Math.round(playerCityCount * 4500 * (1 - mods.upkeepCut * 0.4));
+  const standingReserveUpkeep = Math.round((G2.military.trainedTroops || 0) * 2.6);
+  const armyUpkeep = Math.round((armyUpkeepRaw + standingReserveUpkeep + garrisonCount * 1.1) * (1 - mods.upkeepCut));
+  const cityMaint = Math.round(playerCityCount * 300 * (1 - mods.upkeepCut * 0.4));
   const haremCost = typeof haremUpkeep === "function" ? haremUpkeep(G2) : 0;
-  const palaceCost = 18e3;
+  const palaceCost = 8e3;
   const armyCorruption = G2.emperorId === "emp_zhuhozhao" ? Math.round(armyUpkeep * 0.1) : 0;
   const totalSilverOut = ministerSalary + craftsmenWage + armyUpkeep + cityMaint + haremCost + palaceCost + armyCorruption;
   const royalGrain = royalIncome ? Math.round(royalIncome * 0.45) : 0;
@@ -8531,7 +8568,7 @@ function adjustCityGarrison(G2, cityId, delta) {
   const st = G2.cities[cityId];
   if (!st || st.owner !== "player") return { ok: false, msg: "非我方城池" };
   if (delta > 0) {
-    const silverCost = Math.round(delta * 55);
+    const silverCost = Math.round(delta * 18);
     if (G2.silver < silverCost || G2.manpower < delta) return { ok: false, msg: `银两或兵源不足（需银${silverCost}/兵${delta}）` };
     G2.silver -= silverCost;
     G2.manpower -= delta;
@@ -8568,8 +8605,8 @@ function startImperialProject(G2, meta, projectId, assignedCraftsmen) {
 }
 function holdImperialExam(G2, meta, tier) {
   ensureV4State(G2);
-  const costs = { regular: 3e4, special: 6e4, recommend: 4e4, martial: 4e4 };
-  const cost = costs[tier] || 3e4;
+  const costs = { regular: 1e4, special: 2e4, recommend: 15e3, martial: 12e3 };
+  const cost = costs[tier] || 1e4;
   if (G2.ap <= 0) return { ok: false, msg: "本月诏令不足" };
   if (G2.silver < cost) return { ok: false, msg: "国库银两不足（需" + fmtSilver(cost) + "两）" };
   G2.ap -= 1;
@@ -8900,7 +8937,7 @@ function finishParadoxBattle(G2, meta, result) {
 function rewardArmyPostBattle(G2) {
   const B = G2.activeBattle;
   if (!B || !B.finished || B.rewarded || G2.silver < 5e4) return { ok: false, msg: "无法犒赏或银两不足（需5.0万两）" };
-  G2.silver -= 5e4;
+  G2.silver -= 15e3;
   B.rewarded = true;
   const army = G2.armies.find((a) => a.id === B.armyId);
   if (army) army.morale = Math.min(130, army.morale + 25);
@@ -9201,7 +9238,7 @@ function recruitNewSpy(G2, free) {
   const owned = new Set(G2.spies.map((s) => s.id));
   const pool = SPIES_DB.filter((s) => !owned.has(s.id));
   if (!pool.length) return { ok: false, msg: "24位传奇密探已尽数归入麾下" };
-  if (!free) G2.silver -= 5e4;
+  if (!free) G2.silver -= 15e3;
   const pick = { ...pool[randInt(0, pool.length - 1)] };
   G2.spies.push(pick);
   return { ok: true, msg: `招募特质密探【${pick.name}】（${SPY_TRAITS[pick.traitId].name}）！` };
@@ -9436,15 +9473,15 @@ function listSaveSlots() {
   });
 }
 const HAREM_RANKS = [
-  { name: "选侍", cap: Infinity, stipend: 3e3, aff: 0, stage: 1, cost: 0 },
-  { name: "答应", cap: Infinity, stipend: 5e3, aff: 45, stage: 1, cost: 2e4 },
-  { name: "常在", cap: Infinity, stipend: 8e3, aff: 50, stage: 1, cost: 3e4 },
-  { name: "贵人", cap: 8, stipend: 12e3, aff: 60, stage: 2, cost: 5e4 },
-  { name: "嫔", cap: 6, stipend: 18e3, aff: 68, stage: 2, cost: 8e4 },
-  { name: "妃", cap: 4, stipend: 26e3, aff: 75, stage: 3, cost: 12e4 },
-  { name: "贵妃", cap: 2, stipend: 36e3, aff: 82, stage: 3, cost: 18e4 },
-  { name: "皇贵妃", cap: 1, stipend: 48e3, aff: 88, stage: 4, cost: 25e4 },
-  { name: "皇后", cap: 1, stipend: 65e3, aff: 60, stage: 3, cost: 3e5 }
+  { name: "选侍", cap: Infinity, stipend: 300, aff: 0, stage: 1, cost: 0 },
+  { name: "答应", cap: Infinity, stipend: 400, aff: 45, stage: 1, cost: 3e3 },
+  { name: "常在", cap: Infinity, stipend: 500, aff: 50, stage: 1, cost: 5e3 },
+  { name: "贵人", cap: 8, stipend: 800, aff: 60, stage: 2, cost: 8e3 },
+  { name: "嫔", cap: 6, stipend: 1200, aff: 68, stage: 2, cost: 12e3 },
+  { name: "妃", cap: 4, stipend: 1800, aff: 75, stage: 3, cost: 2e4 },
+  { name: "贵妃", cap: 2, stipend: 2500, aff: 82, stage: 3, cost: 3e4 },
+  { name: "皇贵妃", cap: 1, stipend: 3e3, aff: 88, stage: 4, cost: 45e3 },
+  { name: "皇后", cap: 1, stipend: 3800, aff: 60, stage: 3, cost: 6e4 }
 ];
 const COLD_RANK = "冷宫罪妃";
 const CONSORT_PERSONALITIES = {
@@ -9470,7 +9507,7 @@ function rankIndex(rank) {
   return HAREM_RANKS.findIndex((r) => r.name === rank);
 }
 function rankInfo(rank) {
-  return HAREM_RANKS[rankIndex(rank)] || { name: COLD_RANK, cap: Infinity, stipend: 2e3, aff: 0, stage: 1, cost: 0 };
+  return HAREM_RANKS[rankIndex(rank)] || { name: COLD_RANK, cap: Infinity, stipend: 100, aff: 0, stage: 1, cost: 0 };
 }
 function rankCount(G2, rank) {
   return (G2.harem || []).filter((c) => c.rank === rank).length;
@@ -9657,7 +9694,7 @@ function crownEmpress(G2, id) {
   if (c.affection < 60) missing.push("好感需60（当前" + c.affection + "）");
   if (G2.silver < 3e5) missing.push("册后大典需白银30.0万两");
   if (missing.length) return { ok: false, msg: "无法册立中宫：" + missing.join("；") };
-  G2.silver -= 3e5;
+  G2.silver -= 6e4;
   c.rank = "皇后";
   c.affection = clamp(c.affection + 6, 0, 100);
   let msg = "【册立中宫】" + c.name + "凤冠霞帔，受册为皇后，耗银3000。";
@@ -9811,7 +9848,7 @@ function advanceConsortCourtship(G2, meta, id, mode) {
     if (block) return { ok: false, refused: true, msg: block };
   }
   if (G2.ap <= 0) return { ok: false, msg: "本月诏令不足" };
-  const cost = mode === "gift" ? 3e4 : mode === "spring" ? 4e4 : 0;
+  const cost = mode === "gift" ? 5e3 : mode === "spring" ? 1e4 : 0;
   if (G2.silver < cost) return { ok: false, msg: "银两不足（需" + fmtSilver(cost) + "两）" };
   if (mode === "spring" && G2.emperorStamina < 10) return { ok: false, msg: "帝王体力不足，请先休养" };
   G2.silver -= cost;
@@ -10569,7 +10606,7 @@ function renderCourtOffices() {
               <div class="row-wrap">
                 <select id="office-sel-${off.id}" style="flex:1;min-width:160px;">
                   <option value="">— 虚位以待 —</option>
-                  ${G.ministers.map((m) => `<option value="${m.id}" ${curId === m.id ? "selected" : ""}>${esc(m.name)}（主${m[off.stat]}｜宜:${m.office === off.id ? "★本职" : m.office}）</option>`).join("")}
+                  ${G.ministers.map((m) => `<option value="${m.id}" ${curId === m.id ? "selected" : ""}>${esc(m.name)}（主${m[off.stat]}｜宜：${m.office === off.id ? "★本职" : typeof officeLabelCNV66 === "function" ? officeLabelCNV66(m.office) : m.office}）</option>`).join("")}
                 </select>
                 <button class="btn btn-sm btn-gold" data-action="appoint-office" data-office="${off.id}">任命</button>
               </div>
@@ -10685,9 +10722,9 @@ function renderCourtMinisters() {
     <div class="card">
       <div class="card-header"><div class="card-title">🎓 科举与武举取士（本朝随机举子为主 · 史实名臣率 ${getFamousMinisterRateV4(G, META, "regular")}%）</div><span class="badge">在朝 ${G.ministers.length} 员</span></div>
       <div class="grid-3">
-        <button class="btn btn-sm btn-gold" data-action="hold-exam" data-tier="regular">科举正考<br/>(3.0万银)</button>
-        <button class="btn btn-sm btn-cinnabar" data-action="hold-exam" data-tier="special">天子恩科<br/>(6.0万银)</button>
-        <button class="btn btn-sm btn-sapphire" data-action="hold-exam" data-tier="martial">武举选将<br/>(4.0万银)</button>
+        <button class="btn btn-sm btn-gold" data-action="hold-exam" data-tier="regular">科举正考<br/>(1.0万银)</button>
+        <button class="btn btn-sm btn-cinnabar" data-action="hold-exam" data-tier="special">天子恩科<br/>(2.0万银)</button>
+        <button class="btn btn-sm btn-sapphire" data-action="hold-exam" data-tier="martial">武举选将<br/>(1.2万银)</button>
       </div>
     </div>
 
@@ -16213,7 +16250,7 @@ function renderCourtLedgerV45() {
   const targetCityId = UI.devCityId && G.cities[UI.devCityId] && G.cities[UI.devCityId].owner === "player" ? UI.devCityId : G.capitalId;
   const targetCity = CITIES_BASE.find((c) => c.id === targetCityId) || ownedCities[0];
   const targetState = targetCity ? G.cities[targetCity.id] : null;
-  const devCost = targetState ? getDevelopCityCostV4(targetState) : 9e4;
+  const devCost = targetState ? getDevelopCityCostV4(targetState) : 12e3;
   const sNet = L.netSilver;
   const gNet = L.netGrain;
   const peaceCost = inv ? Math.min(35e4, Math.max(15e4, Math.round(inv.troops * 12))) : 15e4;
@@ -16256,7 +16293,7 @@ function renderCourtLedgerV45() {
         </div>
         <div class="v35-note" style="margin:0 0 6px;">${esc(taxCfg.desc)} ｜ 民心≥70每月自然+1，＜40自然-1</div>
         <div class="row-wrap" style="gap:6px;margin-bottom:8px;">
-          <button class="btn btn-sm btn-jade" style="flex:1;" data-action="run-census-v4">📋 户口普查 (5.0万银)</button>
+          <button class="btn btn-sm btn-jade" style="flex:1;" data-action="run-census-v4">📋 户口普查 (0.8万银)</button>
         </div>
         ${targetCity && targetState ? `
           <div class="row-wrap" style="gap:5px;align-items:center;">
@@ -16282,7 +16319,7 @@ function renderCourtLedgerV45() {
           </span>
         </div>
         <div class="v35-note" style="margin:0 0 6px;">
-          ${L.embezzlementLoss ? '<span style="color:#ff8f80;">⚠ 地方贪官私吞 -' + fmtSilver(L.embezzlementLoss) + " 两（可去东厂查办）</span>" : "非结算月不发季税 ｜ 领城 " + L.playerCityCount + " · 民心 " + G.popularity + " · 天命 " + G.mandate}
+          ${L.embezzlementLoss ? '<span style="color:#ff8f80;">⚠ 地方贪官私吞 -' + fmtSilver(L.embezzlementLoss) + " 两（可去东厂查办）</span>" : "非结算月不发季税 ｜ 领城 " + L.playerCityCount + " · 民心 " + G.popularity + " · 国运 " + G.mandate}
         </div>
         <details class="ledger-details-v45" open>
           <summary><span>本季收支明细（入 ${fmtSilver(L.silverIn.total)} / 出 ${fmtSilver(L.silverOut.total)}）</span><span>▾</span></summary>
@@ -16295,7 +16332,8 @@ function renderCourtLedgerV45() {
             <div class="ledger-row"><span>季度百官俸禄（${G.ministers.length}员）</span><span class="neg">-${fmtSilver(L.silverOut.ministerSalary)}</span></div>
             <div class="ledger-row"><span>季度工匠薪饷（${fmtNum(G.craftsmen.count)}人）</span><span class="neg">-${fmtSilver(L.silverOut.craftsmenWage)}</span></div>
             <div class="ledger-row"><span>季度军饷开支</span><span class="neg">-${fmtSilver(L.silverOut.armyUpkeep)}</span></div>
-            <div class="ledger-row"><span>城防内廷与后宫俸禄</span><span class="neg">-${fmtSilver((L.silverOut.cityMaint || 0) + (L.silverOut.palaceCost || 0) + (L.silverOut.haremCost || 0))}</span></div>
+            <div class="ledger-row"><span>后宫位份俸禄（${(G.harem || []).filter((c) => c.rank !== COLD_RANK).length}人）</span><span class="neg">-${fmtSilver(L.silverOut.haremCost || 0)}</span></div>
+            <div class="ledger-row"><span>内廷与城防修缮</span><span class="neg">-${fmtSilver((L.silverOut.palaceCost || 0) + (L.silverOut.cityMaint || 0))}</span></div>
             <div class="ledger-row"><span>季度粮草（入${fmtGrain(L.grainIn)} / 耗${fmtGrain(L.grainOut)}）</span><span class="${gNet >= 0 ? "pos" : "neg"}">${gNet >= 0 ? "+" : ""}${fmtGrain(gNet)}</span></div>
           </div>
         </details>
@@ -16510,9 +16548,10 @@ function renderCourtOfficesV45() {
         <div class="card-title">📜 礼部科举与武举取士</div>
         <span class="badge gold">名臣率随文学/书院提升</span>
       </div>
-      <div class="grid-2" style="gap:6px;">
-        <button class="btn btn-sm btn-gold" data-action="imperial-exam" data-mode="regular">📖 开科取士（3.0万银 · -1令）</button>
-        <button class="btn btn-sm btn-cinnabar" data-action="imperial-exam" data-mode="martial">⚔️ 开武举选将（4.0万银 · -1令）</button>
+      <div class="grid-3" style="gap:6px;">
+        <button class="btn btn-sm btn-gold" data-action="imperial-exam" data-mode="regular">📖 科举正考<br/>(1.0万银 · 6人)</button>
+        <button class="btn btn-sm btn-cinnabar" data-action="imperial-exam" data-mode="special">👑 天子恩科<br/>(2.0万银 · 8人)</button>
+        <button class="btn btn-sm btn-sapphire" data-action="imperial-exam" data-mode="martial">⚔️ 武举选将<br/>(1.2万银 · 6人)</button>
       </div>
     </div>
   `;
@@ -18576,11 +18615,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "libu-gift") {
-    if (G.silver < 3e4) {
-      showToast("银两不足（需3.0万两）");
+    if (G.silver < 8e3) {
+      showToast("银两不足（需0.8万两）");
       return;
     }
-    G.silver -= 3e4;
+    G.silver -= 8e3;
     const rel = G.libu.relations[id] || (G.libu.relations[id] = { score: 48 });
     rel.score = clamp(rel.score + 18, 0, 100);
     G.mandate = clamp(G.mandate + 1, 0, 100);
@@ -18629,11 +18668,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "libu-marry") {
-    if (G.silver < 5e4) {
-      showToast("银两不足（需5.0万两）");
+    if (G.silver < 15e3) {
+      showToast("银两不足（需1.5万两）");
       return;
     }
-    G.silver -= 5e4;
+    G.silver -= 15e3;
     const rel = G.libu.relations[id] || (G.libu.relations[id] = { score: 48 });
     rel.score = clamp(rel.score + 30, 0, 100);
     if (!G.truces) G.truces = {};
@@ -18652,15 +18691,15 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "xingbu-amnesty") {
-    if (G.silver < 5e4) {
-      showToast("银两不足（需5.0万两）");
+    if (G.silver < 15e3) {
+      showToast("银两不足（需1.5万两）");
       return;
     }
     if (G.xingbu.lastAmnestyYear === G.reignYear) {
       showToast("今年已行大赦天下");
       return;
     }
-    G.silver -= 5e4;
+    G.silver -= 15e3;
     G.xingbu.lastAmnestyYear = G.reignYear;
     G.popularity = clamp(G.popularity + 6, 0, 100);
     G.tyranny = clamp((G.tyranny || 0) - 5, 0, 100);
@@ -18670,11 +18709,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "xingbu-sweep") {
-    if (G.silver < 4e4) {
-      showToast("银两不足（需4.0万两）");
+    if (G.silver < 12e3) {
+      showToast("银两不足（需1.2万两）");
       return;
     }
-    G.silver -= 4e4;
+    G.silver -= 12e3;
     G.xingbu.security = clamp(G.xingbu.security + 10, 0, 100);
     for (const c of CITIES_BASE) {
       if (G.cities[c.id].owner === "player") G.cities[c.id].order = clamp(G.cities[c.id].order + 6, 0, 100);
@@ -18970,11 +19009,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "cap-yipin-scholar") {
-    if (G.silver < 4e4) {
-      showToast("银两不足（需4.0万两）");
+    if (G.silver < 12e3) {
+      showToast("银两不足（需1.2万两）");
       return;
     }
-    G.silver -= 4e4;
+    G.silver -= 12e3;
     const m = generateOrdinaryMinisterV4(G, Math.random() < 0.5 ? "civil" : "war", { rarity: "blue" });
     G.ministers.push(m);
     G.capitalLog.unshift(`一品楼偶遇民间贤士【${m.name}】，已礼聘入朝！`);
@@ -18983,11 +19022,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "cap-bao-intel") {
-    if (G.silver < 3e4) {
-      showToast("银两不足（需3.0万两）");
+    if (G.silver < 8e3) {
+      showToast("银两不足（需0.8万两）");
       return;
     }
-    G.silver -= 3e4;
+    G.silver -= 8e3;
     const ec = CITIES_BASE.find((c) => G.cities[c.id].owner !== "player");
     if (ec) {
       G.cities[ec.id].spyDebuff = { turns: 6, combatCut: 0.15 };
@@ -19015,11 +19054,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "cap-bao-beauty") {
-    if (G.silver < 5e4) {
-      showToast("银两不足（需5.0万两）");
+    if (G.silver < 15e3) {
+      showToast("银两不足（需1.5万两）");
       return;
     }
-    G.silver -= 5e4;
+    G.silver -= 15e3;
     const sg = makeShowgirlV49(G, null);
     sg.charm = Math.max(85, sg.charm);
     G.showgirls.unshift(sg);
@@ -19131,11 +19170,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (act === "chuxiu-recruit") {
-    if (G.silver < 4e4) {
-      showToast("银两不足（需4.0万两）");
+    if (G.silver < 12e3) {
+      showToast("银两不足（需1.2万两）");
       return;
     }
-    G.silver -= 4e4;
+    G.silver -= 12e3;
     const n = refillShowgirlsV49(G, 3);
     showToast(`礼部采选已补充 ${n} 位成年秀女入储秀阁！`);
     render();
@@ -19609,7 +19648,7 @@ const TRAINING_CARDS = MINISTER_PACK_CARDS;
 const CONSORT_CARDS = CONSORT_PACK_CARDS;
 const POLICY_TUPLES_V51 = [
   ["pc_v51_tianfa", "天发杀机", "gold", "权谋", "cooldown", 18, 0, 24, "冷却24月：天发杀机，全军士气+16、敌势受挫", { instant: { moraleAll: 16, mandate: 4 } }],
-  ["pc_v51_fengshen", "封神榜", "gold", "朝政", "permanent", 28, 0, 0, "永久：六维上限突破至1500，天命+8", { instant: { statCap: 1500, mandate: 8 } }],
+  ["pc_v51_fengshen", "封神榜", "gold", "朝政", "permanent", 28, 0, 0, "永久：六维上限突破至1500，国运+8", { instant: { statCap: 1500, mandate: 8 } }],
   ["pc_v51_huiyan", "慧眼识珠", "purple", "科举", "cooldown", 8, 0, 18, "冷却18月：慧眼识珠，礼聘一名贤才", { instant: { recruitMinister: true } }],
   ["pc_v51_yangying", "养鹰飏去", "orange", "权谋", "cooldown", 12, 0, 24, "冷却24月：养鹰飏去，密探效率提升并得银", { instant: { silver: 8e4 }, mod: { spySpeed: 0.12 } }],
   ["pc_v51_qianbian", "千变神机", "gold", "格物", "permanent", 30, 0, 0, "永久：六维上限突破至1500，营建减时12%", { mod: { buildRed: 0.12 }, instant: { statCap: 1500 } }],
@@ -19630,7 +19669,7 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_kaihai", "开海通商", "purple", "经济", "permanent", 12, 0, 0, "永久：开海通商，商税+11%", { mod: { trade: 0.11 } }],
   ["pc_v51_zhenghe", "郑和下西洋", "gold", "经济", "sustained", 18, 18, 0, "持续18月：郑和下西洋，商税+12%、水军+8%", { mod: { trade: 0.12, navPow: 0.08 } }],
   ["pc_v51_gaitu", "改土归流", "purple", "朝政", "permanent", 12, 0, 0, "永久：改土归流，叛乱抑制+16%、田赋+5%", { mod: { rebelCut: 0.16, tax: 0.05 } }],
-  ["pc_v51_qiandu", "迁都", "orange", "朝政", "permanent", 20, 0, 0, "永久：迁都定鼎，天命+6、城防+8%", { mod: { wallBonus: 0.08 }, instant: { mandate: 6 } }],
+  ["pc_v51_qiandu", "迁都", "orange", "朝政", "permanent", 20, 0, 0, "永久：迁都定鼎，国运+6、城防+8%", { mod: { wallBonus: 0.08 }, instant: { mandate: 6 } }],
   ["pc_v51_sansheng", "三省六部", "gold", "朝政", "permanent", 15, 0, 0, "永久：三省六部，诏令上限相关政务更顺，田赋+5%", { mod: { tax: 0.05, apBonus: 1 } }],
   ["pc_v51_junjichu", "军机处", "gold", "朝政", "permanent", 18, 0, 0, "永久：军机处，诏令+1", { mod: { apBonus: 1 } }],
   ["pc_v51_chaju", "察举制", "blue", "科举", "permanent", 6, 0, 0, "永久：察举制，科举+6", { mod: { examMoral: 6 } }],
@@ -19703,9 +19742,9 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_cz15", "密折·续", "orange", "朝政", "permanent", 10, 0, 0, "永久：密折续行，密探+16%", { mod: { spySpeed: 0.16 } }],
   ["pc_v51_cz16", "议政王大臣", "blue", "朝政", "permanent", 7, 0, 0, "永久：议政，忠诚+3", { instant: { loyalty: 3 } }],
   ["pc_v51_cz17", "南书房", "blue", "朝政", "permanent", 7, 0, 0, "永久：南书房，科举+4", { mod: { examMoral: 4 } }],
-  ["pc_v51_cz18", "避暑听政", "white", "朝政", "cooldown", 4, 0, 12, "冷却12月：听政，天命+4", { instant: { mandate: 4 } }],
+  ["pc_v51_cz18", "避暑听政", "white", "朝政", "cooldown", 4, 0, 12, "冷却12月：听政，国运+4", { instant: { mandate: 4 } }],
   ["pc_v51_cz19", "求直言", "white", "朝政", "cooldown", 3, 0, 12, "冷却12月：求直言，民心+5", { instant: { popularity: 5 } }],
-  ["pc_v51_cz20", "罪己诏", "blue", "朝政", "cooldown", 4, 0, 18, "冷却18月：罪己诏，民心+8、天命+4", { instant: { popularity: 8, mandate: 4 } }],
+  ["pc_v51_cz20", "罪己诏", "blue", "朝政", "cooldown", 4, 0, 18, "冷却18月：罪己诏，民心+8、国运+4", { instant: { popularity: 8, mandate: 4 } }],
   ["pc_v51_kj01", "太学", "blue", "科举", "permanent", 6, 0, 0, "永久：兴太学，科举+6", { mod: { examMoral: 6 } }],
   ["pc_v51_kj02", "国子监", "blue", "科举", "permanent", 7, 0, 0, "永久：国子监，科举+6", { mod: { examMoral: 6 } }],
   ["pc_v51_kj03", "书院讲学", "white", "科举", "sustained", 4, 12, 0, "持续12月：书院讲学，科举+4", { mod: { examMoral: 4 } }],
@@ -19759,7 +19798,7 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_qm15", "假道伐虢", "blue", "权谋", "cooldown", 6, 0, 18, "冷却18月：假道伐虢，士气+6", { instant: { moraleAll: 6 } }],
   ["pc_v51_qm16", "偷梁换柱", "blue", "权谋", "cooldown", 5, 0, 15, "冷却15月：偷梁换柱，密探+", { instant: { silver: 5e4 } }],
   ["pc_v51_qm17", "指桑骂槐", "white", "权谋", "cooldown", 3, 0, 10, "冷却10月：指桑骂槐，忠诚+3", { instant: { loyalty: 3 } }],
-  ["pc_v51_qm18", "假痴不癫", "white", "权谋", "cooldown", 3, 0, 12, "冷却12月：假痴不癫，天命+3", { instant: { mandate: 3 } }],
+  ["pc_v51_qm18", "假痴不癫", "white", "权谋", "cooldown", 3, 0, 12, "冷却12月：假痴不癫，国运+3", { instant: { mandate: 3 } }],
   ["pc_v51_qm19", "上屋抽梯", "blue", "权谋", "cooldown", 5, 0, 15, "冷却15月：上屋抽梯，士气+6", { instant: { moraleAll: 6 } }],
   ["pc_v51_qm20", "树上开花", "white", "权谋", "cooldown", 4, 0, 12, "冷却12月：树上开花，民心+3", { instant: { popularity: 3 } }],
   ["pc_v51_qm21", "反客为主", "purple", "权谋", "cooldown", 7, 0, 18, "冷却18月：反客为主，士气+8", { instant: { moraleAll: 8 } }],
@@ -19768,7 +19807,7 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_qm24", "东厂档房", "orange", "权谋", "permanent", 10, 0, 0, "永久：东厂档房，密探效率+18%", { mod: { spySpeed: 0.18, spyLoot: 0.1 } }],
   ["pc_v51_hg01", "后宫规制", "blue", "后宫", "permanent", 6, 0, 0, "永久：后宫规制，和睦加成", { mod: { charmBonus: 0.1 }, instant: { haremAffection: 3 } }],
   ["pc_v51_hg02", "选秀大典", "purple", "后宫", "cooldown", 8, 0, 24, "冷却24月：选秀，迎一位成年佳人自愿入宫", { instant: { draftConsort: true } }],
-  ["pc_v51_hg03", "册后礼仪", "purple", "后宫", "cooldown", 7, 0, 24, "冷却24月：册后礼仪，后宫好感+5、天命+3", { instant: { haremAffection: 5, mandate: 3 } }],
+  ["pc_v51_hg03", "册后礼仪", "purple", "后宫", "cooldown", 7, 0, 24, "冷却24月：册后礼仪，后宫好感+5、国运+3", { instant: { haremAffection: 5, mandate: 3 } }],
   ["pc_v51_hg04", "椒房赏赐", "white", "后宫", "cooldown", 4, 0, 12, "冷却12月：赏赐，后宫好感+6", { instant: { haremAffection: 6 } }],
   ["pc_v51_hg05", "太后慈谕", "blue", "后宫", "cooldown", 5, 0, 18, "冷却18月：慈谕，后宫好感+4、民心+2", { instant: { haremAffection: 4, popularity: 2 } }],
   ["pc_v51_hg06", "宫规十二条", "blue", "后宫", "permanent", 6, 0, 0, "永久：宫规，后宫和睦", { mod: { charmBonus: 0.08 } }],
@@ -19776,23 +19815,23 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_hg08", "宴请命妇", "white", "后宫", "cooldown", 3, 0, 12, "冷却12月：宴请，后宫好感+4", { instant: { haremAffection: 4 } }],
   ["pc_v51_hg09", "凤冠霞帔", "orange", "后宫", "sustained", 8, 12, 0, "持续12月：凤冠霞帔，魅力与商税", { mod: { charmBonus: 0.15, trade: 0.04 } }],
   ["pc_v51_hg10", "螽斯衍庆", "purple", "后宫", "cooldown", 6, 0, 18, "冷却18月：螽斯，后宫好感+5、快乐+4", { instant: { haremAffection: 5, happiness: 4 } }],
-  ["pc_v51_ex01", "封禅泰山", "gold", "朝政", "cooldown", 20, 0, 36, "冷却36月：封禅，天命+12、皇威+40", { instant: { mandate: 12, prestige: 40 } }],
+  ["pc_v51_ex01", "封禅泰山", "gold", "朝政", "cooldown", 20, 0, 36, "冷却36月：封禅，国运+12、皇威+40", { instant: { mandate: 12, prestige: 40 } }],
   ["pc_v51_ex02", "明堂朝会", "purple", "朝政", "cooldown", 8, 0, 18, "冷却18月：明堂朝会，皇威+25", { instant: { prestige: 25 } }],
   ["pc_v51_ex03", "大酺", "white", "朝政", "cooldown", 4, 0, 12, "冷却12月：大酺，民心+6、快乐+5", { instant: { popularity: 6, happiness: 5 } }],
   ["pc_v51_ex04", "赐酺天下", "blue", "朝政", "cooldown", 5, 0, 15, "冷却15月：赐酺，民心+7", { instant: { popularity: 7, happiness: 4 } }],
   ["pc_v51_ex05", "养老礼", "white", "朝政", "cooldown", 3, 0, 12, "冷却12月：养老礼，民心+4", { instant: { popularity: 4 } }],
   ["pc_v51_ex06", "乡饮酒礼", "white", "科举", "cooldown", 3, 0, 12, "冷却12月：乡饮酒礼，科举教化", { instant: { mandate: 3 } }],
-  ["pc_v51_ex07", "释奠孔子", "blue", "科举", "cooldown", 5, 0, 18, "冷却18月：释奠，科举+临时、天命+4", { instant: { mandate: 4 } }],
+  ["pc_v51_ex07", "释奠孔子", "blue", "科举", "cooldown", 5, 0, 18, "冷却18月：释奠，科举+临时、国运+4", { instant: { mandate: 4 } }],
   ["pc_v51_ex08", "临雍讲学", "purple", "科举", "cooldown", 7, 0, 18, "冷却18月：临雍讲学，礼聘贤才", { instant: { recruitMinister: true } }],
   ["pc_v51_ex09", "巡狩四方", "orange", "朝政", "cooldown", 10, 0, 24, "冷却24月：巡狩，民心+6、皇威+20", { instant: { popularity: 6, prestige: 20 } }],
   ["pc_v51_ex10", "泰山刻石", "blue", "朝政", "permanent", 8, 0, 0, "永久：刻石纪功，皇威底蕴", { instant: { prestige: 15 }, mod: { rebelCut: 0.05 } }],
   ["pc_v51_ex11", "正朔颁历", "blue", "朝政", "permanent", 6, 0, 0, "永久：颁历，天命底蕴", { instant: { mandate: 4 } }],
-  ["pc_v51_ex12", "改正朔", "purple", "朝政", "permanent", 9, 0, 0, "永久：改正朔，天命+5", { instant: { mandate: 5 } }],
+  ["pc_v51_ex12", "改正朔", "purple", "朝政", "permanent", 9, 0, 0, "永久：改正朔，国运+5", { instant: { mandate: 5 } }],
   ["pc_v51_ex13", "易服色", "white", "朝政", "permanent", 4, 0, 0, "永久：易服色，皇威+8", { instant: { prestige: 8 } }],
   ["pc_v51_ex14", "定都邑", "blue", "朝政", "permanent", 8, 0, 0, "永久：定都邑，城防+6%", { mod: { wallBonus: 0.06 } }],
-  ["pc_v51_ex15", "修宗庙", "blue", "朝政", "permanent", 7, 0, 0, "永久：修宗庙，天命+4", { instant: { mandate: 4 } }],
+  ["pc_v51_ex15", "修宗庙", "blue", "朝政", "permanent", 7, 0, 0, "永久：修宗庙，国运+4", { instant: { mandate: 4 } }],
   ["pc_v51_ex16", "立明堂", "purple", "朝政", "permanent", 10, 0, 0, "永久：立明堂，皇威+12", { instant: { prestige: 12 } }],
-  ["pc_v51_ex17", "朝献太庙", "white", "朝政", "cooldown", 3, 0, 12, "冷却12月：朝献，天命+3", { instant: { mandate: 3 } }],
+  ["pc_v51_ex17", "朝献太庙", "white", "朝政", "cooldown", 3, 0, 12, "冷却12月：朝献，国运+3", { instant: { mandate: 3 } }],
   ["pc_v51_ex18", "籍田礼", "blue", "农桑", "cooldown", 4, 0, 12, "冷却12月：籍田，粮+15万石、民心+3", { instant: { grain: 15e4, popularity: 3 } }],
   ["pc_v51_ex19", "亲蚕礼", "white", "农桑", "cooldown", 3, 0, 12, "冷却12月：亲蚕，商税小惠", { instant: { silver: 4e4 } }],
   ["pc_v51_ex20", "大阅", "purple", "军事", "cooldown", 8, 0, 18, "冷却18月：大阅，士气+14", { instant: { moraleAll: 14, prestige: 10 } }],
@@ -19820,7 +19859,7 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_ex42", "地丁合一", "orange", "经济", "permanent", 13, 0, 0, "永久：地丁合一，田赋+9%", { mod: { tax: 0.09 } }],
   ["pc_v51_ex43", "耗羡归公", "purple", "经济", "permanent", 9, 0, 0, "永久：耗羡归公，田赋+6%", { mod: { tax: 0.06 } }],
   ["pc_v51_ex44", "养廉定制", "blue", "朝政", "permanent", 7, 0, 0, "永久：养廉定制，忠诚+3", { instant: { loyalty: 3 } }],
-  ["pc_v51_ex45", "密建皇储", "gold", "朝政", "permanent", 16, 0, 0, "永久：密建皇储，叛乱抑制+10%、天命+5", { mod: { rebelCut: 0.1 }, instant: { mandate: 5 } }],
+  ["pc_v51_ex45", "密建皇储", "gold", "朝政", "permanent", 16, 0, 0, "永久：密建皇储，叛乱抑制+10%、国运+5", { mod: { rebelCut: 0.1 }, instant: { mandate: 5 } }],
   ["pc_v51_ex46", "遗诏辅政", "blue", "朝政", "permanent", 6, 0, 0, "永久：辅政安排，忠诚+4", { instant: { loyalty: 4 } }],
   ["pc_v51_ex47", "顾命大臣", "purple", "朝政", "permanent", 8, 0, 0, "永久：顾命，忠诚+5", { instant: { loyalty: 5 } }],
   ["pc_v51_ex48", "宗室玉牒", "white", "朝政", "permanent", 4, 0, 0, "永久：玉牒，宗室安定", { mod: { rebelCut: 0.04 } }],
@@ -19836,9 +19875,9 @@ const POLICY_TUPLES_V51 = [
   ["pc_v51_ex58", "度田", "blue", "经济", "cooldown", 5, 0, 18, "冷却18月：度田，得银8万两", { instant: { silver: 8e4 } }],
   ["pc_v51_ex59", "云台纪功", "blue", "军事", "permanent", 6, 0, 0, "永久：云台纪功，士气底蕴", { mod: { morale: 6 } }],
   ["pc_v51_ex60", "贞观政要", "gold", "朝政", "permanent", 15, 0, 0, "永久：贞观政要，民心向善、科举+5", { mod: { popularity: 0.05, examMoral: 5 } }],
-  ["pc_v51_ex61", "帝范", "purple", "朝政", "permanent", 8, 0, 0, "永久：帝范，天命+4", { instant: { mandate: 4 } }],
+  ["pc_v51_ex61", "帝范", "purple", "朝政", "permanent", 8, 0, 0, "永久：帝范，国运+4", { instant: { mandate: 4 } }],
   ["pc_v51_ex62", "诫子书风", "white", "朝政", "permanent", 3, 0, 0, "永久：诫勉，忠诚+2", { instant: { loyalty: 2 } }],
-  ["pc_v51_ex63", "开元礼", "purple", "朝政", "permanent", 9, 0, 0, "永久：开元礼，天命+5", { instant: { mandate: 5 } }],
+  ["pc_v51_ex63", "开元礼", "purple", "朝政", "permanent", 9, 0, 0, "永久：开元礼，国运+5", { instant: { mandate: 5 } }],
   ["pc_v51_ex64", "唐律疏议", "gold", "朝政", "permanent", 14, 0, 0, "永久：唐律疏议，叛乱抑制+12%", { mod: { rebelCut: 0.12 } }],
   ["pc_v51_ex65", "宋刑统", "purple", "朝政", "permanent", 10, 0, 0, "永久：宋刑统，叛乱抑制+10%", { mod: { rebelCut: 0.1 } }],
   ["pc_v51_ex66", "大明律", "purple", "朝政", "permanent", 10, 0, 0, "永久：大明律，叛乱抑制+10%", { mod: { rebelCut: 0.1 } }],
@@ -29103,12 +29142,12 @@ function wonderV59(id) {
   return WONDERS_V59.find((w) => w.id === id) || null;
 }
 const CITY_FACILITIES_V59 = [
-  { id: "city_wall", name: "砖石城垣箭楼", icon: "🏯", silver: 6e4, wood: 120, stone: 260, desc: "每级本城城防 +15、守城战敌损 +12%" },
-  { id: "city_market", name: "坊市商街", icon: "🏮", silver: 5e4, wood: 160, stone: 80, desc: "每级本城季度商税 +18%，触发行商奇遇率上升" },
-  { id: "city_granary", name: "州府常平仓", icon: "🌾", silver: 45e3, wood: 180, stone: 90, desc: "每级本城季粮产 +20%，围城抗断粮" },
-  { id: "city_academy", name: "州郡学宫", icon: "🎓", silver: 55e3, wood: 200, stone: 80, desc: "每级本城民心每月 +1、科举举子属性 +3" },
-  { id: "city_barracks", name: "地方卫所军营", icon: "🥁", silver: 65e3, wood: 180, stone: 140, desc: "每级本城征兵上限 +25%、驻军伤兵回复 +15%" },
-  { id: "city_dock", name: "漕运水师码头", icon: "⚓", silver: 7e4, wood: 260, stone: 100, desc: "每级本城商税 +15% 并加成水师造船 / 补给；沿江沿海城池额外 +15%" }
+  { id: "city_wall", name: "砖石城垣箭楼", icon: "🏯", silver: 16e3, wood: 50, stone: 90, desc: "每级本城城防 +15、守城战敌损 +12%" },
+  { id: "city_market", name: "坊市商街", icon: "🏮", silver: 14e3, wood: 60, stone: 35, desc: "每级本城季度商税 +18%，触发行商奇遇率上升" },
+  { id: "city_granary", name: "州府常平仓", icon: "🌾", silver: 12e3, wood: 65, stone: 35, desc: "每级本城季粮产 +20%，围城抗断粮" },
+  { id: "city_academy", name: "州郡学宫", icon: "🎓", silver: 15e3, wood: 70, stone: 35, desc: "每级本城民心每月 +1、科举举子属性 +3" },
+  { id: "city_barracks", name: "地方卫所军营", icon: "🥁", silver: 16e3, wood: 65, stone: 55, desc: "每级本城征兵上限 +25%、驻军伤兵回复 +15%" },
+  { id: "city_dock", name: "漕运水师码头", icon: "⚓", silver: 18e3, wood: 85, stone: 45, desc: "每级本城商税 +15% 并加成水师造船 / 补给；沿江沿海城池额外 +15%" }
 ];
 function facilityV59(id) {
   return CITY_FACILITIES_V59.find((f) => f.id === id) || null;
@@ -30993,7 +31032,7 @@ renderTopBar = function() {
   try {
     if (G && !G.gameOver && typeof html === "string") {
       ensureV59(G);
-      const btn = '<button class="tb50-incognito v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势">🎲 天命</button>';
+      const btn = '<button class="tb50-incognito v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势">🎲 大势</button>';
       const k = html.indexOf('class="tb50-next"');
       if (k >= 0) {
         const bs = html.lastIndexOf("<button", k);
@@ -31001,7 +31040,7 @@ renderTopBar = function() {
       } else if (html.indexOf('class="dc2-phase-btn"') >= 0) {
         const k2 = html.indexOf('class="dc2-phase-btn"');
         const bs2 = html.lastIndexOf("<button", k2);
-        html = html.slice(0, bs2) + '<button class="dc2-sq-btn sm v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势"><span>🎲</span><small>天命</small></button>' + html.slice(bs2);
+        html = html.slice(0, bs2) + '<button class="dc2-sq-btn sm v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势"><span>🎲</span><small>大势</small></button>' + html.slice(bs2);
       } else html += btn;
     }
   } catch (e) {
@@ -31037,7 +31076,7 @@ renderPalaceHomeV45 = function() {
       const k2 = html.indexOf('class="dc2-phase-btn"');
       if (k2 >= 0) {
         const bs2 = html.lastIndexOf("<button", k2);
-        html = html.slice(0, bs2) + '<button class="dc2-sq-btn sm v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势"><span>🎲</span><small>天命</small></button>' + html.slice(bs2);
+        html = html.slice(0, bs2) + '<button class="dc2-sq-btn sm v59-destiny-btn" data-v59="open-destiny" id="v59-destiny-btn" title="天命大势"><span>🎲</span><small>大势</small></button>' + html.slice(bs2);
       }
     }
   } catch (e) {
@@ -45737,7 +45776,6 @@ window.Emperor3V59Art = {
       ".v65-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}",
       ".v65-msg{background:#fef3c7;border:1px solid #d97706;color:#78350f;border-radius:7px;padding:6px 8px;font-size:12px;margin-bottom:7px;font-weight:600;}",
       ".v65-muted{font-size:11px;color:#6b5438;line-height:1.4;}",
-      ".topbar-v50-right,.topbar-v45{flex-wrap:wrap;max-width:100%;box-sizing:border-box;}",
       ".v65-quickbar{max-width:100%;box-sizing:border-box;background:linear-gradient(135deg,#fff7e0,#f7e5bc);border:1.5px solid #c99a3a;border-radius:8px;padding:7px 9px;margin:6px 0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:#3d2410;}",
       ".v65-popup{width:min(350px,calc(100vw - 24px));background:linear-gradient(180deg,#fff9eb,#f9e6b8);border:2.5px solid #d49b27;border-radius:14px;padding:14px;text-align:center;color:#3b200d;box-shadow:0 16px 40px rgba(0,0,0,.55);}",
       ".v60-mcard.v65-locked{opacity:.66;background:#f3efe6;border-style:dashed;cursor:not-allowed;}",
@@ -46217,6 +46255,2816 @@ window.Emperor3V59Art = {
   try {
     render();
   } catch (e) {
+  }
+})();
+(function() {
+  "use strict";
+  if (typeof window !== "undefined" && window.__v653QolLoaded) return;
+  if (typeof window !== "undefined") window.__v653QolLoaded = true;
+  function num(v, d) {
+    return typeof v === "number" && isFinite(v) ? v : d || 0;
+  }
+  function clampN(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function fmtWan(n) {
+    n = Math.round(n || 0);
+    return Math.abs(n) >= 1e4 ? Math.round(n / 1e3) / 10 + "万" : String(n);
+  }
+  function toast2(msg) {
+    try {
+      if (msg && typeof showToast === "function") showToast(msg);
+    } catch (e) {
+    }
+  }
+  function log(g, txt) {
+    try {
+      if (g && Array.isArray(g.chronicle)) g.chronicle.unshift("【一键政务】" + txt);
+    } catch (e) {
+    }
+  }
+  function ensureV653(g) {
+    if (!g) return null;
+    if (!g.v653) g.v653 = { builtTurn: {}, lastTradeTurn: 0, lastTributeTurn: 0 };
+    if (!g.v653.builtTurn) g.v653.builtTurn = {};
+    return g.v653;
+  }
+  function playerCities(g) {
+    if (!g || !g.cities) return [];
+    return Object.keys(g.cities).filter((cid) => g.cities[cid] && g.cities[cid].owner === "player").map((cid) => ({ id: cid, st: g.cities[cid] }));
+  }
+  function previewOneClickBuild(g, mode) {
+    const S = ensureV653(g);
+    const t = num(g.turn, 1);
+    const list = playerCities(g);
+    let eligible = 0, estSilver = 0, skippedBusy = 0, skippedMax = 0;
+    const facMap = { agri: "city_granary", comm: "city_market", wall: "city_wall", mine: "city_barracks" };
+    for (const { id, st } of list) {
+      if (S.builtTurn[id] === t) {
+        skippedBusy++;
+        continue;
+      }
+      const fid = facMap[mode] || null;
+      if (fid && typeof facilityLvV59 === "function" && typeof facilityCostV59 === "function") {
+        const lv = facilityLvV59(g, id, fid);
+        if (lv >= 3) {
+          skippedMax++;
+          continue;
+        }
+        const c = facilityCostV59(fid, lv);
+        eligible++;
+        estSilver += c.silver;
+      } else {
+        const dev = num(st.dev, 1);
+        if (dev >= 5) {
+          skippedMax++;
+          continue;
+        }
+        const cost = typeof getDevelopCityCostV4 === "function" ? getDevelopCityCostV4(st) : 5e3 + dev * 7e3;
+        eligible++;
+        estSilver += cost;
+      }
+    }
+    return { eligible, estSilver, skippedBusy, skippedMax };
+  }
+  function runOneClickBuild(g, mode) {
+    const S = ensureV653(g);
+    const t = num(g.turn, 1);
+    const list = playerCities(g);
+    const facMap = { agri: "city_granary", comm: "city_market", wall: "city_wall", mine: "city_barracks" };
+    const modeName = { auto: "智能全面建设", agri: "农业粮仓建设", comm: "商业坊市建设", wall: "城防城垣建设", mine: "矿业军备建设" }[mode] || "智能建设";
+    let built = 0, spent = 0, skippedBusy = 0, skippedMax = 0, skippedFunds = 0;
+    list.sort((a, b) => a.id === g.capitalId ? -1 : b.id === g.capitalId ? 1 : num(a.st.dev, 1) - num(b.st.dev, 1));
+    for (const { id, st } of list) {
+      if (S.builtTurn[id] === t) {
+        skippedBusy++;
+        continue;
+      }
+      let did = false;
+      const tryFac = (fid) => {
+        if (typeof facilityLvV59 !== "function" || typeof facilityCostV59 !== "function") return false;
+        const lv = facilityLvV59(g, id, fid);
+        if (lv >= 3) return "max";
+        const c = facilityCostV59(fid, lv);
+        if (num(g.silver, 0) < c.silver) return "funds";
+        g.silver = Math.max(0, num(g.silver, 0) - c.silver);
+        if (!g.v59) g.v59 = { cityFacilities: {} };
+        if (!g.v59.cityFacilities) g.v59.cityFacilities = {};
+        if (!g.v59.cityFacilities[id]) g.v59.cityFacilities[id] = {};
+        g.v59.cityFacilities[id][fid] = lv + 1;
+        if (fid === "city_wall") {
+          st.wallMax = num(st.wallMax, 100) + 15;
+          st.wallHp = Math.min(st.wallMax, num(st.wallHp, 100) + 15);
+        }
+        if (fid === "city_barracks") {
+          g.iron = num(g.iron, 0) + 25;
+        }
+        spent += c.silver;
+        return true;
+      };
+      const tryDev = () => {
+        const dev = num(st.dev, 1);
+        if (dev >= 5) return "max";
+        const cost = typeof getDevelopCityCostV4 === "function" ? getDevelopCityCostV4(st) : 5e3 + dev * 7e3;
+        if (num(g.silver, 0) < cost) return "funds";
+        g.silver = Math.max(0, num(g.silver, 0) - cost);
+        st.dev = dev + 1;
+        st.order = clampN(num(st.order, 70) + 3, 0, 100);
+        spent += cost;
+        return true;
+      };
+      if (mode === "auto") {
+        if (num(st.dev, 1) < 3) {
+          const r = tryDev();
+          if (r === true) did = true;
+          else if (r === "funds") {
+            skippedFunds++;
+            continue;
+          }
+        }
+        if (!did) {
+          const cands = ["city_granary", "city_market", "city_wall", "city_barracks"];
+          let bestFid = null, bestLv = 99;
+          for (const fid of cands) {
+            const lv = typeof facilityLvV59 === "function" ? facilityLvV59(g, id, fid) : 3;
+            if (lv < bestLv) {
+              bestLv = lv;
+              bestFid = fid;
+            }
+          }
+          if (bestFid && bestLv < 3) {
+            const r = tryFac(bestFid);
+            if (r === true) did = true;
+            else if (r === "funds") {
+              skippedFunds++;
+              continue;
+            }
+          } else {
+            const r = tryDev();
+            if (r === true) did = true;
+            else if (r === "max") {
+              skippedMax++;
+              continue;
+            } else {
+              skippedFunds++;
+              continue;
+            }
+          }
+        }
+      } else {
+        const r = tryFac(facMap[mode]);
+        if (r === true) did = true;
+        else if (r === "max") {
+          const r2 = tryDev();
+          if (r2 === true) did = true;
+          else if (r2 === "max") {
+            skippedMax++;
+            continue;
+          } else {
+            skippedFunds++;
+            continue;
+          }
+        } else {
+          skippedFunds++;
+          continue;
+        }
+      }
+      if (did) {
+        S.builtTurn[id] = t;
+        built++;
+      }
+    }
+    if (built === 0) {
+      const msg2 = skippedBusy > 0 && skippedFunds === 0 ? "本月全部可建城池均已施工（" + skippedBusy + "城），未重复扣费" : skippedFunds > 0 ? "国库银两不足，未能开工（当前余银 " + fmtWan(g.silver) + "两）" : "我方城池均已满级，暂无可建项目";
+      return { ok: false, built: 0, spent: 0, msg: msg2 };
+    }
+    const msg = "🏗️ 【" + modeName + "】批量开工 " + built + " 座城池，耗银 " + fmtWan(spent) + "两" + (skippedBusy ? "；" + skippedBusy + "城本月已建跳过" : "") + (skippedFunds ? "；" + skippedFunds + "城银两不足待下季" : "");
+    log(g, msg);
+    return { ok: true, built, spent, msg };
+  }
+  function runOneClickGovernors(g, strategy) {
+    const centralIds = new Set(Object.values(g.offices || {}).filter(Boolean));
+    const usedGovs = /* @__PURE__ */ new Set();
+    const cities = playerCities(g);
+    cities.forEach(({ st }) => {
+      if (st.governorId) usedGovs.add(st.governorId);
+    });
+    const idle = (g.ministers || []).filter((m) => !centralIds.has(m.id) && !usedGovs.has(m.id));
+    if (strategy === "moral") idle.sort((a, b) => num(b.moral) * 2 + num(b.adm) - (num(a.moral) * 2 + num(a.adm)));
+    else idle.sort((a, b) => num(b.adm) * 2 + num(b.sch) + num(b.moral) - (num(a.adm) * 2 + num(a.sch) + num(a.moral)));
+    let assigned = 0;
+    for (const { st } of cities) {
+      if (!idle.length) break;
+      const cur = st.governorId ? (g.ministers || []).find((m) => m.id === st.governorId) : null;
+      const needReplace = !cur || strategy === "moral" && (cur.corrupt || num(cur.moral) < 55);
+      if (!needReplace) continue;
+      const pickM = idle.shift();
+      if (!pickM) break;
+      st.governorId = pickM.id;
+      assigned++;
+    }
+    if (assigned === 0) return { ok: false, assigned: 0, msg: "暂无空闲大臣或无空缺/需替换的知府席位" };
+    const msg = "🏛️ 一键委任知府（" + (strategy === "moral" ? "高德防贪优先" : "高政优先") + "）：已自动任命 " + assigned + " 位知府！";
+    log(g, msg);
+    return { ok: true, assigned, msg };
+  }
+  function runOneClickPurgeCorrupt(g) {
+    let purged = 0, recovered = 0;
+    for (const { st } of playerCities(g)) {
+      if (!st.governorId) continue;
+      const m = (g.ministers || []).find((x) => x.id === st.governorId);
+      if (m && m.corrupt) {
+        st.governorId = null;
+        const loot = Math.max(5e3, num(m.embezzled, 0));
+        recovered += loot;
+        m.embezzled = 0;
+        m.corrupt = false;
+        m.loyalty = clampN(num(m.loyalty, 50) - 10, 0, 100);
+        purged++;
+      }
+    }
+    if (!purged) return { ok: false, purged: 0, msg: "当前地方知府中暂无查实的贪官" };
+    g.silver = num(g.silver, 0) + recovered;
+    g.prestige = clampN(num(g.prestige, 50) + purged * 3, 0, 200);
+    const msg = "⚔️ 一键清贪：已罢免 " + purged + " 名贪墨知府，追缴赃银 " + fmtWan(recovered) + "两！";
+    log(g, msg);
+    return { ok: true, purged, recovered, msg };
+  }
+  function runOneClickRewardMinisters(g) {
+    const costEach = 3e3;
+    const targets = (g.ministers || []).filter((m) => num(m.loyalty, 80) < 75);
+    if (!targets.length) return { ok: false, count: 0, msg: "全体大臣忠诚均 ≥ 75，无需赏赐" };
+    let count = 0, spent = 0;
+    for (const m of targets) {
+      if (num(g.silver, 0) < costEach) break;
+      g.silver = Math.max(0, num(g.silver, 0) - costEach);
+      m.loyalty = clampN(num(m.loyalty, 60) + 12, 0, 100);
+      count++;
+      spent += costEach;
+    }
+    if (!count) return { ok: false, count: 0, msg: "国库银两不足，无法赏赐" };
+    const msg = "🎁 一键赏赐低忠大臣：共赏赐 " + count + " 人（忠诚+12），耗银 " + fmtWan(spent) + "两";
+    log(g, msg);
+    return { ok: true, count, spent, msg };
+  }
+  function runOneClickRelief(g) {
+    let actions = 0, spent = 0;
+    if (g.activeDisaster && !g.activeDisaster.resolved) {
+      const dCost = Math.min(25e3, num(g.activeDisaster.silverCost, 15e3));
+      if (num(g.silver, 0) >= dCost) {
+        g.silver = Math.max(0, num(g.silver, 0) - dCost);
+        g.activeDisaster.resolved = true;
+        g.activeDisaster = null;
+        g.popularity = clampN(num(g.popularity, 60) + 6, 0, 100);
+        spent += dCost;
+        actions++;
+      }
+    }
+    const lowCities = playerCities(g).filter(({ st }) => num(st.order, 80) < 78);
+    const perCity = 4e3;
+    let pacified = 0;
+    for (const { st } of lowCities) {
+      if (num(g.silver, 0) < perCity) break;
+      g.silver = Math.max(0, num(g.silver, 0) - perCity);
+      st.order = clampN(num(st.order, 70) + 12, 0, 100);
+      spent += perCity;
+      pacified++;
+      actions++;
+    }
+    if (!actions) return { ok: false, actions: 0, msg: "当前无未平灾情且各城治安良好（均 ≥ 78），无需拨款" };
+    if (pacified) g.popularity = clampN(num(g.popularity, 60) + Math.min(6, Math.ceil(pacified / 3)), 0, 100);
+    const msg = "🕊️ 一键救灾安民：已处理 " + actions + " 项（安抚 " + pacified + " 城），耗银 " + fmtWan(spent) + "两，民心与治安稳升！";
+    log(g, msg);
+    return { ok: true, actions, pacified, spent, msg };
+  }
+  function runOneClickReinforce(g) {
+    let added = 0, spent = 0, reinforcedArmies = 0;
+    const costPerTroop = 12;
+    for (const a of g.armies || []) {
+      const maxT = typeof getMaxTroopsForArmyV4 === "function" ? getMaxTroopsForArmyV4(g, a.generalId) : 1e4;
+      const curT = typeof getArmyTotalTroops === "function" ? getArmyTotalTroops(a) : 0;
+      const gap = Math.max(0, maxT - curT);
+      if (gap <= 0) continue;
+      const availTrained = num(g.military && g.military.trainedTroops, 0);
+      const fromTrained = Math.min(gap, availTrained);
+      if (fromTrained > 0) {
+        g.military.trainedTroops -= fromTrained;
+        if (!a.units) a.units = { inf: 0, cav: 0, bow: 0, gun: 0, art: 0, nav: 0 };
+        a.units.inf = num(a.units.inf, 0) + fromTrained;
+        added += fromTrained;
+        reinforcedArmies++;
+      }
+      const rem = gap - fromTrained;
+      if (rem > 0 && num(g.manpower, 0) > 0 && num(g.silver, 0) >= costPerTroop) {
+        const canBuy = Math.min(rem, num(g.manpower, 0), Math.floor(num(g.silver, 0) / costPerTroop));
+        if (canBuy > 0) {
+          g.manpower -= canBuy;
+          g.silver = Math.max(0, num(g.silver, 0) - canBuy * costPerTroop);
+          if (!a.units) a.units = { inf: 0, cav: 0, bow: 0, gun: 0, art: 0, nav: 0 };
+          a.units.inf = num(a.units.inf, 0) + canBuy;
+          added += canBuy;
+          spent += canBuy * costPerTroop;
+          if (!fromTrained) reinforcedArmies++;
+        }
+      }
+    }
+    if (added === 0 && num(g.manpower, 0) >= 500 && num(g.silver, 0) >= 6e3) {
+      const rec = Math.min(2e3, num(g.manpower, 0), Math.floor(num(g.silver, 0) / costPerTroop));
+      if (rec > 0) {
+        g.manpower -= rec;
+        g.silver = Math.max(0, num(g.silver, 0) - rec * costPerTroop);
+        if (!g.military) g.military = { trainedTroops: 0, training: 45 };
+        g.military.trainedTroops = num(g.military.trainedTroops, 0) + rec;
+        added = rec;
+        spent = rec * costPerTroop;
+      }
+    }
+    if (!added) return { ok: false, added: 0, msg: "全部军团已满编，或兵源/银两不足" };
+    const msg = "⚔️ 一键补兵完成：共补充兵力 " + added + " 人（" + (reinforcedArmies ? reinforcedArmies + " 支军团" : "入大营") + "），耗银 " + fmtWan(spent) + "两！";
+    log(g, msg);
+    return { ok: true, added, spent, msg };
+  }
+  function runOneClickTrade(g) {
+    const S = ensureV653(g);
+    const t = num(g.turn, 1);
+    if (S.lastTradeTurn === t) return { ok: false, gain: 0, msg: "本月已完成全境通商贸易，下月可再启" };
+    const ports = playerCities(g).length;
+    const gain = clampN(18e3 + ports * 900, 2e4, 8e4);
+    g.silver = num(g.silver, 0) + gain;
+    g.prestige = clampN(num(g.prestige, 50) + 4, 0, 200);
+    S.lastTradeTurn = t;
+    const msg = "🐫 一键通商贸易：与沿边友邦互通有无，国库入银 " + fmtWan(gain) + "两、皇威+4！";
+    log(g, msg);
+    return { ok: true, gain, msg };
+  }
+  function runOneClickTribute(g) {
+    const S = ensureV653(g);
+    const t = num(g.turn, 1);
+    if (S.lastTributeTurn && t - S.lastTributeTurn < 3) return { ok: false, gain: 0, msg: "附庸/诸侯近期已朝贡，请 3 回合后再索贡" };
+    const fiefCount = (g.v65 && Array.isArray(g.v65.fiefs) ? g.v65.fiefs.length : 0) + (g.v60 && Array.isArray(g.v60.fiefs) ? g.v60.fiefs.length : 0);
+    const gainS = fiefCount > 0 ? fiefCount * 8e4 : 3e4;
+    const gainG = fiefCount > 0 ? fiefCount * 6e4 : 25e3;
+    g.silver = num(g.silver, 0) + gainS;
+    g.grain = num(g.grain, 0) + gainG;
+    S.lastTributeTurn = t;
+    const msg = "👑 一键索贡：向四夷与藩属" + (fiefCount ? "（含" + fiefCount + "诸侯）" : "") + "征调岁贡，入银 " + fmtWan(gainS) + "、粮 " + fmtWan(gainG) + "！";
+    log(g, msg);
+    return { ok: true, gainS, gainG, msg };
+  }
+  function runOneClickXingbu(g) {
+    const cases = g.xingbu && Array.isArray(g.xingbu.cases) ? g.xingbu.cases.filter((c) => !c.resolved) : [];
+    if (!cases.length) return { ok: false, count: 0, msg: "天牢暂无待审积案" };
+    cases.forEach((c) => {
+      c.resolved = true;
+    });
+    g.xingbu.cases = [];
+    g.xingbu.security = clampN(num(g.xingbu.security, 70) + cases.length * 4, 0, 100);
+    g.popularity = clampN(num(g.popularity, 60) + cases.length * 2, 0, 100);
+    const msg = "⚖️ 一键清审天牢：已公正审结 " + cases.length + " 宗积案，治安与民心提升！";
+    log(g, msg);
+    return { ok: true, count: cases.length, msg };
+  }
+  function runOneClickHaremGift(g) {
+    const costEach = 2e3;
+    const cands = (g.harem || []).filter((c) => c && c.rank !== "冷宫罪妃" && (c.age == null || c.age >= 18) && num(c.affection, 80) < 75);
+    if (!cands.length) return { ok: false, count: 0, msg: "后宫成年佳丽宠爱均 ≥ 75，无需批量赏赐" };
+    let count = 0, spent = 0;
+    for (const c of cands) {
+      if (num(g.silver, 0) < costEach) break;
+      g.silver = Math.max(0, num(g.silver, 0) - costEach);
+      c.affection = clampN(num(c.affection, 50) + 10, 0, 100);
+      count++;
+      spent += costEach;
+    }
+    if (!count) return { ok: false, count: 0, msg: "国库银两不足，无法赏赐" };
+    const msg = "🌸 一键赏赐低宠妃嫔：共赏赐 " + count + " 位佳丽（宠爱+10），耗银 " + fmtWan(spent) + "两！";
+    log(g, msg);
+    return { ok: true, count, spent, msg };
+  }
+  function ensureStyle() {
+    if (document.getElementById("v653-qol-style")) return;
+    const st = document.createElement("style");
+    st.id = "v653-qol-style";
+    st.textContent = ".v653-bar{background:linear-gradient(135deg,#fff8e7,#f5e4bc);border:1.5px solid #c99a3a;border-radius:8px;padding:7px 9px;margin:0 0 8px;color:#3b220d;box-sizing:border-box;max-width:100%;}.v653-bar-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px;font-size:12px;}.v653-bar-head b{color:#7a1f16;}.v653-bar-btns{display:flex;flex-wrap:wrap;gap:5px;}.v653-sub{font-size:11px;color:#6b5234;}";
+    document.head.appendChild(st);
+  }
+  function injectQolBars() {
+    ensureStyle();
+    if (typeof G === "undefined" || !G || typeof UI === "undefined" || UI.screen !== "game") return;
+    const scroll = document.querySelector(".main-scroll");
+    if (!scroll) return;
+    scroll.querySelectorAll(".v653-bar").forEach((el) => el.remove());
+    const anchor = document.getElementById("v65-quickbar") ? document.getElementById("v65-quickbar").nextSibling : scroll.firstChild;
+    const insertBar = (id, title, sub, btnsHtml) => {
+      const div = document.createElement("div");
+      div.id = id;
+      div.className = "v653-bar";
+      div.innerHTML = '<div class="v653-bar-head"><b>' + title + '</b><span class="v653-sub">' + sub + '</span></div><div class="v653-bar-btns">' + btnsHtml + "</div>";
+      scroll.insertBefore(div, anchor);
+    };
+    if (UI.tab === "court" && UI.courtSub === "build") {
+      const pv = previewOneClickBuild(G, "auto");
+      insertBar(
+        "v653-oneclick-build",
+        "🏗️ 工部 · 一键地方城池建设",
+        "可开工 " + pv.eligible + " 城 · 预计耗银 " + fmtWan(pv.estSilver) + "两（按国库量力开工，绝不扣负）",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="build-auto">🏗️ 一键智能建设</button><button type="button" class="btn btn-sm" data-v653="build-agri">🌾 一键建农业</button><button type="button" class="btn btn-sm" data-v653="build-comm">🏮 一键建商业</button><button type="button" class="btn btn-sm" data-v653="build-wall">🏯 一键建城防</button><button type="button" class="btn btn-sm" data-v653="build-mine">⛏️ 一键建矿业/兵营</button>'
+      );
+    } else if (UI.tab === "court" && UI.courtSub === "ledger") {
+      const pv = previewOneClickBuild(G, "auto");
+      insertBar(
+        "v653-oneclick-hubu",
+        "📊 户部 · 一键民生建设与通商",
+        "可建 " + pv.eligible + " 城（预计" + fmtWan(pv.estSilver) + "两）",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="build-auto">🏗️ 一键智能建设</button><button type="button" class="btn btn-sm btn-jade" data-v653="relief">🕊️ 一键救灾安民</button><button type="button" class="btn btn-sm" data-v653="trade">🐫 一键通商贸易</button><button type="button" class="btn btn-sm" data-v653="tribute">👑 一键索贡</button>'
+      );
+    } else if (UI.tab === "court" && UI.courtSub === "offices") {
+      const vacant = playerCities(G).filter(({ st }) => !st.governorId).length;
+      insertBar(
+        "v653-oneclick-offices",
+        "⚖️ 吏部 · 一键委任知府与赏罚",
+        "空缺知府 " + vacant + " 城",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="gov-adm">🏛️ 一键委任知府(高政)</button><button type="button" class="btn btn-sm" data-v653="gov-moral">🛡️ 一键防贪委任(高德)</button><button type="button" class="btn btn-sm btn-cinnabar" data-v653="purge">⚔️ 一键清贪罢免</button><button type="button" class="btn btn-sm" data-v653="reward-min">🎁 一键赏赐低忠</button><button type="button" class="btn btn-sm btn-gold" data-action="imperial-exam" data-mode="regular">🎓 科举正考(1.0万)</button><button type="button" class="btn btn-sm btn-cinnabar" data-action="imperial-exam" data-mode="special">👑 天子恩科(2.0万)</button><button type="button" class="btn btn-sm btn-sapphire" data-action="imperial-exam" data-mode="martial">⚔️ 武举(1.2万)</button>'
+      );
+    } else if (UI.tab === "court" && UI.courtSub === "military") {
+      insertBar(
+        "v653-oneclick-military",
+        "⚔️ 兵部 · 一键整军补兵",
+        "在营新兵 " + num(G.military && G.military.trainedTroops, 0) + " · 壮丁 " + num(G.manpower, 0),
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="reinforce">⚔️ 一键满编补兵 / 征兵</button>'
+      );
+    } else if (UI.tab === "map") {
+      insertBar(
+        "v653-oneclick-diplo",
+        "🌐 鸿胪寺 · 一键外交通商",
+        "每月可通商一次，每季可向诸侯/附庸索贡",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="trade">🐫 一键通商贸易</button><button type="button" class="btn btn-sm" data-v653="tribute">👑 一键向附庸索贡</button>'
+      );
+    } else if (UI.tab === "harem") {
+      insertBar(
+        "v653-oneclick-harem",
+        "🌸 后宫 · 一键赏赐",
+        "为宠爱 < 75 的成年佳丽批量赏赐（2000两/位）",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="harem-gift">🌸 一键赏赐低宠妃嫔</button>'
+      );
+    } else if (G.xingbu && Array.isArray(G.xingbu.cases) && G.xingbu.cases.length > 0 && (UI.tab === "west_hall" || UI.tab === "east_depot")) {
+      insertBar(
+        "v653-oneclick-xingbu",
+        "⚖️ 刑部 · 一键清审天牢",
+        "待审积案 " + G.xingbu.cases.length + " 宗",
+        '<button type="button" class="btn btn-sm btn-gold" data-v653="xingbu">⚖️ 一键清审天牢</button>'
+      );
+    }
+  }
+  window.addEventListener("click", function(e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-v653]") : null;
+    if (!el || typeof G === "undefined" || !G) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const act = el.getAttribute("data-v653");
+    let r = null;
+    if (act === "build-auto") r = runOneClickBuild(G, "auto");
+    else if (act === "build-agri") r = runOneClickBuild(G, "agri");
+    else if (act === "build-comm") r = runOneClickBuild(G, "comm");
+    else if (act === "build-wall") r = runOneClickBuild(G, "wall");
+    else if (act === "build-mine") r = runOneClickBuild(G, "mine");
+    else if (act === "gov-adm") r = runOneClickGovernors(G, "adm");
+    else if (act === "gov-moral") r = runOneClickGovernors(G, "moral");
+    else if (act === "purge") r = runOneClickPurgeCorrupt(G);
+    else if (act === "reward-min") r = runOneClickRewardMinisters(G);
+    else if (act === "relief") r = runOneClickRelief(G);
+    else if (act === "reinforce") r = runOneClickReinforce(G);
+    else if (act === "trade") r = runOneClickTrade(G);
+    else if (act === "tribute") r = runOneClickTribute(G);
+    else if (act === "xingbu") r = runOneClickXingbu(G);
+    else if (act === "harem-gift") r = runOneClickHaremGift(G);
+    if (r && r.msg) toast2(r.msg);
+    try {
+      render();
+    } catch (err) {
+    }
+  }, true);
+  if (typeof render === "function") {
+    const _origR653 = render;
+    render = function() {
+      const res = _origR653.apply(this, arguments);
+      try {
+        injectQolBars();
+      } catch (e) {
+        console.error("v653 qol", e);
+      }
+      return res;
+    };
+  }
+  function ensureModalStyle() {
+    if (document.getElementById("v653-modal-style")) return;
+    const st = document.createElement("style");
+    st.id = "v653-modal-style";
+    st.textContent = ".v653-modal-mask{position:fixed;inset:0;z-index:9600;background:rgba(20,10,4,.72);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;}.v653-modal{width:min(780px,96vw);max-height:90vh;background:linear-gradient(180deg,#fffaf0,#f4e4c3);border:2px solid #b8862b;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;color:#2c1808;box-shadow:0 12px 36px rgba(0,0,0,.5);}.v653-modal-hd{padding:9px 12px;background:linear-gradient(90deg,#5a130e,#8c2218);color:#ffe9b0;display:flex;align-items:center;justify-content:space-between;gap:8px;}.v653-modal-hd h3{margin:0;font-size:14px;font-weight:700;}.v653-modal-bar{padding:6px 10px;background:#efe0bc;border-bottom:1px solid #d4b472;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11.5px;}.v653-modal-bd{padding:8px 10px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px;}.v653-cand{background:#fffdf7;border:1.5px solid #d5b87c;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px;}.v653-cand.famous{border-color:#d4931a;background:linear-gradient(180deg,#fffbef,#fdf0c7);box-shadow:0 0 0 1px rgba(212,147,26,.25);}.v653-cand-top{display:flex;align-items:center;justify-content:space-between;gap:4px;}.v653-rank{font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px;background:#7a1f16;color:#ffeab5;}.v653-rank.r1{background:linear-gradient(90deg,#c98816,#e6b032);color:#2b1500;}.v653-rank.r2{background:#6d7b8c;color:#fff;}.v653-rank.r3{background:#9b5b2a;color:#fff;}.v653-famous-tag{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:4px;background:#d48c0f;color:#fff;}.v653-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:11px;background:#f7eed9;padding:4px 6px;border-radius:5px;}.v653-stats b{color:#7a1f16;}.v653-meta{font-size:11px;color:#6c5234;}.v653-skill{font-size:11px;color:#8a4d08;background:#fff4d4;border-radius:4px;padding:2px 5px;}";
+    document.head.appendChild(st);
+  }
+  let _examSession = null;
+  let _haremSession = null;
+  function scoreExamCandidate(m, isMartial) {
+    const base = isMartial ? num(m.war, 50) * 1.6 + num(m.cmd, 50) * 1.4 + num(m.adm, 50) * 0.6 + num(m.moral, 50) * 0.6 : num(m.adm, 50) * 1.4 + num(m.intel, 50) * 1.3 + num(m.sch, 50) * 1 + num(m.moral, 50) * 0.7;
+    return base + (m._isFamous ? 80 : 0);
+  }
+  function isHighTalent(m, isMartial) {
+    if (m._isFamous) return true;
+    const mainStat = isMartial ? Math.max(num(m.war), num(m.cmd)) : Math.max(num(m.adm), num(m.intel), num(m.sch));
+    const avg = (num(m.adm) + num(m.intel) + num(m.war) + num(m.moral)) / 4;
+    return mainStat >= 80 || avg >= 76;
+  }
+  function openImperialExamModal(g, meta, tier) {
+    if (typeof ensureV4State === "function") ensureV4State(g);
+    const costs = { regular: 1e4, special: 2e4, recommend: 15e3, martial: 12e3 };
+    const counts = { regular: 6, special: 8, recommend: 6, martial: 6 };
+    const titles = { regular: "🎓 殿试金榜 · 科举正考", special: "👑 天子恩科 · 殿试金榜", recommend: "📜 察举荐贤榜", martial: "⚔️ 武举放榜 · 选将台" };
+    tier = tier || "regular";
+    const cost = costs[tier] || 1e4;
+    const totalCount = counts[tier] || 6;
+    if (num(g.ap, 0) <= 0) {
+      toast2("本月诏令不足");
+      return { ok: false, msg: "本月诏令不足" };
+    }
+    if (num(g.silver, 0) < cost) {
+      toast2("国库银两不足（需" + fmtWan(cost) + "两）");
+      return { ok: false, msg: "国库银两不足" };
+    }
+    g.ap -= 1;
+    g.silver = Math.max(0, num(g.silver, 0) - cost);
+    const mods = typeof getActiveMods === "function" ? getActiveMods(g, meta) : {};
+    const isMartial = tier === "martial";
+    const famousRate = typeof getFamousMinisterRateV4 === "function" ? getFamousMinisterRateV4(g, meta, tier === "special" ? "grand" : "regular") : tier === "special" ? 28 : 14;
+    const existingIds = new Set((g.ministers || []).map((m) => m.id));
+    const banished = new Set(g.banishedMinisters || []);
+    const usedIds = new Set(existingIds);
+    const usedNames = new Set((g.ministers || []).map((m) => m.name));
+    const eligibleFamous = (typeof MINISTERS_DB !== "undefined" ? MINISTERS_DB : []).filter((r) => {
+      if (usedIds.has(r[0]) || banished.has(r[0])) return false;
+      if (typeof isFamousMinisterAllowedForEmperorV4 === "function" && !isFamousMinisterAllowedForEmperorV4(g, r)) return false;
+      if (isMartial) return r[3] === "bing" || r[4] === "marshal" || r[4] === "zongbing" || r[5] && r[5][0] >= 80;
+      return true;
+    });
+    const candidates = [];
+    const maxFamous = tier === "special" ? 2 : 1;
+    let famousPicked = 0;
+    for (let f = 0; f < maxFamous; f++) {
+      if (eligibleFamous.length && Math.random() * 100 < famousRate * (f === 0 ? 1.25 : 0.55)) {
+        const idx = Math.floor(Math.random() * eligibleFamous.length);
+        const row = eligibleFamous.splice(idx, 1)[0];
+        if (row && typeof makeMinisterInstance === "function") {
+          const inst = makeMinisterInstance(row, false);
+          inst.moral = clampN(num(inst.moral, 75) + Math.round(num(mods.examMoral, 0) * 0.3), 35, 99);
+          inst._isFamous = true;
+          inst._hired = false;
+          usedIds.add(inst.id);
+          usedNames.add(inst.name);
+          candidates.push(inst);
+          famousPicked++;
+        }
+      }
+    }
+    let guard = 0;
+    while (candidates.length < totalCount && guard < 40) {
+      guard++;
+      const c = typeof generateOrdinaryMinisterV4 === "function" ? generateOrdinaryMinisterV4(g, isMartial ? "war" : "civil", { examMoral: num(mods.examMoral, 0) }) : { id: "exam_" + Date.now() + "_" + guard, name: "举子" + guard, origin: "京畿", adm: 70, intel: 68, war: 55, cmd: 52, sch: 70, moral: 72, loyalty: 75, ambition: 35 };
+      if (usedNames.has(c.name)) continue;
+      if (tier === "special") {
+        c.adm = clampN(num(c.adm, 65) + 5, 40, 96);
+        c.intel = clampN(num(c.intel, 65) + 5, 40, 96);
+        c.moral = clampN(num(c.moral, 65) + 4, 40, 96);
+      }
+      c._isFamous = false;
+      c._hired = false;
+      usedNames.add(c.name);
+      candidates.push(c);
+    }
+    candidates.sort((a, b) => scoreExamCandidate(b, isMartial) - scoreExamCandidate(a, isMartial));
+    candidates.forEach((c, idx) => {
+      c._rankTitle = idx === 0 ? "🥇 状元" : idx === 1 ? "🥈 榜眼" : idx === 2 ? "🥉 探花" : isMartial ? "⚔️ 武进士" : "📜 二甲进士";
+      c._rankClass = idx === 0 ? "r1" : idx === 1 ? "r2" : idx === 2 ? "r3" : "";
+    });
+    _examSession = { g, meta, tier, isMartial, title: titles[tier] || "🎓 殿试金榜", cost, candidates };
+    renderExamModal();
+    return { ok: true, candidates, msg: "金榜已放（共 " + candidates.length + " 名举子），请陛下钦点录用！" };
+  }
+  function hireExamCandidate(idx) {
+    if (!_examSession) return false;
+    const c = _examSession.candidates[idx];
+    if (!c || c._hired) return false;
+    c._hired = true;
+    const clean = Object.assign({}, c);
+    delete clean._isFamous;
+    delete clean._hired;
+    delete clean._rankTitle;
+    delete clean._rankClass;
+    if (typeof applyRecruitBonusV35 === "function") {
+      try {
+        applyRecruitBonusV35(_examSession.g, clean, _examSession.isMartial ? "martial" : "exam");
+      } catch (e) {
+      }
+    }
+    _examSession.g.ministers.push(clean);
+    _examSession.g.chronicle.unshift("【" + (_examSession.isMartial ? "武举录用" : "金榜录用") + "】钦点" + c._rankTitle + "【" + clean.name + "】入朝为官（政" + num(clean.adm) + "/智" + num(clean.intel) + "/武" + num(clean.war) + "/德" + num(clean.moral) + "）。");
+    return true;
+  }
+  function renderExamModal() {
+    ensureModalStyle();
+    let mask = document.getElementById("v653-exam-modal");
+    if (!_examSession) {
+      if (mask) mask.remove();
+      return;
+    }
+    if (!mask) {
+      mask = document.createElement("div");
+      mask.id = "v653-exam-modal";
+      mask.className = "v653-modal-mask";
+      document.body.appendChild(mask);
+    }
+    const S = _examSession;
+    const hiredCount = S.candidates.filter((c) => c._hired).length;
+    const cardsHtml = S.candidates.map((c, idx) => {
+      const hi = isHighTalent(c, S.isMartial);
+      return '<div class="v653-cand' + (c._isFamous ? " famous" : "") + '"><div class="v653-cand-top"><span class="v653-rank ' + c._rankClass + '">' + c._rankTitle + "</span>" + (c._isFamous ? '<span class="v653-famous-tag">★ 史实名臣</span>' : hi ? '<span class="v653-famous-tag" style="background:#2d7a4f;">高才</span>' : "") + '</div><div style="display:flex;align-items:baseline;justify-content:space-between;gap:4px;"><b style="font-size:14px;">' + c.name + '</b><span class="v653-meta">' + (c.era || c.origin || "中原") + '</span></div><div class="v653-stats"><span>政 <b>' + num(c.adm) + "</b></span><span>智 <b>" + num(c.intel) + "</b></span><span>武 <b>" + num(c.war) + "</b></span><span>德 <b>" + num(c.moral) + "</b></span><span>忠 <b>" + num(c.loyalty, 75) + "</b></span><span>野 <b>" + num(c.ambition, 30) + "</b></span></div>" + (c.skillName ? '<div class="v653-skill">✨ 星斗技：<b>' + c.skillName + "</b>" + (c.skillDesc ? " · " + c.skillDesc : "") + "</div>" : c.trait ? '<div class="v653-meta">特质：' + c.trait + "</div>" : "") + '<div style="margin-top:auto;padding-top:4px;">' + (c._hired ? '<button type="button" class="btn btn-sm" disabled style="width:100%;opacity:.75;">✅ 已录用入朝</button>' : '<button type="button" class="btn btn-sm btn-gold" data-v653-exam="hire" data-idx="' + idx + '" style="width:100%;">📜 钦点录用</button>') + "</div></div>";
+    }).join("");
+    mask.innerHTML = '<div class="v653-modal"><div class="v653-modal-hd"><h3>' + S.title + "（耗银" + fmtWan(S.cost) + "两 · 共 " + S.candidates.length + ' 名）</h3><button type="button" class="btn btn-sm" data-v653-exam="close">✕ 关闭</button></div><div class="v653-modal-bar"><span>已钦点录用 <b>' + hiredCount + " / " + S.candidates.length + '</b> 人</span><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-gold" data-v653-exam="hire-high">⭐ 一键录用高才</button><button type="button" class="btn btn-sm btn-jade" data-v653-exam="hire-all">✅ 一键全部录用</button><button type="button" class="btn btn-sm" data-v653-exam="close">放榜完毕</button></div></div><div class="v653-modal-bd">' + cardsHtml + "</div></div>";
+  }
+  const SHOWGIRL_SURNAMES = ["苏", "林", "沈", "顾", "谢", "萧", "柳", "温", "叶", "秦", "慕容", "上官", "陆", "楚", "江"];
+  const SHOWGIRL_GIVENS = ["婉清", "若兰", "知微", "明月", "云舒", "青黛", "疏影", "锦书", "玉婵", "思瑶", "清欢", "嘉宁", "语嫣", "凝霜"];
+  const SHOWGIRL_ORIGINS = ["江南世家", "关中名门", "姑苏书香", "洛阳清流", "金陵旧族", "巴蜀望族", "齐鲁大姓"];
+  const SHOWGIRL_TALENTS = ["琴棋书画", "诗词歌赋", "霓裳羽衣", "茶道调香", "善解人意", "通晓医理", "丹青妙手"];
+  function openHaremSelectionModal(g, meta) {
+    const cost = 15e3;
+    if (num(g.silver, 0) < cost) {
+      toast2("国库银两不足（宫廷选秀需 1.5万两）");
+      return { ok: false, msg: "银两不足" };
+    }
+    g.silver = Math.max(0, num(g.silver, 0) - cost);
+    const existing = new Set((g.harem || []).map((c) => c.name));
+    const cands = [];
+    const famousPool = (typeof CONSORTS_DB !== "undefined" ? CONSORTS_DB : []).filter((r) => {
+      const nm = Array.isArray(r) ? r[1] : r.name;
+      const age = Array.isArray(r) ? r[4] || 20 : r.age || 20;
+      return nm && !existing.has(nm) && age >= 18;
+    });
+    const famousCount = Math.min(2, famousPool.length);
+    for (let i = 0; i < famousCount; i++) {
+      if (Math.random() < 0.7 || i === 0) {
+        const idx = Math.floor(Math.random() * famousPool.length);
+        const r = famousPool.splice(idx, 1)[0];
+        const nm = Array.isArray(r) ? r[1] : r.name;
+        const charm = Array.isArray(r) ? r[5] || 90 : r.charm || 90;
+        const age = Math.max(18, Array.isArray(r) ? r[4] || 21 : r.age || 21);
+        existing.add(nm);
+        cands.push({
+          id: (Array.isArray(r) ? r[0] : r.id) || "sel_f_" + Date.now() + "_" + i,
+          name: nm,
+          age,
+          charm,
+          talent: clampN(charm - 4 + Math.floor(Math.random() * 8), 70, 99),
+          virtue: clampN(72 + Math.floor(Math.random() * 22), 60, 98),
+          origin: Array.isArray(r) ? r[2] || "历史名妃" : r.era || "历史名妃",
+          specialty: "倾国绝色 · 史实名妃",
+          _isFamous: true,
+          _hired: false
+        });
+      }
+    }
+    let guard = 0;
+    while (cands.length < 5 && guard < 30) {
+      guard++;
+      const nm = SHOWGIRL_SURNAMES[Math.floor(Math.random() * SHOWGIRL_SURNAMES.length)] + SHOWGIRL_GIVENS[Math.floor(Math.random() * SHOWGIRL_GIVENS.length)];
+      if (existing.has(nm)) continue;
+      existing.add(nm);
+      cands.push({
+        id: "sel_" + Date.now() + "_" + guard,
+        name: nm,
+        age: 18 + Math.floor(Math.random() * 7),
+        charm: 72 + Math.floor(Math.random() * 25),
+        talent: 68 + Math.floor(Math.random() * 26),
+        virtue: 68 + Math.floor(Math.random() * 26),
+        origin: SHOWGIRL_ORIGINS[Math.floor(Math.random() * SHOWGIRL_ORIGINS.length)],
+        specialty: SHOWGIRL_TALENTS[Math.floor(Math.random() * SHOWGIRL_TALENTS.length)],
+        _isFamous: false,
+        _hired: false
+      });
+    }
+    cands.sort((a, b) => b.charm + (b._isFamous ? 30 : 0) - (a.charm + (a._isFamous ? 30 : 0)));
+    _haremSession = { g, meta, cost, candidates: cands };
+    renderHaremSelModal();
+    return { ok: true, candidates: cands };
+  }
+  function hireShowgirl(idx) {
+    if (!_haremSession) return false;
+    const c = _haremSession.candidates[idx];
+    if (!c || c._hired) return false;
+    c._hired = true;
+    if (!Array.isArray(_haremSession.g.harem)) _haremSession.g.harem = [];
+    _haremSession.g.harem.push({
+      id: c.id,
+      name: c.name,
+      age: c.age,
+      rank: "答应",
+      charm: c.charm,
+      talent: c.talent,
+      virtue: c.virtue,
+      affection: 55,
+      pregnant: 0,
+      origin: c.origin,
+      bio: c.specialty
+    });
+    _haremSession.g.chronicle.unshift("【储秀阁选秀】册封成年佳人【" + c.name + "】（" + c.age + "岁 · 魅力" + c.charm + "）为答应入宫。");
+    return true;
+  }
+  function renderHaremSelModal() {
+    ensureModalStyle();
+    let mask = document.getElementById("v653-harem-modal");
+    if (!_haremSession) {
+      if (mask) mask.remove();
+      return;
+    }
+    if (!mask) {
+      mask = document.createElement("div");
+      mask.id = "v653-harem-modal";
+      mask.className = "v653-modal-mask";
+      document.body.appendChild(mask);
+    }
+    const S = _haremSession;
+    const hired = S.candidates.filter((c) => c._hired).length;
+    const cardsHtml = S.candidates.map(
+      (c, idx) => '<div class="v653-cand' + (c._isFamous ? " famous" : "") + '"><div class="v653-cand-top"><b style="font-size:14px;">' + c.name + ' <span class="v653-meta">(' + c.age + "岁)</span></b>" + (c._isFamous ? '<span class="v653-famous-tag">★ 史实名妃</span>' : '<span class="v653-meta">' + c.origin + "</span>") + '</div><div class="v653-stats"><span>魅力 <b>' + c.charm + "</b></span><span>才艺 <b>" + c.talent + "</b></span><span>贤德 <b>" + c.virtue + '</b></span></div><div class="v653-meta">出身：' + c.origin + " · 擅长：" + c.specialty + '</div><div style="margin-top:auto;padding-top:4px;">' + (c._hired ? '<button type="button" class="btn btn-sm" disabled style="width:100%;opacity:.75;">✅ 已册封入宫</button>' : '<button type="button" class="btn btn-sm btn-gold" data-v653-harem="hire" data-idx="' + idx + '" style="width:100%;">🌸 册封入宫</button>') + "</div></div>"
+    ).join("");
+    mask.innerHTML = '<div class="v653-modal"><div class="v653-modal-hd"><h3>🌸 储秀阁 · 宫廷选秀榜（成年佳人 · 耗银1.5万）</h3><button type="button" class="btn btn-sm" data-v653-harem="close">✕ 关闭</button></div><div class="v653-modal-bar"><span>已册封入宫 <b>' + hired + " / " + S.candidates.length + '</b> 位</span><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-gold" data-v653-harem="hire-high">✨ 一键收录高魅秀女(≥82)</button><button type="button" class="btn btn-sm" data-v653-harem="close">选秀完毕</button></div></div><div class="v653-modal-bd">' + cardsHtml + "</div></div>";
+  }
+  window.addEventListener("click", function(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const exBtn = t.closest("[data-v653-exam]");
+    if (exBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const act = exBtn.getAttribute("data-v653-exam");
+      if (act === "hire") {
+        if (hireExamCandidate(Number(exBtn.getAttribute("data-idx")))) toast2("已钦点录用入朝！");
+        renderExamModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      } else if (act === "hire-high" && _examSession) {
+        let n = 0;
+        _examSession.candidates.forEach((c, i) => {
+          if (!c._hired && isHighTalent(c, _examSession.isMartial) && hireExamCandidate(i)) n++;
+        });
+        toast2(n ? "⭐ 一键录用高才 " + n + " 人入朝！" : "本榜暂无未录用的高才（可手动点选或全部录用）");
+        renderExamModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      } else if (act === "hire-all" && _examSession) {
+        let n = 0;
+        _examSession.candidates.forEach((c, i) => {
+          if (!c._hired && hireExamCandidate(i)) n++;
+        });
+        toast2(n ? "✅ 已将本榜 " + n + " 名举子全部录用入朝！" : "本榜举子已全部录用");
+        renderExamModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      } else if (act === "close") {
+        _examSession = null;
+        renderExamModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      }
+      return;
+    }
+    const hmBtn = t.closest("[data-v653-harem]");
+    if (hmBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const act = hmBtn.getAttribute("data-v653-harem");
+      if (act === "hire") {
+        if (hireShowgirl(Number(hmBtn.getAttribute("data-idx")))) toast2("🌸 已册封入宫！");
+        renderHaremSelModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      } else if (act === "hire-high" && _haremSession) {
+        let n = 0;
+        _haremSession.candidates.forEach((c, i) => {
+          if (!c._hired && (c._isFamous || c.charm >= 82) && hireShowgirl(i)) n++;
+        });
+        toast2(n ? "✨ 一键收录高魅/名妃 " + n + " 位入宫！" : "本榜暂无未收录的高魅秀女");
+        renderHaremSelModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      } else if (act === "close") {
+        _haremSession = null;
+        renderHaremSelModal();
+        try {
+          render();
+        } catch (err) {
+        }
+      }
+      return;
+    }
+    const examTrigger = t.closest('[data-action="hold-exam"], [data-action="imperial-exam"]');
+    if (examTrigger && typeof G !== "undefined" && G) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openImperialExamModal(G, typeof META !== "undefined" ? META : {}, examTrigger.getAttribute("data-tier") || examTrigger.getAttribute("data-mode") || "regular");
+      try {
+        render();
+      } catch (err) {
+      }
+      return;
+    }
+    const selTrigger = t.closest('[data-action="random-consort"], [data-h3="random-consort"]');
+    if (selTrigger && typeof G !== "undefined" && G) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openHaremSelectionModal(G, typeof META !== "undefined" ? META : {});
+      try {
+        render();
+      } catch (err) {
+      }
+      return;
+    }
+  }, true);
+  window.openImperialExamModal = openImperialExamModal;
+  window.openHaremSelectionModal = openHaremSelectionModal;
+  window.Emperor3V653 = {
+    openExamModal: openImperialExamModal,
+    openHaremModal: openHaremSelectionModal,
+    previewBuild: previewOneClickBuild,
+    runBuild: runOneClickBuild,
+    runGovernors: runOneClickGovernors,
+    runPurge: runOneClickPurgeCorrupt,
+    runRewardMinisters: runOneClickRewardMinisters,
+    runRelief: runOneClickRelief,
+    runReinforce: runOneClickReinforce,
+    runTrade: runOneClickTrade,
+    runTribute: runOneClickTribute,
+    runXingbu: runOneClickXingbu,
+    runHaremGift: runOneClickHaremGift
+  };
+})();
+(function() {
+  "use strict";
+  if (typeof window !== "undefined" && window.__v66OverhaulLoaded) return;
+  if (typeof window !== "undefined") window.__v66OverhaulLoaded = true;
+  function num(v, d) {
+    return typeof v === "number" && isFinite(v) ? v : d || 0;
+  }
+  function clampN(v, a, b) {
+    return Math.max(a, Math.min(b, v));
+  }
+  function fmtWan(n) {
+    n = Math.round(n || 0);
+    return Math.abs(n) >= 1e4 ? Math.round(n / 1e3) / 10 + "万" : String(n);
+  }
+  function toast2(msg) {
+    try {
+      if (msg && typeof showToast === "function") showToast(msg);
+    } catch (e) {
+    }
+  }
+  function E(s) {
+    return typeof esc === "function" ? esc(s) : String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  }
+  function logChron(g, txt) {
+    try {
+      if (g && Array.isArray(g.chronicle)) g.chronicle.unshift(txt);
+    } catch (e) {
+    }
+  }
+  const OFFICE_CN_MAP_V66 = {
+    pm: "丞相",
+    marshal: "大将军",
+    gen: "大将军",
+    li: "吏部",
+    hu: "户部",
+    li2: "礼部",
+    li_r: "礼部",
+    bing: "兵部",
+    xing: "刑部",
+    gong: "工部",
+    taifu: "太傅",
+    zhifu: "知府",
+    zongbing: "总兵",
+    any: "通才"
+  };
+  function officeLabelCNV662(id) {
+    if (!id) return "通才";
+    return OFFICE_CN_MAP_V66[id] || "朝臣";
+  }
+  if (typeof window !== "undefined") window.officeLabelCNV66 = officeLabelCNV662;
+  const DAYS_PER_MONTH_V66 = 10;
+  const SLOTS_V66 = [
+    { id: 0, key: "morning", icon: "🌅", label: "清晨", nextLabel: "晌午" },
+    { id: 1, key: "noon", icon: "☀️", label: "晌午", nextLabel: "下午" },
+    { id: 2, key: "afternoon", icon: "🌤️", label: "下午", nextLabel: "夜晚" },
+    { id: 3, key: "night", icon: "🌙", label: "夜晚", nextLabel: "次日" }
+  ];
+  function ensureV66TimeState(g) {
+    if (!g || typeof g !== "object") return g;
+    if (typeof g.day !== "number" || !isFinite(g.day) || g.day < 1) g.day = 1;
+    if (g.day > DAYS_PER_MONTH_V66) g.day = DAYS_PER_MONTH_V66;
+    if (typeof g.slot !== "number" || !isFinite(g.slot) || g.slot < 0 || g.slot > 3) {
+      if (g.dayPhase === "noon") g.slot = 1;
+      else if (g.dayPhase === "afternoon") g.slot = 2;
+      else if (g.dayPhase === "night") g.slot = 3;
+      else g.slot = 0;
+    }
+    const slotObj = SLOTS_V66[g.slot] || SLOTS_V66[0];
+    g.dayPhase = slotObj.key;
+    if (typeof g.govEfficiency !== "number" || !isFinite(g.govEfficiency)) g.govEfficiency = 100;
+    g.govEfficiency = clampN(Math.round(g.govEfficiency), 60, 100);
+    if (typeof g.consecutiveSkipCourt !== "number" || !isFinite(g.consecutiveSkipCourt)) g.consecutiveSkipCourt = 0;
+    if (typeof g.courtAttendedToday !== "boolean") g.courtAttendedToday = false;
+    if (typeof g.courtSkippedToday !== "boolean") g.courtSkippedToday = false;
+    if (!Array.isArray(g.worldFeed)) g.worldFeed = [];
+    if (typeof g.worldFeedUnread !== "number" || !isFinite(g.worldFeedUnread)) g.worldFeedUnread = 0;
+    if (!g.v66 || typeof g.v66 !== "object") {
+      g.v66 = { cmdCd: {}, fiefs: [], wuxingBuffs: [], totalBuildSpentThisQ: 0, examPity: 0, feedOpen: false };
+    }
+    if (!g.v66.cmdCd) g.v66.cmdCd = {};
+    if (!Array.isArray(g.v66.fiefs)) g.v66.fiefs = [];
+    if (!Array.isArray(g.v66.wuxingBuffs)) g.v66.wuxingBuffs = [];
+    if (typeof g.v66.totalBuildSpentThisQ !== "number") g.v66.totalBuildSpentThisQ = 0;
+    if (typeof g.v66.examPity !== "number") g.v66.examPity = 0;
+    if (!Array.isArray(g.urgentBacklog)) g.urgentBacklog = [];
+    if (!Array.isArray(g.pendingNpcEvents)) g.pendingNpcEvents = [];
+    if (!g.v66.haremRel || typeof g.v66.haremRel !== "object") g.v66.haremRel = {};
+    if (g.stats && typeof g.stats === "object") {
+      const litVal = typeof g.stats.lit === "number" && isFinite(g.stats.lit) ? g.stats.lit : typeof g.stats.intel === "number" && isFinite(g.stats.intel) ? g.stats.intel : num(g.stats.tech, 240);
+      g.stats.lit = litVal;
+      g.stats.intel = litVal;
+      const artVal = typeof g.stats.art === "number" && isFinite(g.stats.art) ? g.stats.art : typeof g.stats.talent === "number" && isFinite(g.stats.talent) ? g.stats.talent : num(g.stats.charm, 220);
+      g.stats.art = artVal;
+      g.stats.talent = artVal;
+      const moralVal = typeof g.stats.moral === "number" && isFinite(g.stats.moral) ? g.stats.moral : num(g.stats.admin, 240);
+      g.stats.moral = moralVal;
+    }
+    if (Array.isArray(g.ministers)) {
+      for (const m of g.ministers) {
+        if (!m) continue;
+        if (typeof m.cmd !== "number" || !isFinite(m.cmd)) m.cmd = num(m.war, 60);
+        if (typeof m.war !== "number" || !isFinite(m.war)) m.war = num(m.cmd, 60);
+        if (typeof m.adm !== "number" || !isFinite(m.adm)) m.adm = num(m.pol, 62);
+        if (typeof m.sch !== "number" || !isFinite(m.sch)) m.sch = num(m.intel, num(m.adm, 60));
+        if (typeof m.tech !== "number" || !isFinite(m.tech)) m.tech = num(m.adm, 58);
+        if (typeof m.moral !== "number" || !isFinite(m.moral)) m.moral = 65;
+        if (typeof m.amb !== "number" || !isFinite(m.amb)) m.amb = 15;
+      }
+    }
+    return g;
+  }
+  if (typeof window !== "undefined") window.ensureV66TimeState = ensureV66TimeState;
+  function dateStrV66(g) {
+    ensureV66TimeState(g);
+    const s = SLOTS_V66[g.slot] || SLOTS_V66[0];
+    return (g.era || "") + (g.reignYear || 1) + "年" + (g.month || 1) + "月" + g.day + "日·" + s.label;
+  }
+  function pushWorldFeedV66(g, cat, icon, title, detail, alsoChronicle) {
+    ensureV66TimeState(g);
+    const item = {
+      id: "wf_" + Date.now() + "_" + Math.floor(Math.random() * 1e4),
+      dateStr: dateStrV66(g),
+      cat,
+      icon,
+      title,
+      detail
+    };
+    g.worldFeed.unshift(item);
+    if (g.worldFeed.length > 40) g.worldFeed.length = 40;
+    g.worldFeedUnread = Math.min(99, (g.worldFeedUnread || 0) + 1);
+    if (alsoChronicle) logChron(g, "【天下动态】" + title + "：" + detail);
+    return item;
+  }
+  function attendCourtTodayV66(g, openCourtTab) {
+    ensureV66TimeState(g);
+    const wasSkip = g.consecutiveSkipCourt || 0;
+    g.courtAttendedToday = true;
+    g.courtSkippedToday = false;
+    g.consecutiveSkipCourt = 0;
+    const oldEff = g.govEfficiency;
+    g.govEfficiency = clampN(g.govEfficiency + (wasSkip > 0 ? 15 : 8), 60, 100);
+    g.prestige = clampN(num(g.prestige, 50) + 1, 0, 200);
+    if (openCourtTab && typeof UI !== "undefined") {
+      UI.screen = "game";
+      UI.tab = "court";
+      if (!UI.courtSub) UI.courtSub = "ledger";
+    }
+    const effNote = g.govEfficiency > oldEff ? "，政务效率回升至 " + g.govEfficiency + "%" : "";
+    const msg = "🌅 陛下临朝听政！百官肃然，皇威+1" + effNote;
+    if (wasSkip >= 3) {
+      pushWorldFeedV66(g, "朝堂", "🏛️", "圣上重临宣政殿", "百官悬心稍定，朝堂秩序恢复，政务效率回升至 " + g.govEfficiency + "%。", true);
+    }
+    return { ok: true, msg };
+  }
+  function skipCourtTodayV66(g, silent) {
+    ensureV66TimeState(g);
+    if (g.courtSkippedToday) {
+      return { ok: true, msg: "今日已免朝，清晨时辰仍由陛下自由安排。" };
+    }
+    g.courtSkippedToday = true;
+    g.courtAttendedToday = false;
+    g.consecutiveSkipCourt = (g.consecutiveSkipCourt || 0) + 1;
+    const streak = g.consecutiveSkipCourt;
+    let msg = "🍵 今日免朝（不耗时辰），清晨可自由修身、私访或巡幸后宫（连续免朝 " + streak + " 日）";
+    if (streak >= 3) {
+      const targetEff = streak === 3 ? 85 : streak === 4 ? 70 : 60;
+      g.govEfficiency = Math.min(g.govEfficiency, targetEff);
+      let droppedMins = 0;
+      for (const m of g.ministers || []) {
+        if (num(m.moral, 70) >= 82) {
+          m.loyalty = clampN(num(m.loyalty, 75) - (streak >= 5 ? 3 : 2), 10, 100);
+          droppedMins++;
+        }
+      }
+      const evTitle = streak === 3 ? "百官联名上疏请陛下临朝" : streak === 4 ? "地方官署渐生怠政" : "朝纲松弛·权臣渐有擅权之象";
+      const evDetail = "已连续 " + streak + " 日免朝，政务效率降至 " + g.govEfficiency + "%" + (droppedMins ? "，" + droppedMins + " 位直谏清流忠诚微降" : "") + "。重新上朝即可逐步恢复。";
+      pushWorldFeedV66(g, "朝堂", "📜", evTitle, evDetail, true);
+      if (g.v64 && Array.isArray(g.v64.memorials) && g.v64.memorials.length < 8) {
+        g.v64.memorials.unshift({
+          id: "mem_skip_" + Date.now(),
+          title: "急奏：" + evTitle,
+          sender: "都察院御史台",
+          urgent: true,
+          summary: evDetail,
+          options: [
+            { label: "传旨明日必临早朝", effect: "prestige+2" },
+            { label: "命内阁暂代票拟", effect: "silver-5000" }
+          ]
+        });
+      }
+      msg = "⚠️ " + evTitle + "！政务效率降至 " + g.govEfficiency + "%（不耗时辰，仍可自由安排）";
+    }
+    if (!silent) toast2(msg);
+    return { ok: true, streak, govEfficiency: g.govEfficiency, msg };
+  }
+  function tickAutonomousWorldV66(g, meta, cadence) {
+    ensureV66TimeState(g);
+    const prob = cadence === "day" ? 1 : 0.48;
+    if (Math.random() > prob) return null;
+    const pool = ["foreign", "court", "local", "harem"];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick === "foreign") {
+      const fList = typeof getActiveForeignFactionsV49 === "function" ? getActiveForeignFactionsV49(g) : [];
+      if (fList.length > 0) {
+        const f = fList[Math.floor(Math.random() * fList.length)];
+        const roll = Math.random();
+        if (roll < 0.35) {
+          const fc = Object.values(g.cities || {}).find((c) => c.owner === f.id);
+          if (fc) fc.garrison = num(fc.garrison, 3500) + 250;
+          return pushWorldFeedV66(g, "列国", "⚔️", f.name + "整军备战", f.name + "在边境征募新卒并修缮城防，边将呈报需防微杜渐。", false);
+        } else if (roll < 0.7) {
+          const gain = 6e3 + Math.floor(Math.random() * 8e3);
+          g.silver = num(g.silver, 0) + gain;
+          if (g.libu && g.libu.relations && g.libu.relations[f.id]) {
+            g.libu.relations[f.id].score = clampN(num(g.libu.relations[f.id].score, 48) + 3, 0, 100);
+          }
+          return pushWorldFeedV66(g, "列国", "🐫", f.name + "商队抵京互市", f.name + "商旅入关交易，朝廷抽分关税入银 " + fmtWan(gain) + "两。", false);
+        } else {
+          const other = fList.length > 1 ? fList.find((x) => x.id !== f.id) : null;
+          if (other) {
+            return pushWorldFeedV66(g, "列国", "🌍", f.name + "与" + other.name + "边境摩擦", "两国因商路与草场起争执，互派游骑袭扰，暂时无暇南顾。", false);
+          }
+          return pushWorldFeedV66(g, "列国", "🐎", f.name + "游骑试探边关", "我边防总兵严阵以待，击退其斥候数股，军心安稳。", false);
+        }
+      }
+    }
+    if (pick === "court" && Array.isArray(g.ministers) && g.ministers.length > 0) {
+      const upright = g.ministers.find((m) => !m.corrupt && num(m.moral, 70) >= 78) || g.ministers[0];
+      const corrupt = g.ministers.find((m) => m.corrupt || num(m.embezzled, 0) > 0);
+      if (corrupt && Math.random() < 0.5) {
+        const recovered = 5e3 + Math.floor(Math.random() * 7e3);
+        g.silver = num(g.silver, 0) + recovered;
+        corrupt.embezzled = Math.max(0, num(corrupt.embezzled, 0) - recovered);
+        return pushWorldFeedV66(g, "朝堂", "⚖️", upright.name + "密奏弹劾贪吏", upright.name + "察觉 " + corrupt.name + " 账目不清，主动追回官银 " + fmtWan(recovered) + "两入库。", false);
+      }
+      g.prestige = clampN(num(g.prestige, 50) + 1, 0, 200);
+      return pushWorldFeedV66(g, "朝堂", "📜", upright.name + "条陈治国新策", upright.name + "整理地方牍卷并条陈利弊，内阁赞许，皇威微升。", false);
+    }
+    if (pick === "local") {
+      const pCities = Object.keys(g.cities || {}).filter((id) => g.cities[id] && g.cities[id].owner === "player");
+      if (pCities.length > 0) {
+        const cid = pCities[Math.floor(Math.random() * pCities.length)];
+        const st = g.cities[cid];
+        const base = typeof CITIES_BASE !== "undefined" ? CITIES_BASE.find((c) => c.id === cid) : null;
+        const cname = base ? base.name : cid;
+        const r = Math.random();
+        if (r < 0.45) {
+          const gGain = 8e3 + Math.floor(Math.random() * 8e3);
+          g.grain = num(g.grain, 0) + gGain;
+          st.order = clampN(num(st.order, 75) + 1, 0, 100);
+          return pushWorldFeedV66(g, "地方", "🌾", cname + "风调雨顺喜获丰收", cname + "麦稻丰登，地方入库官粮 " + fmtWan(gGain) + "石，治安小幅提升。", false);
+        } else if (r < 0.8) {
+          const sGain = 5e3 + Math.floor(Math.random() * 7e3);
+          g.silver = num(g.silver, 0) + sGain;
+          return pushWorldFeedV66(g, "地方", "🏮", cname + "商肆兴旺", cname + "行商云集，市集繁荣，额外增收商税 " + fmtWan(sGain) + "两。", false);
+        } else {
+          st.order = clampN(num(st.order, 75) - 2, 20, 100);
+          return pushWorldFeedV66(g, "地方", "🚨", cname + "偶发宵小滋扰", cname + "近郊有游匪出没，地方治安微降，知府已派衙役巡防。", false);
+        }
+      }
+    }
+    if (Array.isArray(g.harem) && g.harem.length > 0) {
+      const c1 = g.harem[Math.floor(Math.random() * g.harem.length)];
+      if (g.harem.length >= 2 && Math.random() < 0.5) {
+        const c2 = g.harem.find((x) => x.id !== c1.id) || c1;
+        c1.affection = clampN(num(c1.affection, 60) + 1, 0, 100);
+        return pushWorldFeedV66(g, "后宫", "🌸", c1.name + "与" + c2.name + "御苑品茗", "二妃于琼林苑吟诗赏花，六宫气氛融洽。", false);
+      }
+      g.emperorStamina = clampN(num(g.emperorStamina, 80) + 4, 0, typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120);
+      return pushWorldFeedV66(g, "后宫", "🍵", c1.name + "遣人送来安神参汤", c1.name + "挂念圣躬操劳，特制参汤呈送养心殿，陛下体力+4。", false);
+    }
+    return pushWorldFeedV66(g, "天下", "🌍", "四海升平·驿路通畅", "各地驿站按期呈报平安折，国事井然有序。", false);
+  }
+  if (typeof window !== "undefined") window.tickAutonomousWorldV66 = tickAutonomousWorldV66;
+  function advanceSlotV66(g, opts) {
+    ensureV66TimeState(g);
+    opts = opts || {};
+    if (g.slot === 0 && !g.courtAttendedToday && !g.courtSkippedToday) {
+      skipCourtTodayV66(g, true);
+    }
+    if (g.slot < 3) {
+      g.slot += 1;
+      g.dayPhase = SLOTS_V66[g.slot].key;
+      tickAutonomousWorldV66(g, typeof META !== "undefined" ? META : null, "slot");
+      const s = SLOTS_V66[g.slot];
+      if (!opts.silent) {
+        toast2(s.icon + " 步入 " + g.day + "日 · " + s.label + (opts.reason ? "（" + opts.reason + "）" : ""));
+      }
+      return { ok: true, slot: g.slot, day: g.day, monthChanged: false };
+    }
+    g.slot = 0;
+    g.dayPhase = "morning";
+    g.courtAttendedToday = false;
+    g.courtSkippedToday = false;
+    if (!g.nightActed) {
+      g.emperorStamina = Math.min(typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120, num(g.emperorStamina, 80) + 12);
+    }
+    g.nightActed = false;
+    if (g.day < DAYS_PER_MONTH_V66) {
+      g.day += 1;
+      tickAutonomousWorldV66(g, typeof META !== "undefined" ? META : null, "day");
+      if (!opts.silent) {
+        toast2("🌅 新的一天：" + g.era + g.reignYear + "年" + g.month + "月" + g.day + "日 · 清晨（可自由选择上朝或免朝）");
+      }
+      return { ok: true, slot: 0, day: g.day, monthChanged: false };
+    }
+    g.day = 1;
+    const res = advanceMonth(g, typeof META !== "undefined" ? META : null);
+    ensureV66TimeState(g);
+    g.day = 1;
+    g.slot = 0;
+    g.dayPhase = "morning";
+    g.courtAttendedToday = false;
+    g.courtSkippedToday = false;
+    tickAutonomousWorldV66(g, typeof META !== "undefined" ? META : null, "day");
+    if (typeof saveGameSlot === "function") saveGameSlot(g, "auto");
+    if (!opts.silent) {
+      toast2(res && res.msg ? res.msg : "🌅 步入新月：" + g.era + g.reignYear + "年" + g.month + "月1日 · 清晨");
+    }
+    return { ok: true, slot: 0, day: 1, monthChanged: true, res };
+  }
+  function advanceMonthDirectV66(g) {
+    ensureV66TimeState(g);
+    tickAutonomousWorldV66(g, typeof META !== "undefined" ? META : null, "day");
+    const res = advanceMonth(g, typeof META !== "undefined" ? META : null);
+    ensureV66TimeState(g);
+    g.day = 1;
+    g.slot = 0;
+    g.dayPhase = "morning";
+    g.courtAttendedToday = false;
+    g.courtSkippedToday = false;
+    if (typeof saveGameSlot === "function") saveGameSlot(g, "auto");
+    toast2(res && res.msg ? res.msg : "🌅 已推进至 " + g.era + g.reignYear + "年" + g.month + "月1日 · 清晨");
+    return { ok: true, monthChanged: true, res };
+  }
+  if (typeof advancePhaseV49 === "function") {
+    advancePhaseV49 = function() {
+      const r = advanceSlotV66(G);
+      if (typeof render === "function") render();
+      return r;
+    };
+  }
+  const CENTRAL_OFFICE_SKILLS_V66 = {
+    gong: {
+      stats: ["tech", "moral", "adm"],
+      skills: [
+        { name: "匠心", label: "建造提速", vals: [5, 8, 12], unit: "%", modKey: "buildRed", scale: 0.01 },
+        { name: "节省", label: "兵器耗银", vals: [-5, -8, -12], unit: "%", modKey: "weaponCostCut", scale: -0.01 },
+        { name: "借势", label: "兵器上限", vals: [5, 8, 12], unit: "%", modKey: "weaponCapBonus", scale: 0.01 }
+      ]
+    },
+    marshal: {
+      stats: ["cmd", "war", "sch"],
+      skills: [
+        { name: "统帅", label: "全军攻击", vals: [4, 8, 12], unit: "%", modKey: "combat", scale: 0.01 },
+        { name: "铁壁", label: "全军防血", vals: [4, 8, 12], unit: "%", modKey: "casualtyCut", scale: 0.01 },
+        { name: "神行", label: "攻城效率", vals: [5, 10, 15], unit: "%", modKey: "siegeBonus", scale: 0.01 }
+      ]
+    },
+    pm: {
+      stats: ["adm", "sch", "moral"],
+      skills: [
+        { name: "统御百官", label: "政务税收", vals: [4, 8, 12], unit: "%", modKey: "tax", scale: 0.01 },
+        { name: "调和鼎鼐", label: "全朝忠诚", vals: [3, 6, 10], unit: "", modKey: "loyaltyBonus", scale: 1 },
+        { name: "减灾赈济", label: "灾损减免", vals: [-10, -20, -30], unit: "%", modKey: "disasterCut", scale: -0.01 }
+      ]
+    },
+    hu: {
+      stats: ["adm", "sch", "tech"],
+      skills: [
+        { name: "理财", label: "田赋商税", vals: [5, 9, 14], unit: "%", modKey: "tax", scale: 0.01 },
+        { name: "盐铁", label: "矿业作坊", vals: [6, 12, 18], unit: "%", modKey: "workshop", scale: 0.01 },
+        { name: "开源", label: "贸易利润", vals: [8, 15, 22], unit: "%", modKey: "trade", scale: 0.01 }
+      ]
+    },
+    li: {
+      stats: ["adm", "moral", "sch"],
+      skills: [
+        { name: "举贤", label: "科举名臣率", vals: [4, 8, 12], unit: "%", modKey: "examFamousBonus", scale: 0.01 },
+        { name: "考课", label: "举子下限", vals: [3, 5, 8], unit: "", modKey: "examMoral", scale: 1 },
+        { name: "清流", label: "百官贪腐", vals: [-15, -25, -35], unit: "%", modKey: "corruptCut", scale: -0.01 }
+      ]
+    },
+    li2: {
+      stats: ["sch", "moral", "adm"],
+      skills: [
+        { name: "柔远", label: "外交索贡", vals: [8, 15, 22], unit: "%", modKey: "tributeBonus", scale: 0.01 },
+        { name: "礼乐", label: "民心皇威", vals: [5, 10, 15], unit: "%", modKey: "popularity", scale: 0.01 },
+        { name: "祈福", label: "祭祀减灾", vals: [-10, -20, -30], unit: "%", modKey: "disasterCut", scale: -0.01 }
+      ]
+    },
+    bing: {
+      stats: ["cmd", "war", "adm"],
+      skills: [
+        { name: "练兵", label: "新兵训练", vals: [6, 12, 18], unit: "", modKey: "morale", scale: 1 },
+        { name: "募勇", label: "征兵上限", vals: [8, 15, 22], unit: "%", modKey: "recruitCapBonus", scale: 0.01 },
+        { name: "节饷", label: "军费维护", vals: [-5, -10, -15], unit: "%", modKey: "upkeepCut", scale: -0.01 }
+      ]
+    },
+    xing: {
+      stats: ["sch", "moral", "adm"],
+      skills: [
+        { name: "明刑", label: "全国治安", vals: [4, 8, 12], unit: "", modKey: "securityBonus", scale: 1 },
+        { name: "肃贪", label: "查抄追赃", vals: [15, 30, 45], unit: "%", modKey: "spyLoot", scale: 0.01 },
+        { name: "威慑", label: "叛乱抑制", vals: [-15, -25, -35], unit: "%", modKey: "rebelCut", scale: -0.01 }
+      ]
+    },
+    taifu: {
+      stats: ["adm", "sch", "moral"],
+      skills: [
+        { name: "传道", label: "皇嗣资质", vals: [5, 10, 15], unit: "%", modKey: "examMoral", scale: 0.5 },
+        { name: "育德", label: "宗室威望", vals: [4, 8, 12], unit: "", modKey: "loyaltyBonus", scale: 0.5 }
+      ]
+    }
+  };
+  function getOfficeAvgStatV66(m, offId) {
+    const cfg = CENTRAL_OFFICE_SKILLS_V66[offId];
+    if (!m || !cfg) return 70;
+    const sum = cfg.stats.reduce((acc, k) => acc + num(m[k], 65), 0);
+    return Math.round(sum / cfg.stats.length);
+  }
+  if (typeof getOfficeTier === "function") {
+    getOfficeTier = function(m, officeId) {
+      if (!m) return 0;
+      const avg = getOfficeAvgStatV66(m, officeId);
+      if (avg >= 92) return 3;
+      if (avg >= 85) return 2;
+      return 1;
+    };
+  }
+  function formatOfficeSkillLineV66(m, offId) {
+    const cfg = CENTRAL_OFFICE_SKILLS_V66[offId];
+    if (!m || !cfg) return "";
+    const tier = getOfficeTier(m, offId);
+    const idx = clampN(tier - 1, 0, 2);
+    const avg = getOfficeAvgStatV66(m, offId);
+    const parts = cfg.skills.map((sk) => {
+      const v = sk.vals[idx];
+      const sign = v > 0 ? "+" : "";
+      return sk.name + "·" + sk.label + sign + v + sk.unit;
+    });
+    return "官技生效（" + tier + "级｜均" + avg + "）：" + parts.join(" ｜ ");
+  }
+  function scoreMinisterForOfficeV66(m, offId) {
+    const cfg = CENTRAL_OFFICE_SKILLS_V66[offId];
+    if (!m || !cfg) return -999;
+    const avg = getOfficeAvgStatV66(m, offId);
+    const primary = num(m[cfg.stats[0]], 65);
+    let score = avg * 0.65 + primary * 0.35;
+    if (m.office === offId) score += 50;
+    else if (m.office && CENTRAL_OFFICE_SKILLS_V66[m.office] && m.office !== offId) {
+      score -= 40;
+    }
+    if ((offId === "marshal" || offId === "bing") && num(m.cmd, 60) < 75 && num(m.war, 60) < 75) score -= 30;
+    if (offId === "gong" && num(m.tech, 60) >= 90) score += 25;
+    if (m.corrupt) score -= 22;
+    if (num(m.amb, 10) >= 38 && (offId === "pm" || offId === "marshal" || offId === "hu")) score -= 18;
+    return Math.round(score * 10) / 10;
+  }
+  function autoAssignCentralOfficesV66(g) {
+    if (!g || !Array.isArray(g.ministers) || !g.offices) return { ok: false, msg: "暂无朝臣可排官" };
+    const officeIds = ["pm", "marshal", "gong", "hu", "li", "li2", "bing", "xing", "taifu"];
+    const pool = g.ministers.filter((m) => m && !m.dead);
+    const pairs = [];
+    for (const offId of officeIds) {
+      for (const m of pool) {
+        pairs.push({ offId, m, score: scoreMinisterForOfficeV66(m, offId) });
+      }
+    }
+    pairs.sort((a, b) => b.score - a.score);
+    const assignedOff = /* @__PURE__ */ new Set();
+    const assignedMin = /* @__PURE__ */ new Set();
+    for (const k of officeIds) g.offices[k] = null;
+    for (const p of pairs) {
+      if (assignedOff.has(p.offId) || assignedMin.has(p.m.id)) continue;
+      g.offices[p.offId] = p.m.id;
+      assignedOff.add(p.offId);
+      assignedMin.add(p.m.id);
+    }
+    return { ok: true, count: assignedOff.size, msg: "🏛️ 已按属性与专长一键最优排定 " + assignedOff.size + " 席中枢官职！" };
+  }
+  const WUXING_BUFFS_V66 = [
+    { id: "wx_qinglong", name: "青龙东升", desc: "田赋 +8%、粮产 +8%", mod: { tax: 0.08, grain: 0.08 } },
+    { id: "wx_baihu", name: "白虎镇边", desc: "全军战力 +8%、攻城 +8%", mod: { combat: 0.08, siegeBonus: 0.08 } },
+    { id: "wx_zhuque", name: "朱雀呈祥", desc: "商税 +10%、民心 +6%", mod: { trade: 0.1, popularity: 0.06 } },
+    { id: "wx_xuanwu", name: "玄武固疆", desc: "城防 +15%、战损 -8%", mod: { wallBonus: 0.15, casualtyCut: 0.08 } },
+    { id: "wx_qilin", name: "麒麟降世", desc: "科举举子下限 +5、全朝忠诚 +4", mod: { examMoral: 5, loyaltyBonus: 4 } },
+    { id: "wx_fenghuang", name: "凤凰来仪", desc: "外交索贡 +15%、商税 +8%", mod: { tributeBonus: 0.15, trade: 0.08 } },
+    { id: "wx_ganlu", name: "甘露降庭", desc: "灾害减免 +20%、粮产 +10%", mod: { disasterCut: 0.2, grain: 0.1 } },
+    { id: "wx_ziwei", name: "紫微高照", desc: "田赋 +6%、战力 +6%、建造提速 +6%", mod: { tax: 0.06, combat: 0.06, buildRed: 0.06 } },
+    { id: "wx_tiangong", name: "天工降灵", desc: "建造提速 +12%、工匠池 +600", mod: { buildRed: 0.12, craftsmen: 600 } },
+    { id: "wx_shenji", name: "霹雳星落", desc: "火器战力 +14%、兵器产量 +12%", mod: { firePow: 0.14, weaponYield: 0.12 } },
+    { id: "wx_sihai", name: "四海归心", desc: "叛乱抑制 +18%、民心 +8%", mod: { rebelCut: 0.18, popularity: 0.08 } },
+    { id: "wx_jinmai", name: "金脉通商", desc: "矿业作坊 +15%、商税 +8%", mod: { workshop: 0.15, trade: 0.08 } },
+    { id: "wx_wuku", name: "武库充盈", desc: "军费维护 -10%、士气 +8", mod: { upkeepCut: 0.1, morale: 8 } },
+    { id: "wx_wenqu", name: "文曲耀世", desc: "科举名臣率 +10%、举子下限 +4", mod: { examFamousBonus: 0.1, examMoral: 4 } },
+    { id: "wx_baochuan", name: "海若安澜", desc: "水师战力 +15%、海贸收益 +12%", mod: { navPow: 0.15, trade: 0.12 } },
+    { id: "wx_changshou", name: "南极仙辉", desc: "补给耗粮 -12%、灾害减免 +15%", mod: { supplyCut: 0.12, disasterCut: 0.15 } }
+  ];
+  const MECHANIC_CARDS_UPGRADE_V66 = [
+    // 经济/税制机制
+    {
+      id: "pc_jj_yitiaobian",
+      name: "一条鞭法",
+      cat: "经济",
+      type: "permanent",
+      rarity: "gold",
+      starter: true,
+      costSilver: 45e3,
+      desc: "【机制卡】赋役折银：重税/强征民心跌幅减半，全国商税 +22%、田赋 +8%。",
+      mod: { trade: 0.22, tax: 0.08 },
+      mechKey: "yitiaobian"
+    },
+    {
+      id: "pc_jj_tanding",
+      name: "摊丁入亩",
+      cat: "经济",
+      type: "permanent",
+      rarity: "gold",
+      starter: true,
+      costSilver: 55e3,
+      desc: "【机制卡】废除人头丁税：人口自然增速 +80%，田赋按地亩稳增 +15%。",
+      mod: { tax: 0.15, grain: 0.08 },
+      mechKey: "tanding"
+    },
+    {
+      id: "pc_ns_quanke",
+      name: "工商一体",
+      cat: "经济",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 4e4,
+      desc: "【机制卡】商税返利：每次城池建设额外返还 15% 建设银两，商业收益 +18%。",
+      mod: { trade: 0.18, buildRefund: 0.15 },
+      mechKey: "gongshang"
+    },
+    {
+      id: "pc_gw_kaogong",
+      name: "考工记",
+      cat: "格物",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 48e3,
+      desc: "【机制卡】百工兴作：工匠池上限 +1500，全国营建与兵器制造同步提速 20%。",
+      mod: { craftsmen: 1500, buildRed: 0.2, weaponYield: 0.2 },
+      mechKey: "kaogong"
+    },
+    // 政治/分封/监察/人才机制
+    {
+      id: "pc_cz_fenfeng",
+      name: "分封制",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 4e4,
+      desc: "【机制卡】解锁主动指令【分封诸侯】：分封宗室/功臣建藩，每季自动朝贡银粮并战时助战。",
+      mod: { prestige: 5, tributeBonus: 0.15 },
+      mechKey: "fenfeng",
+      activeCmd: { id: "fenfeng", icon: "👑", label: "分封诸侯", cd: 6 }
+    },
+    {
+      id: "pc_cz_tuien",
+      name: "推恩令",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 42e3,
+      desc: "【机制卡】解锁主动指令【推恩削藩】：和平收回藩地/压低叛乱风险并充盈国库。",
+      mod: { rebelCut: 0.22 },
+      mechKey: "tuien",
+      activeCmd: { id: "tuien", icon: "⚖️", label: "推恩削藩", cd: 6 }
+    },
+    {
+      id: "pc_v51_jinyi",
+      name: "锦衣卫",
+      cat: "权谋",
+      type: "permanent",
+      rarity: "gold",
+      starter: true,
+      costSilver: 45e3,
+      desc: "【机制卡】解锁主动指令【密探查贪抄家】：抄查贪腐大臣，追缴巨额银两入库并震慑百官降贪腐。",
+      mod: { spySpeed: 0.25, spyLoot: 0.3, corruptCut: 0.2 },
+      mechKey: "jinyiwei",
+      activeCmd: { id: "jinyi_raid", icon: "🗡️", label: "锦衣卫抄家", cd: 3 }
+    },
+    {
+      id: "pc_cz_xingsheng",
+      name: "行省制",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 5e4,
+      desc: "【机制卡】行省统御：全国知府与总兵全属性 +5，且中枢 8 大官职「1/2/3级官技」效果额外放大 +20%。",
+      mod: { tax: 0.06, centralOfficeBoost: 0.2 },
+      mechKey: "xingsheng"
+    },
+    {
+      id: "pc_kj_gaige",
+      name: "科举改革",
+      cat: "科举",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 42e3,
+      desc: "【机制卡】抡才大典：科举殿试金榜人数 +2、举子属性下限 +6，连续 3 次未出名臣第 4 次必出名臣保底。",
+      mod: { examMoral: 6, examFamousBonus: 0.12 },
+      mechKey: "keju_reform"
+    },
+    {
+      id: "pc_kj_sangu",
+      name: "三顾茅庐",
+      cat: "科举",
+      type: "cooldown",
+      rarity: "gold",
+      starter: true,
+      cd: 18,
+      costSilver: 4e4,
+      desc: "【机制卡】颁行后立即触发名臣拜访事件，延请 1 名高才近臣入朝且忠诚拉满。",
+      mod: {},
+      mechKey: "sangu"
+    },
+    // 军事/军制/兵种机制
+    {
+      id: "pc_js_shenji",
+      name: "神机营",
+      cat: "军事",
+      type: "permanent",
+      rarity: "gold",
+      starter: true,
+      costSilver: 52e3,
+      desc: "【机制卡】解锁精锐火器编制「神机火器营」，攻城火力与野战火器杀伤 +25%。",
+      mod: { firePow: 0.25, siegeBonus: 0.15 },
+      mechKey: "shenji"
+    },
+    {
+      id: "pc_v51_fubing",
+      name: "府兵制",
+      cat: "军事",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 45e3,
+      desc: "【机制卡】寓兵于农：常备军维护费 -35%，且征兵不降城池农业产值。",
+      mod: { upkeepCut: 0.35, recruitCut: 0.12 },
+      mechKey: "fubing"
+    },
+    {
+      id: "pc_v51_mubing",
+      name: "募兵制",
+      cat: "军事",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 4e4,
+      desc: "【机制卡】精锐募兵：单次征兵量 +60%，新兵初始训练度 +20。",
+      mod: { recruitCapBonus: 0.6, morale: 12 },
+      mechKey: "mubing"
+    },
+    {
+      id: "pc_ns_quyuanli",
+      name: "阅兵戍边",
+      cat: "军事",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 38e3,
+      desc: "【机制卡】解锁主动指令【京师大阅兵】：全军士气与战力大幅跃升并震慑周边强敌降低宣战倾向。",
+      mod: { morale: 10, combat: 0.08 },
+      mechKey: "yuebing",
+      activeCmd: { id: "parade", icon: "🚩", label: "京师大阅兵", cd: 6 }
+    },
+    {
+      id: "pc_js_xingtu",
+      name: "刑徒充军",
+      cat: "军事",
+      type: "permanent",
+      rarity: "blue",
+      starter: true,
+      costSilver: 25e3,
+      desc: "【机制卡】解锁主动指令【征调刑徒】：一键将天牢囚犯编入军旅快速补兵。",
+      mod: { recruitCut: 0.15 },
+      mechKey: "xingtu",
+      activeCmd: { id: "convicts", icon: "⛓️", label: "征调刑徒", cd: 4 }
+    },
+    // 外交/奇遇/路线机制
+    {
+      id: "pc_v51_zhenghe",
+      name: "郑和下西洋",
+      cat: "经济",
+      type: "permanent",
+      rarity: "gold",
+      starter: true,
+      costSilver: 55e3,
+      desc: "【机制卡】解锁主动指令【派遣宝船船队】：定期带回巨额海外贸易银两、珍宝与外邦好感。",
+      mod: { trade: 0.16, navPow: 0.18 },
+      mechKey: "zhenghe",
+      activeCmd: { id: "zhenghe", icon: "⛵", label: "派遣宝船船队", cd: 6 }
+    },
+    {
+      id: "pc_ns_caoyun",
+      name: "驱虎吞狼",
+      cat: "权谋",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 38e3,
+      desc: "【机制卡】解锁主动指令【离间挑拨】：挑动两个外邦爆发战争互相消耗国力。",
+      mod: { spySpeed: 0.15 },
+      mechKey: "quhu",
+      activeCmd: { id: "quhu", icon: "🐺", label: "离间挑拨", cd: 6 }
+    },
+    {
+      id: "pc_v51_qm14",
+      name: "远交近攻",
+      cat: "权谋",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 42e3,
+      desc: "【机制卡】远交近攻：自动提升远邦好感并开启通商收益 +20%，对邻国攻城战力 +20%。",
+      mod: { trade: 0.2, siegeBonus: 0.2, combat: 0.08 },
+      mechKey: "yuanjiao"
+    },
+    {
+      id: "pc_cz_wuxing",
+      name: "五行谶纬",
+      cat: "朝政",
+      type: "cooldown",
+      cd: 12,
+      rarity: "gold",
+      starter: true,
+      costSilver: 48e3,
+      desc: "【机制卡】解锁主动指令【观象求瑞】（冷却12月）：随机授予 1 项强力永久祥瑞 Buff（共 16 种祥瑞）。",
+      mod: {},
+      mechKey: "wuxing",
+      activeCmd: { id: "wuxing", icon: "🔮", label: "观象求瑞", cd: 12 }
+    },
+    {
+      id: "pc_ns_qingmiao",
+      name: "寻仙问道",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 4e4,
+      desc: "【机制卡】解锁主动指令【炼丹延寿】：延年益寿、大幅提升皇帝体魄与精力。",
+      mod: { popularity: 0.04 },
+      mechKey: "xunxian",
+      activeCmd: { id: "xunxian", icon: "⚗️", label: "炼丹延寿", cd: 6 }
+    },
+    {
+      id: "pc_v51_fenshu",
+      name: "焚书坑儒",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 36e3,
+      desc: "【机制卡·路线】法家铁腕：叛乱抑制 +25%、查贪效率 +20%、田赋 +10%，民心小幅承压。",
+      mod: { rebelCut: 0.25, spySpeed: 0.2, tax: 0.1 },
+      mechKey: "fenshu"
+    },
+    {
+      id: "pc_ns_tongche",
+      name: "独尊儒术",
+      cat: "朝政",
+      type: "permanent",
+      rarity: "purple",
+      starter: true,
+      costSilver: 36e3,
+      desc: "【机制卡·路线】文治教化：科举文才下限 +6、民心增速 +15%、全朝忠诚 +6。",
+      mod: { examMoral: 6, popularity: 0.15, loyaltyBonus: 6 },
+      mechKey: "duzun"
+    }
+  ];
+  const MECHANIC_ID_SET_V66 = new Set(MECHANIC_CARDS_UPGRADE_V66.map((x) => x.id));
+  function applyMechanicPolicyOverhaulV66() {
+    if (typeof POLICY_CARDS === "undefined" || !Array.isArray(POLICY_CARDS)) return;
+    for (const up of MECHANIC_CARDS_UPGRADE_V66) {
+      const target = POLICY_CARDS.find((c) => c.id === up.id);
+      if (target) {
+        Object.assign(target, up, { isMechanic: true, mechTag: "机制卡" });
+      }
+    }
+    if (typeof META !== "undefined" && META && META.owned && META.owned.policies) {
+      for (const up of MECHANIC_CARDS_UPGRADE_V66) {
+        if (!META.owned.policies[up.id]) META.owned.policies[up.id] = 1;
+      }
+    }
+  }
+  applyMechanicPolicyOverhaulV66();
+  function isPolicyActiveV66(g, cardId) {
+    if (!g) return false;
+    if (g.activePolicies && typeof g.activePolicies === "object" && g.activePolicies[cardId] !== void 0) return true;
+    if (Array.isArray(g.permanentPolicies) && g.permanentPolicies.includes(cardId)) return true;
+    if (Array.isArray(g.sustainedPolicies) && g.sustainedPolicies.some((x) => x && x.id === cardId)) return true;
+    return false;
+  }
+  function getActiveMechanicCommandsV66(g) {
+    ensureV66TimeState(g);
+    const cmds = [];
+    for (const up of MECHANIC_CARDS_UPGRADE_V66) {
+      if (!up.activeCmd) continue;
+      if (isPolicyActiveV66(g, up.id)) {
+        const cdLeft = Math.max(0, num(g.v66.cmdCd[up.activeCmd.id], 0));
+        cmds.push({
+          cardId: up.id,
+          cardName: up.name,
+          id: up.activeCmd.id,
+          icon: up.activeCmd.icon,
+          label: up.activeCmd.label,
+          cd: up.activeCmd.cd,
+          cdLeft
+        });
+      }
+    }
+    return cmds;
+  }
+  function executeMechanicCommandV66(g, cmdId) {
+    ensureV66TimeState(g);
+    const up = MECHANIC_CARDS_UPGRADE_V66.find((x) => x.activeCmd && x.activeCmd.id === cmdId);
+    if (!up || !isPolicyActiveV66(g, up.id)) return { ok: false, msg: "请先在早朝颁行《" + (up ? up.name : "对应机制卡") + "》" };
+    const cdLeft = Math.max(0, num(g.v66.cmdCd[cmdId], 0));
+    if (cdLeft > 0) return { ok: false, msg: "【" + up.activeCmd.label + "】尚在冷却中，还需 " + cdLeft + " 月" };
+    let msg = "";
+    if (cmdId === "fenfeng") {
+      const fiefName = ["燕藩", "秦藩", "晋藩", "齐藩", "楚藩", "蜀藩"][g.v66.fiefs.length % 6];
+      g.v66.fiefs.push({ name: fiefName, turn: num(g.turn, 1) });
+      g.prestige = clampN(num(g.prestige, 50) + 6, 0, 200);
+      g.silver = num(g.silver, 0) + 5e4;
+      g.grain = num(g.grain, 0) + 4e4;
+      msg = "👑 分封【" + fiefName + "】建藩！首献朝贡银 5.0万两、粮 4.0万石，此后每季自动朝贡！";
+      pushWorldFeedV66(g, "朝堂", "👑", "敕封" + fiefName, msg, true);
+    } else if (cmdId === "tuien") {
+      const reclaimed = g.v66.fiefs.length > 0 ? g.v66.fiefs.pop().name : "地方豪藩";
+      g.silver = num(g.silver, 0) + 12e4;
+      g.prestige = clampN(num(g.prestige, 50) + 8, 0, 200);
+      for (const cid of Object.keys(g.cities || {})) {
+        if (g.cities[cid].owner === "player") g.cities[cid].order = clampN(num(g.cities[cid].order, 75) + 3, 0, 100);
+      }
+      msg = "⚖️ 推恩削藩成功！和平收编【" + reclaimed + "】，国库入银 12.0万两，全国治安+3、皇威+8！";
+      pushWorldFeedV66(g, "朝堂", "⚖️", "推恩削藩大成", msg, true);
+    } else if (cmdId === "jinyi_raid") {
+      const target = (g.ministers || []).find((m) => m.corrupt || num(m.embezzled, 0) > 0) || (g.ministers || []).slice().sort((a, b) => num(b.amb, 0) - num(a.amb, 0))[0];
+      const loot = target ? 95e3 + num(target.embezzled, 0) + num(target.amb, 15) * 1200 : 9e4;
+      g.silver = num(g.silver, 0) + loot;
+      if (target) {
+        target.corrupt = false;
+        target.embezzled = 0;
+      }
+      msg = "🗡️ 锦衣卫密探查贪抄家！查抄" + (target ? "【" + target.name + "】府邸" : "贪官私产") + "，追缴赃银 " + fmtWan(loot) + "两入库，百官震慑！";
+      pushWorldFeedV66(g, "朝堂", "🗡️", "锦衣卫查贪抄家", msg, true);
+    } else if (cmdId === "parade") {
+      for (const a of g.armies || []) {
+        a.morale = clampN(num(a.morale, 80) + 15, 0, 100);
+        a.training = clampN(num(a.training, 50) + 8, 0, 100);
+      }
+      g.prestige = clampN(num(g.prestige, 50) + 10, 0, 200);
+      if (g.incomingInvasion) g.incomingInvasion.monthsLeft = num(g.incomingInvasion.monthsLeft, 1) + 2;
+      msg = "🚩 京师大阅兵！全军士气+15、训练+8、皇威+10，周边强敌震慑不敢轻犯！";
+      pushWorldFeedV66(g, "军事", "🚩", "京师大阅兵震慑四夷", msg, true);
+    } else if (cmdId === "convicts") {
+      const addT = 1800;
+      if (!g.military) g.military = { trainedTroops: 0, training: 45 };
+      g.military.trainedTroops = num(g.military.trainedTroops, 0) + addT;
+      if (g.xingbu && Array.isArray(g.xingbu.cases) && g.xingbu.cases.length > 0) g.xingbu.cases.pop();
+      msg = "⛓️ 征调刑徒充军！大牢囚犯编伍入营，立增在营兵力 " + addT + " 人！";
+      pushWorldFeedV66(g, "军事", "⛓️", "刑徒充军补齐边防", msg, true);
+    } else if (cmdId === "zhenghe") {
+      const gain = 15e4;
+      g.silver = num(g.silver, 0) + gain;
+      g.prestige = clampN(num(g.prestige, 50) + 6, 0, 200);
+      if (g.cultivation && g.cultivation.inventory) {
+        g.cultivation.inventory["海外珊瑚宝瓶"] = num(g.cultivation.inventory["海外珊瑚宝瓶"], 0) + 1;
+      }
+      if (g.libu && g.libu.relations) {
+        for (const k of Object.keys(g.libu.relations)) {
+          g.libu.relations[k].score = clampN(num(g.libu.relations[k].score, 50) + 8, 0, 100);
+        }
+      }
+      msg = "⛵ 宝船船队满载归航！入银 15.0万两、获珍宝【海外珊瑚宝瓶】×1、诸邦好感+8！";
+      pushWorldFeedV66(g, "列国", "⛵", "宝船远航满载而归", msg, true);
+    } else if (cmdId === "quhu") {
+      const fList = typeof getActiveForeignFactionsV49 === "function" ? getActiveForeignFactionsV49(g) : [];
+      if (fList.length >= 2) {
+        const a = fList[0], b = fList[1];
+        for (const c of Object.values(g.cities || {})) {
+          if (c.owner === a.id || c.owner === b.id) c.garrison = Math.max(1200, Math.round(num(c.garrison, 3500) * 0.85));
+        }
+        msg = "🐺 离间挑拨得手！【" + a.name + "】与【" + b.name + "】爆发边境大战，两国守军各自折损 15%！";
+      } else {
+        g.prestige = clampN(num(g.prestige, 50) + 5, 0, 200);
+        msg = "🐺 暗使挑动边部内讧，敌势大挫，皇威+5！";
+      }
+      pushWorldFeedV66(g, "列国", "🐺", "驱虎吞狼·外邦互殴", msg, true);
+    } else if (cmdId === "wuxing") {
+      const owned = new Set(g.v66.wuxingBuffs.map((x) => x.id));
+      const avail = WUXING_BUFFS_V66.filter((x) => !owned.has(x.id));
+      const pool = avail.length > 0 ? avail : WUXING_BUFFS_V66;
+      const b = pool[Math.floor(Math.random() * pool.length)];
+      g.v66.wuxingBuffs.push({ id: b.id, name: b.name, desc: b.desc, mod: b.mod });
+      msg = "🔮 观象求瑞大吉！获永久祥瑞【" + b.name + "】（" + b.desc + "）！";
+      pushWorldFeedV66(g, "天下", "🔮", "天降祥瑞·" + b.name, msg, true);
+    } else if (cmdId === "xunxian") {
+      g.emperorLifespan = num(g.emperorLifespan, 240) + 6;
+      g.emperorHealth = clampN(num(g.emperorHealth, 85) + 8, 0, 100);
+      g.emperorStamina = clampN(num(g.emperorStamina, 80) + 20, 0, typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120);
+      msg = "⚗️ 炼丹延寿功成！圣寿余寿+6月、健康+8、体力+20！";
+      pushWorldFeedV66(g, "天下", "⚗️", "御前炼丹延寿", msg, true);
+    }
+    g.v66.cmdCd[cmdId] = up.activeCmd.cd;
+    return { ok: true, msg };
+  }
+  if (typeof getActiveMods === "function") {
+    const _origGetActiveModsV66 = getActiveMods;
+    getActiveMods = function(g, meta) {
+      const m = _origGetActiveModsV66(g, meta);
+      if (!m || !g) return m;
+      const extraKeys = ["buildCostCut", "buildRefund", "weaponYield", "weaponCostCut", "weaponCapBonus", "examFamousBonus", "corruptCut", "tributeBonus", "recruitCapBonus", "securityBonus", "centralOfficeBoost"];
+      for (const k of extraKeys) if (typeof m[k] !== "number") m[k] = 0;
+      for (const min of g.ministers || []) {
+        if (typeof isMinisterStarActive === "function" && isMinisterStarActive(g, min) && min.starMod) {
+          for (const k of extraKeys) {
+            if (typeof min.starMod[k] === "number") m[k] += min.starMod[k];
+          }
+        }
+      }
+      const boost = isPolicyActiveV66(g, "pc_cz_xingsheng") ? 1.2 : 1;
+      for (const [offId, minId] of Object.entries(g.offices || {})) {
+        if (!minId) continue;
+        const min = (g.ministers || []).find((x) => x.id === minId);
+        if (!min) continue;
+        const cfg = CENTRAL_OFFICE_SKILLS_V66[offId];
+        if (!cfg) continue;
+        const tier = getOfficeTier(min, offId);
+        const idx = clampN(tier - 1, 0, 2);
+        for (const sk of cfg.skills) {
+          const val = sk.vals[idx] * sk.scale * boost;
+          if (typeof m[sk.modKey] === "number") m[sk.modKey] += val * 0.5;
+        }
+      }
+      if (g.v66 && Array.isArray(g.v66.wuxingBuffs)) {
+        for (const wb of g.v66.wuxingBuffs) {
+          if (!wb || !wb.mod) continue;
+          for (const [k, v] of Object.entries(wb.mod)) {
+            if (typeof v === "number") m[k] = num(m[k], 0) + v;
+          }
+        }
+      }
+      const empCharm = num(g.stats && g.stats.charm, 0);
+      if (empCharm >= 200) {
+        const diffC = empCharm - 200;
+        m.examFamousBonus += Math.min(0.1, diffC * 2e-4);
+        m.charmBonus = num(m.charmBonus, 0) + Math.min(0.12, diffC * 24e-5);
+        m.tributeBonus += Math.min(0.12, diffC * 24e-5);
+      }
+      const empLit = num(g.stats && (g.stats.lit != null ? g.stats.lit : g.stats.intel), 0);
+      if (empLit >= 200) {
+        const diffL = empLit - 200;
+        m.examFamousBonus += Math.min(0.12, diffL * 24e-5);
+        m.examMoral += Math.min(8, Math.floor(diffL * 0.016));
+      }
+      const empWar = num(g.stats && g.stats.war, 0);
+      if (empWar >= 200) m.combat += Math.min(0.25, (empWar - 200) * 5e-4);
+      const empArt = num(g.stats && (g.stats.art != null ? g.stats.art : g.stats.talent), 0);
+      if (empArt >= 200) m.charmBonus = num(m.charmBonus, 0) + Math.min(0.12, (empArt - 200) * 24e-5);
+      const empMoral = num(g.stats && g.stats.moral, 0);
+      if (empMoral >= 200) {
+        m.disasterCut = Math.min(0.65, num(m.disasterCut, 0) + Math.min(0.2, (empMoral - 200) * 4e-4));
+        m.popularity = num(m.popularity, 0) + Math.min(0.12, (empMoral - 200) * 24e-5);
+      }
+      m.buildCostCut = Math.min(0.45, num(m.buildCostCut, 0));
+      m.buildRefund = Math.min(0.35, num(m.buildRefund, 0));
+      m.buildRed = Math.min(0.8, num(m.buildRed, 0));
+      m.upkeepCut = Math.min(0.65, num(m.upkeepCut, 0));
+      return m;
+    };
+  }
+  if (typeof getFamousMinisterRateV4 === "function") {
+    const _origFamousRateV66 = getFamousMinisterRateV4;
+    getFamousMinisterRateV4 = function(g, mode) {
+      let base = _origFamousRateV66(g, mode);
+      try {
+        if (g && g.stats) {
+          const lit = num(g.stats.lit != null ? g.stats.lit : g.stats.intel, 0);
+          const chm = num(g.stats.charm, 0);
+          if (lit >= 200) base += Math.min(0.12, (lit - 200) * 24e-5);
+          if (chm >= 200) base += Math.min(0.1, (chm - 200) * 2e-4);
+        }
+      } catch (e) {
+      }
+      return Math.min(0.85, base);
+    };
+  }
+  if (typeof getDevelopCityCostV4 === "function") {
+    const _origDevCostV66 = getDevelopCityCostV4;
+    getDevelopCityCostV4 = function(st) {
+      const base = _origDevCostV66(st);
+      try {
+        if (typeof G !== "undefined" && G) {
+          const mods = getActiveMods(G, typeof META !== "undefined" ? META : null);
+          if (mods && mods.buildCostCut > 0) return Math.max(4e3, Math.round(base * (1 - mods.buildCostCut)));
+        }
+      } catch (e) {
+      }
+      return base;
+    };
+  }
+  if (typeof facilityCostV59 === "function") {
+    const _origFacCostV66 = facilityCostV59;
+    facilityCostV59 = function(fid, lv) {
+      const res = _origFacCostV66(fid, lv);
+      try {
+        if (res && typeof G !== "undefined" && G) {
+          const mods = getActiveMods(G, typeof META !== "undefined" ? META : null);
+          if (mods && mods.buildCostCut > 0) {
+            return Object.assign({}, res, { silver: Math.max(4e3, Math.round(res.silver * (1 - mods.buildCostCut))) });
+          }
+        }
+      } catch (e) {
+      }
+      return res;
+    };
+  }
+  if (typeof computeQuarterlyLedger === "function") {
+    const _origLedgerV66 = computeQuarterlyLedger;
+    computeQuarterlyLedger = function(g, meta, monthOverride) {
+      const L = _origLedgerV66(g, meta, monthOverride);
+      if (L && g && typeof g.govEfficiency === "number" && g.govEfficiency < 100) {
+        const mult = 0.7 + 0.3 * (clampN(g.govEfficiency, 60, 100) / 100);
+        const oldIn = L.silverIn.total;
+        L.silverIn.field = Math.round(L.silverIn.field * mult);
+        L.silverIn.trade = Math.round(L.silverIn.trade * mult);
+        L.silverIn.total = L.silverIn.field + L.silverIn.trade + (L.silverIn.salt || 0) + (L.silverIn.mine || 0) + (L.silverIn.other || 0);
+        L.netSilver = L.netSilver - (oldIn - L.silverIn.total);
+      }
+      return L;
+    };
+  }
+  if (typeof advanceMonth === "function") {
+    const _origAdvMonthV66 = advanceMonth;
+    advanceMonth = function(g, meta) {
+      ensureV66TimeState(g);
+      const res = _origAdvMonthV66(g, meta);
+      if (!res || !res.ok) return res;
+      ensureV66TimeState(g);
+      for (const k of Object.keys(g.v66.cmdCd)) {
+        if (g.v66.cmdCd[k] > 0) g.v66.cmdCd[k] = Math.max(0, g.v66.cmdCd[k] - 1);
+      }
+      if (g.month % 3 === 0) {
+        if (g.v66.fiefs.length > 0) {
+          const tribS = g.v66.fiefs.length * 45e3;
+          const tribG = g.v66.fiefs.length * 3e4;
+          g.silver = num(g.silver, 0) + tribS;
+          g.grain = num(g.grain, 0) + tribG;
+          pushWorldFeedV66(g, "朝堂", "👑", "诸侯藩国季度朝贡", g.v66.fiefs.length + " 藩共贡银 " + fmtWan(tribS) + "两、粮 " + fmtWan(tribG) + "石。", false);
+        }
+        const mods = getActiveMods(g, meta);
+        if (mods && mods.buildRefund > 0) {
+          const baseSpent = Math.max(4e4, num(g.v66.totalBuildSpentThisQ, 0));
+          const refund = Math.round(baseSpent * mods.buildRefund);
+          g.silver = num(g.silver, 0) + refund;
+          g.v66.totalBuildSpentThisQ = 0;
+          pushWorldFeedV66(g, "朝堂", "⚒️", "匠心省材·建造返银", "受鲁班匠心/工商一体加成，本季返还工部建设银 " + fmtWan(refund) + "两。", false);
+        }
+      }
+      const centralSet = new Set(Object.values(g.offices || {}).filter(Boolean));
+      const armyGenSet = new Set((g.armies || []).map((a) => a && a.generalId).filter(Boolean));
+      const sageNotes = [];
+      for (const min of g.ministers || []) {
+        if (!min || min.dead) continue;
+        const inCentral = centralSet.has(min.id);
+        const inArmy = armyGenSet.has(min.id);
+        if (min.id === "m_kongzi" && inCentral) {
+          const nextLit = Math.min(1e3, num(g.stats.lit != null ? g.stats.lit : g.stats.intel, 200) + 5);
+          g.stats.lit = nextLit;
+          g.stats.intel = nextLit;
+          g.stats.moral = Math.min(1e3, num(g.stats.moral, 240) + 5);
+          g.stats.admin = Math.min(1e3, num(g.stats.admin, 200) + 3);
+          g.stats.charm = Math.min(1e3, num(g.stats.charm, 200) + 3);
+          sageNotes.push("孔子教化（文学+5·道德+5·魅力+3）");
+        } else if (min.id === "m_laozi") {
+          g.stats.moral = Math.min(1e3, num(g.stats.moral, 240) + 5);
+          g.stats.admin = Math.min(1e3, num(g.stats.admin, 200) + 3);
+          g.emperorStamina = Math.min(typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120, num(g.emperorStamina, 80) + 6);
+          sageNotes.push("老子清静（道德+5·体力+6）");
+        } else if (min.id === "m_sunsimiao") {
+          g.emperorStamina = Math.min(typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120, num(g.emperorStamina, 80) + 8);
+          g.emperorHealth = Math.min(100, num(g.emperorHealth, 85) + 4);
+          sageNotes.push("孙思邈调养（体力+8·健康+4）");
+        } else if (min.id === "m_libai" || min.name === "李白") {
+          const nextArt = Math.min(1e3, num(g.stats.art, 220) + 5);
+          g.stats.art = nextArt;
+          g.stats.talent = nextArt;
+          const nextLit = Math.min(1e3, num(g.stats.lit, 240) + 4);
+          g.stats.lit = nextLit;
+          g.stats.intel = nextLit;
+          sageNotes.push("李白诗才（才艺+5·文学+4）");
+        } else if (min.id === "m_guiguzi" || min.name === "鬼谷子") {
+          g.stats.scheme = Math.min(1e3, num(g.stats.scheme, 200) + 6);
+          sageNotes.push("鬼谷子纵横（权谋+6）");
+        } else if (min.id === "m_wangyangming" && (inCentral || inArmy)) {
+          g.stats.war = Math.min(1e3, num(g.stats.war, 200) + 4);
+          g.stats.cmd = Math.min(1e3, num(g.stats.cmd, 200) + 4);
+          sageNotes.push("王阳明知行（武术+4·统御+4）");
+        }
+      }
+      if (sageNotes.length > 0) {
+        pushWorldFeedV66(g, "朝堂", "🎓", "圣贤讲学·圣躬精进", "本月圣贤名臣辅弼：" + sageNotes.join("、") + "。", false);
+      }
+      if (isPolicyActiveV66(g, "pc_jj_tanding")) {
+        for (const c of Object.values(g.cities || {})) {
+          if (c.owner === "player") c.pop = Math.round(num(c.pop, 10) * 1.012 * 10) / 10;
+        }
+      }
+      return res;
+    };
+  }
+  if (typeof createNewGame === "function") {
+    const _origCreateV66 = createNewGame;
+    createNewGame = function() {
+      applyMechanicPolicyOverhaulV66();
+      const g = _origCreateV66.apply(this, arguments);
+      if (g) {
+        ensureV66TimeState(g);
+        autoAssignCentralOfficesV66(g);
+        if (g.loadout && Array.isArray(g.loadout.policies)) {
+          const front = MECHANIC_CARDS_UPGRADE_V66.map((x) => x.id);
+          const rest = g.loadout.policies.filter((id) => !front.includes(id));
+          g.loadout.policies = front.concat(rest);
+        }
+        pushWorldFeedV66(g, "天下", "🌅", "新朝伊始·四海瞻仰", (g.emperorName || "圣上") + "御极登基，每日四时辰（清晨/晌午/下午/夜晚）井然运转。", false);
+        g.worldFeedUnread = 0;
+      }
+      return g;
+    };
+  }
+  if (typeof loadGameSlot === "function") {
+    const _origLoadV66 = loadGameSlot;
+    loadGameSlot = function(slot) {
+      const s = _origLoadV66(slot);
+      return s ? ensureV66TimeState(s) : s;
+    };
+  }
+  if (typeof importSaveCodeV35 === "function") {
+    const _origImportV66 = importSaveCodeV35;
+    importSaveCodeV35 = function(text) {
+      const r = _origImportV66(text);
+      try {
+        if (typeof G !== "undefined" && G) ensureV66TimeState(G);
+      } catch (e) {
+      }
+      return r;
+    };
+  }
+  if (typeof playPolicyCard === "function") {
+    const _origPlayV66 = playPolicyCard;
+    playPolicyCard = function(g, meta, cardId) {
+      const res = _origPlayV66(g, meta, cardId);
+      if (res && res.ok && g) {
+        ensureV66TimeState(g);
+        if (cardId === "pc_cz_xingsheng") {
+          for (const c of Object.values(g.cities || {})) {
+            if (c.owner !== "player") continue;
+            for (const mid of [c.governorId, c.commanderId]) {
+              const m = mid ? (g.ministers || []).find((x) => x.id === mid) : null;
+              if (m) {
+                m.adm = Math.min(100, num(m.adm, 70) + 5);
+                m.cmd = Math.min(100, num(m.cmd, 70) + 5);
+                m.sch = Math.min(100, num(m.sch, 70) + 5);
+              }
+            }
+          }
+          res.msg += "（行省制：知府/总兵属性+5，中枢官技放大+20%）";
+        } else if (cardId === "pc_js_shenji") {
+          if (g.imperial && g.imperial.equipment) {
+            g.imperial.equipment.musket = num(g.imperial.equipment.musket, 0) + 300;
+            g.imperial.equipment.cannon = num(g.imperial.equipment.cannon, 0) + 60;
+          }
+          res.msg += "（解锁神机火器营，拨付火铳300+红夷炮60）";
+        } else if (cardId === "pc_kj_sangu") {
+          const hasModal = typeof document !== "undefined" && !!document.getElementById("v60-pick-modal");
+          if (!hasModal && typeof MINISTERS_DB !== "undefined" && typeof makeMinisterInstance === "function") {
+            const have = new Set((g.ministers || []).map((x) => x.id));
+            const cand = MINISTERS_DB.find((r) => !have.has(r[0]));
+            if (cand) {
+              const inst = makeMinisterInstance(cand, true);
+              inst.loyalty = 100;
+              g.ministers.push(inst);
+              res.msg = "✨ 三顾茅庐：高才名臣【" + inst.name + "】感念圣恩入朝，忠诚拉满至 100！";
+            }
+          }
+        }
+        const up = MECHANIC_CARDS_UPGRADE_V66.find((x) => x.id === cardId);
+        if (up && up.activeCmd) {
+          pushWorldFeedV66(g, "朝堂", up.activeCmd.icon, "颁行机制卡《" + up.name + "》", "已解锁主动指令【" + up.activeCmd.label + "】，可在宣政殿策卡页随时发动。", true);
+        }
+      }
+      return res;
+    };
+  }
+  function ensureV66Style() {
+    if (typeof document === "undefined" || document.getElementById("v66-overhaul-style")) return;
+    const st = document.createElement("style");
+    st.id = "v66-overhaul-style";
+    st.textContent = ".v66-next-month{height:24px;padding:0 6px;border-radius:5px;border:1px solid #d4a348;background:linear-gradient(180deg,#4a2a10,#2b1506);color:#ffe9b5;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto;}.v66-feed-btn{height:22px;padding:0 6px;border-radius:10px;border:1px solid rgba(226,184,96,.65);background:rgba(30,48,74,.85);color:#f7e8c4;font-size:10.5px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;}.v66-feed-badge{background:#c9372c;color:#fff;border-radius:8px;padding:0 4px;font-size:9.5px;font-weight:800;line-height:14px;}.v66-morning-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;margin:0 0 8px;border-radius:8px;border:1.5px solid #c99434;background:linear-gradient(90deg,#fff7e1,#f8e4b5);color:#3a2008;font-size:11.5px;box-shadow:0 2px 8px rgba(0,0,0,.12);}.v66-morning-bar.home{position:relative;margin-top:6px;max-width:440px;background:rgba(255,247,225,.94);}.v66-office-skill-line{margin-top:4px;padding:4px 7px;border-radius:5px;background:linear-gradient(90deg,#eef8f2,#f7fbf4);border-left:3px solid #2b8a5b;color:#184a31;font-size:10.5px;line-height:1.4;font-weight:600;}.v66-mech-badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:9.5px;font-weight:800;background:linear-gradient(90deg,#7a28a8,#b347d9);color:#fff7e0;border:1px solid #e6b8ff;margin-left:4px;vertical-align:middle;}.v66-cmd-bar{margin-bottom:8px;padding:8px 10px;border-radius:8px;border:1.5px solid #b88424;background:linear-gradient(180deg,#fff9e8,#f5e3b8);color:#341c08;}.v66-cmd-bar-title{font-size:12px;font-weight:800;color:#6e1d12;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;}.v66-cmd-grid{display:flex;flex-wrap:wrap;gap:6px;}.v66-cost-tag{display:inline-block;margin-left:4px;padding:0 4px;border-radius:3px;background:rgba(138,31,24,.15);color:#8a1f18;font-size:9.5px;font-weight:700;}.v66-drawer-mask{position:fixed;inset:0;z-index:9700;background:rgba(15,10,5,.65);display:flex;align-items:center;justify-content:center;padding:10px;}.v66-drawer{width:min(660px,95vw);max-height:86vh;background:linear-gradient(180deg,#fffaf0,#f3e3c2);border:2px solid #b8862b;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;color:#2c1808;box-shadow:0 12px 32px rgba(0,0,0,.45);}.v66-drawer-hd{padding:8px 12px;background:linear-gradient(90deg,#1a3352,#2c4d75);color:#ffe9b0;display:flex;align-items:center;justify-content:space-between;}.v66-drawer-bd{padding:8px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;}.v66-wf-item{background:#fffdf7;border:1px solid #d6bc84;border-radius:6px;padding:6px 8px;font-size:11.5px;}.topbar-v50{flex-wrap:nowrap!important;overflow:hidden!important;padding:0 4px!important;gap:3px!important;}.topbar-v50-left,.topbar-v50-right{flex-wrap:nowrap!important;gap:3px!important;min-width:0!important;}.tb50-back,.tb50-title,.tb50-era,.tb50-phase,.tb50-quarter,.tb50-next,.tb50-res,.v66-next-month,.v66-feed-btn,.tb50-incognito{white-space:nowrap!important;font-size:9.5px!important;padding-left:3px!important;padding-right:3px!important;margin-right:0!important;}@media(max-width:835px){.tb50-title{display:none!important;}}";
+    document.head.appendChild(st);
+  }
+  if (typeof renderTopBar === "function") {
+    const _origTopBarV66 = renderTopBar;
+    renderTopBar = function(hallTitle) {
+      ensureV66TimeState(G);
+      let html = _origTopBarV66(hallTitle);
+      const slot = SLOTS_V66[G.slot] || SLOTS_V66[0];
+      const unread = num(G.worldFeedUnread, 0);
+      html = html.replace(
+        new RegExp('(<button[^>]*id="topbar-difficulty"[^>]*>)[\\s\\S]*?(<\\/button>)'),
+        "$1" + E(G.era) + G.reignYear + "年" + G.month + "月" + G.day + "日$2"
+      );
+      const feedBtn = '<button class="v66-feed-btn" data-v66="open-feed" id="v66-feed-btn" title="天下动态">🌍' + (unread > 0 ? '<span class="v66-feed-badge">' + unread + "</span>" : "") + "</button>";
+      html = html.replace(
+        new RegExp('<span class="tb50-phase[^"]*" id="topbar-phase">[\\s\\S]*?<\\/span>'),
+        '<span class="tb50-phase phase-' + slot.key + '" id="topbar-phase">' + slot.icon + slot.label + "</span>" + feedBtn
+      );
+      html = html.replace(new RegExp('<span class="tb50-quarter" id="topbar-quarter">[\\s\\S]*?<\\/span>'), "");
+      html = html.replace(
+        new RegExp('<button[^>]*id="btn-advance-phase"[^>]*>[\\s\\S]*?<\\/button>'),
+        '<button class="tb50-next" data-v49="advance-phase" id="btn-advance-phase">' + slot.nextLabel + '▶</button><button class="v66-next-month" data-v66="advance-month" id="btn-advance-month" title="直接推进到下月">下月▶</button>'
+      );
+      return html;
+    };
+  }
+  if (typeof renderPalaceHomeV45 === "function") {
+    const _origHomeV66 = renderPalaceHomeV45;
+    renderPalaceHomeV45 = function() {
+      ensureV66TimeState(G);
+      let html = _origHomeV66();
+      const slot = SLOTS_V66[G.slot] || SLOTS_V66[0];
+      const unread = num(G.worldFeedUnread, 0);
+      html = html.replace(
+        new RegExp('<span class="dc2-hdr-phase" id="topbar-phase">[\\s\\S]*?<\\/span>'),
+        '<span class="dc2-hdr-phase" id="topbar-phase">' + G.day + "日 · " + slot.icon + slot.label + "</span>"
+      );
+      html = html.replace(
+        new RegExp('<button class="dc2-phase-btn" data-v49="advance-phase" id="btn-advance-phase">[\\s\\S]*?<\\/button>'),
+        '<button class="dc2-phase-btn" data-v49="advance-phase" id="btn-advance-phase">下时辰→' + slot.nextLabel + '▶</button><button class="v66-next-month" data-v66="advance-month" id="btn-advance-month">下月▶▶</button><button class="v66-feed-btn" data-v66="open-feed" id="v66-feed-btn">🌍天下动态' + (unread > 0 ? '<span class="v66-feed-badge">' + unread + "</span>" : "") + "</button>"
+      );
+      const morningBar = renderMorningCourtBarV66(true);
+      if (morningBar) {
+        html = html.replace('</div>\n\n      <nav class="dc2-right-col"', morningBar + '</div>\n\n      <nav class="dc2-right-col"');
+        if (!html.includes("v66-morning-bar")) {
+          html = html.replace('<nav class="dc2-right-col"', morningBar + '<nav class="dc2-right-col"');
+        }
+      }
+      return html;
+    };
+  }
+  function renderMorningCourtBarV66(isHome) {
+    ensureV66TimeState(G);
+    const slot = SLOTS_V66[G.slot] || SLOTS_V66[0];
+    const effColor = G.govEfficiency < 85 ? "#b0261e" : "#1f6b43";
+    if (G.slot === 0 && !G.courtAttendedToday && !G.courtSkippedToday) {
+      return '<div class="v66-morning-bar ' + (isHome ? "home" : "") + '" id="v66-morning-bar"><div><b>🌅 今日清晨（' + G.month + "月" + G.day + '日）</b> · 政务效率 <b style="color:' + effColor + '">' + G.govEfficiency + "%</b>" + (G.consecutiveSkipCourt > 0 ? " · 已连免朝 <b>" + G.consecutiveSkipCourt + "</b> 日" : "") + '</div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-gold" data-v66="attend-court" id="v66-btn-attend">🏛️ 进入宣政殿上朝</button><button class="btn btn-sm" data-v66="skip-court" id="v66-btn-skip">🍵 今日免朝（不耗时辰）</button></div></div>';
+    }
+    if (G.govEfficiency < 100 || G.consecutiveSkipCourt > 0 || G.courtSkippedToday) {
+      return '<div class="v66-morning-bar ' + (isHome ? "home" : "") + '" id="v66-morning-bar"><div>' + slot.icon + " <b>" + G.month + "月" + G.day + "日·" + slot.label + "</b> · " + (G.courtAttendedToday ? '<span class="badge jade">今日已临朝</span>' : G.courtSkippedToday ? '<span class="badge cinnabar">今日免朝</span>' : "") + ' 政务效率 <b style="color:' + effColor + '">' + G.govEfficiency + "%</b>" + (G.consecutiveSkipCourt > 0 ? "（连免朝 " + G.consecutiveSkipCourt + " 日）" : "") + "</div>" + (G.slot === 0 && G.courtSkippedToday ? '<button class="btn btn-sm btn-gold" data-v66="attend-court" id="v66-btn-attend">改赴宣政殿上朝</button>' : "") + "</div>";
+    }
+    return "";
+  }
+  function enhanceOfficesDomV66() {
+    if (typeof UI === "undefined" || UI.screen !== "game" || UI.tab !== "court" || UI.courtSub !== "offices") return;
+    const scroll = document.querySelector(".main-scroll");
+    if (!scroll) return;
+    if (!document.getElementById("v66-auto-assign-bar")) {
+      const bar = document.createElement("div");
+      bar.id = "v66-auto-assign-bar";
+      bar.className = "v66-morning-bar";
+      bar.innerHTML = '<div><b>🏛️ 中枢官署 · 1/2/3 级官技已全部实装</b>（按岗位三项核心属性均值定级：≥85 激活2级、≥92 激活3级）</div><button type="button" class="btn btn-sm btn-gold" data-v66="auto-assign-offices" id="v66-btn-auto-assign">🏛️ 一键最优排官</button>';
+      scroll.insertBefore(bar, scroll.firstChild);
+    }
+    for (const off of typeof CENTRAL_OFFICES !== "undefined" ? CENTRAL_OFFICES : []) {
+      const sel = document.getElementById("office-sel-" + off.id);
+      if (!sel) continue;
+      const card = sel.closest(".rcard");
+      if (!card || card.querySelector(".v66-office-skill-line")) continue;
+      const curId = G.offices && G.offices[off.id];
+      const cur = curId ? (G.ministers || []).find((m) => m.id === curId) : null;
+      const line = document.createElement("div");
+      line.className = "v66-office-skill-line";
+      if (cur) {
+        line.textContent = formatOfficeSkillLineV66(cur, off.id);
+      } else {
+        const cfg = CENTRAL_OFFICE_SKILLS_V66[off.id];
+        const preview = cfg ? cfg.skills.map((s) => s.name + "·" + s.label).join(" ｜ ") : "";
+        line.style.opacity = "0.75";
+        line.textContent = "官技待激活（虚位）：" + preview;
+      }
+      card.appendChild(line);
+    }
+  }
+  function enhancePolicyDomV66() {
+    if (typeof UI === "undefined" || UI.screen !== "game" || UI.tab !== "court") return;
+    const scroll = document.querySelector(".main-scroll");
+    if (!scroll) return;
+    if (!document.getElementById("v66-morning-bar")) {
+      const mb = renderMorningCourtBarV66(false);
+      if (mb) {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = mb;
+        if (wrap.firstElementChild) scroll.insertBefore(wrap.firstElementChild, scroll.firstChild);
+      }
+    }
+    if (UI.courtSub !== "policy") return;
+    if (!document.getElementById("v66-cmd-bar")) {
+      const cmds = getActiveMechanicCommandsV66(G);
+      const bar = document.createElement("div");
+      bar.id = "v66-cmd-bar";
+      bar.className = "v66-cmd-bar";
+      const wbCount = G.v66 && Array.isArray(G.v66.wuxingBuffs) ? G.v66.wuxingBuffs.length : 0;
+      const fiefCount = G.v66 && Array.isArray(G.v66.fiefs) ? G.v66.fiefs.length : 0;
+      let inner = '<div class="v66-cmd-bar-title"><span>📜 已激活机制指令' + (fiefCount ? " · 诸侯藩国 " + fiefCount : "") + (wbCount ? " · 五行祥瑞 " + wbCount : "") + '</span><span class="badge gold">机制卡池 ' + MECHANIC_CARDS_UPGRADE_V66.length + " 张</span></div>";
+      if (cmds.length === 0) {
+        inner += '<div style="font-size:11px;color:#6b441b;">颁行带主动指令的【机制卡】（如《锦衣卫》《分封制》《推恩令》《郑和下西洋》《阅兵戍边》《驱虎吞狼》《五行谶纬》《刑徒充军》《寻仙问道》）后，指令按钮将立即出现在此处可直接发动！</div>';
+      } else {
+        inner += '<div class="v66-cmd-grid">' + cmds.map(
+          (c) => '<button type="button" class="btn btn-sm ' + (c.cdLeft > 0 ? "" : "btn-gold") + '" data-v66-cmd="' + c.id + '" ' + (c.cdLeft > 0 ? "disabled" : "") + ">" + c.icon + " " + E(c.label) + (c.cdLeft > 0 ? " (冷却" + c.cdLeft + "月)" : "") + "</button>"
+        ).join("") + "</div>";
+      }
+      bar.innerHTML = inner;
+      scroll.insertBefore(bar, scroll.firstChild);
+    }
+    const mechNameSet = new Set(MECHANIC_CARDS_UPGRADE_V66.map((x) => x.name));
+    scroll.querySelectorAll(".rcard, .v47-pcard, .pol-card, .card").forEach((cardEl) => {
+      if (cardEl.id === "v66-cmd-bar" || cardEl.querySelector(".v66-mech-badge")) return;
+      const titleEl = cardEl.querySelector("strong, .v47-pname, .card-title, b");
+      if (!titleEl) return;
+      const t = (titleEl.textContent || "").trim();
+      const hit = Array.from(mechNameSet).some((nm) => t.includes(nm));
+      if (hit) {
+        const sp = document.createElement("span");
+        sp.className = "v66-mech-badge";
+        sp.textContent = "机制卡";
+        titleEl.appendChild(sp);
+      }
+    });
+  }
+  const TIME_COST_SELECTORS_V66 = [
+    '[data-v35="activity"]',
+    '[data-v35="visit"]',
+    '[data-v49="zichen-flip"]',
+    '[data-v49="cap-hunt"]',
+    '[data-v49="cap-yipin-feast"]',
+    '[data-v49="cap-yipin-scholar"]',
+    '[data-v49="cap-bao-beauty"]',
+    '[data-v49="libu-ritual"]',
+    '[data-v49="xingbu-verdict"]'
+  ];
+  function computeEmperorStatEffectsV66(g) {
+    const st = g && g.stats || {};
+    const cmd = num(st.cmd, 200), adm = num(st.admin, 200), war = num(st.war, 200), tech = num(st.tech, 200), sch = num(st.scheme, 200), chm = num(st.charm, 200);
+    const maxAp = typeof computeMaxAp === "function" ? computeMaxAp(g, typeof META !== "undefined" ? META : null) : num(g && g.maxAp, 5);
+    return [
+      { key: "admin", name: "治政", val: adm, eff: "税收 +" + Math.min(25, Math.max(0, adm - 200) * 0.04).toFixed(1) + "% · 诏令上限 " + maxAp },
+      { key: "cmd", name: "统御", val: cmd, eff: "全军战力 +" + Math.min(28, Math.max(0, cmd - 200) * 0.05).toFixed(1) + "%" },
+      { key: "war", name: "武勇", val: war, eff: "围猎收获与御前护卫 +" + Math.min(25, Math.max(0, war - 150) * 0.04).toFixed(1) + "%" },
+      { key: "tech", name: "工巧", val: tech, eff: "建造提速 +" + Math.min(20, Math.max(0, tech - 200) * 0.03).toFixed(1) + "%" },
+      { key: "scheme", name: "权谋", val: sch, eff: "查案/密探效率 +" + Math.min(25, Math.max(0, sch - 200) * 0.04).toFixed(1) + "%" },
+      { key: "charm", name: "魅力", val: chm, eff: "名臣率 +" + Math.min(10, Math.max(0, chm - 200) * 0.02).toFixed(1) + "% · 名妃/外交 +" + Math.min(12, Math.max(0, chm - 200) * 0.024).toFixed(1) + "%" },
+      { key: "lit", name: "文学", val: num(st.lit != null ? st.lit : st.intel, 240), eff: "名臣率 +" + Math.min(12, Math.max(0, num(st.lit != null ? st.lit : st.intel, 240) - 200) * 0.024).toFixed(1) + "% · 举子下限 +" + Math.min(8, Math.floor(Math.max(0, num(st.lit != null ? st.lit : st.intel, 240) - 200) * 0.016)) }
+    ];
+  }
+  function enhanceEmperorStatsDomV66() {
+    if (typeof document === "undefined" || typeof G === "undefined" || !G) return;
+    const isTarget = typeof UI !== "undefined" && UI.screen === "game" && (UI.tab === "yangxin" || UI.tab === "west_hall" || UI.tab === "capital" || UI.tab === "cultivation" || document.getElementById("cultivation-panel"));
+    if (!isTarget) return;
+    if (document.getElementById("v66-emp-stats-card")) return;
+    const scroll = document.querySelector(".main-scroll");
+    if (!scroll) return;
+    const rows = computeEmperorStatEffectsV66(G);
+    const card = document.createElement("div");
+    card.id = "v66-emp-stats-card";
+    card.className = "card";
+    card.style.marginBottom = "8px";
+    card.innerHTML = '<div class="card-header"><div class="card-title">👑 皇帝六维属性 · 当前实时生效加成</div><span class="badge gold">满200起生效</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px;font-size:11px;">' + rows.map(
+      (r) => '<div style="background:#fffdf6;border:1px solid #d9bf86;border-radius:6px;padding:5px 7px;"><b style="color:#7a2214;">' + r.name + " " + r.val + '</b><div style="color:#3e2a14;font-size:10.5px;margin-top:2px;">' + r.eff + "</div></div>"
+    ).join("") + "</div>";
+    scroll.insertBefore(card, scroll.firstChild);
+  }
+  function tagTimeCostButtonsV66() {
+    if (typeof document === "undefined") return;
+    const sel = TIME_COST_SELECTORS_V66.join(",");
+    document.querySelectorAll(sel).forEach((btn) => {
+      if (btn.disabled || btn.querySelector(".v66-cost-tag") || btn.getAttribute("data-v49") === "zichen-flip") return;
+      const tag = document.createElement("span");
+      tag.className = "v66-cost-tag";
+      tag.textContent = "耗1时辰";
+      btn.appendChild(tag);
+    });
+  }
+  function renderWorldFeedDrawerV66() {
+    const existing = document.getElementById("v66-feed-modal");
+    if (!G || !G.v66 || !G.v66.feedOpen) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) existing.remove();
+    ensureV66TimeState(G);
+    G.worldFeedUnread = 0;
+    const mask = document.createElement("div");
+    mask.id = "v66-feed-modal";
+    mask.className = "v66-drawer-mask";
+    const items = G.worldFeed.length ? G.worldFeed.map(
+      (it) => '<div class="v66-wf-item"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;"><b>' + it.icon + " [" + E(it.cat) + "] " + E(it.title) + '</b><span style="font-size:10px;color:#7a6242;">' + E(it.dateStr) + '</span></div><div style="color:#4d351c;font-size:11px;">' + E(it.detail) + "</div></div>"
+    ).join("") : '<div class="v66-wf-item">暂未产生天下动态，推进时辰后列国、朝堂、地方与后宫将自动运转。</div>';
+    mask.innerHTML = '<div class="v66-drawer"><div class="v66-drawer-hd"><b>🌍 天下动态（NPC与世界自动运转记录 · 共 ' + G.worldFeed.length + ' 条）</b><button type="button" class="btn btn-sm" data-v66="close-feed">关闭 ✕</button></div><div class="v66-drawer-bd">' + items + "</div></div>";
+    document.body.appendChild(mask);
+  }
+  if (typeof render === "function") {
+    const _origRenderV66 = render;
+    render = function() {
+      ensureV66Style();
+      if (typeof G !== "undefined" && G) ensureV66TimeState(G);
+      const res = _origRenderV66.apply(this, arguments);
+      try {
+        if (typeof G !== "undefined" && G) {
+          enhanceOfficesDomV66();
+          enhancePolicyDomV66();
+          enhanceEmperorStatsDomV66();
+          tagTimeCostButtonsV66();
+          renderWorldFeedDrawerV66();
+        }
+      } catch (e) {
+        console.error("v66 render hook", e);
+      }
+      return res;
+    };
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("click", function(e) {
+      if (typeof G === "undefined" || !G) return;
+      const cmdBtn = e.target && e.target.closest ? e.target.closest("[data-v66-cmd]") : null;
+      if (cmdBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const r = executeMechanicCommandV66(G, cmdBtn.getAttribute("data-v66-cmd"));
+        if (r && r.msg) toast2(r.msg);
+        if (typeof render === "function") render();
+        return;
+      }
+      const el = e.target && e.target.closest ? e.target.closest("[data-v66]") : null;
+      if (!el) return;
+      const act = el.getAttribute("data-v66");
+      if (!["advance-month", "attend-court", "skip-court", "auto-assign-offices", "open-feed", "close-feed"].includes(act)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (act === "advance-month") {
+        advanceMonthDirectV66(G);
+        if (typeof render === "function") render();
+      } else if (act === "attend-court") {
+        const r = attendCourtTodayV66(G, true);
+        if (r && r.msg) toast2(r.msg);
+        if (typeof render === "function") render();
+      } else if (act === "skip-court") {
+        skipCourtTodayV66(G, false);
+        if (typeof render === "function") render();
+      } else if (act === "auto-assign-offices") {
+        const r = autoAssignCentralOfficesV66(G);
+        if (r && r.msg) toast2(r.msg);
+        if (typeof render === "function") render();
+      } else if (act === "open-feed") {
+        ensureV66TimeState(G);
+        G.v66.feedOpen = true;
+        G.worldFeedUnread = 0;
+        renderWorldFeedDrawerV66();
+      } else if (act === "close-feed") {
+        ensureV66TimeState(G);
+        G.v66.feedOpen = false;
+        renderWorldFeedDrawerV66();
+        if (typeof render === "function") render();
+      }
+    }, true);
+    const timeCostMatch = TIME_COST_SELECTORS_V66.join(",");
+    window.addEventListener("click", function(e) {
+      if (typeof G === "undefined" || !G) return;
+      const btn = e.target && e.target.closest ? e.target.closest(timeCostMatch) : null;
+      if (!btn || btn.disabled) return;
+      const label = (btn.textContent || "").replace("耗1时辰", "").trim().slice(0, 12);
+      setTimeout(function() {
+        if (typeof G === "undefined" || !G) return;
+        advanceSlotV66(G, { reason: label + "·耗1时辰" });
+        if (typeof render === "function") render();
+      }, 30);
+    }, false);
+  }
+  const COURT_DEBATE_TEMPLATES_V66 = [
+    {
+      topic: "田赋与军饷之争",
+      aFaction: "清流儒臣",
+      aProposal: "轻徭薄赋、暂缓扩军以养民力（民心+4、道德+3，银-1.5万）",
+      bFaction: "法家勋贵",
+      bProposal: "核查隐田、严征商税以充军饷（国库+4.5万、军备+300，民心-2）",
+      aFx: (g) => {
+        g.popularity = clampN(num(g.popularity, 70) + 4, 0, 100);
+        g.stats.moral = Math.min(1e3, num(g.stats.moral, 240) + 3);
+        g.silver = Math.max(0, num(g.silver, 0) - 15e3);
+      },
+      bFx: (g) => {
+        g.silver = num(g.silver, 0) + 45e3;
+        if (g.military) g.military.trainedTroops = num(g.military.trainedTroops, 0) + 300;
+        g.popularity = clampN(num(g.popularity, 70) - 2, 0, 100);
+      }
+    },
+    {
+      topic: "边防方略之辩",
+      aFaction: "主战兵家",
+      aProposal: "增拨边镇粮饷、主动出击威慑外邦（全军士气+8、皇威+4，银-2.5万）",
+      bFaction: "主和礼臣",
+      bProposal: "重开互市、以商羁縻换取休养生息（国库+3.5万、民心+3，皇威-1）",
+      aFx: (g) => {
+        for (const a of g.armies || []) a.morale = clampN(num(a.morale, 80) + 8, 0, 100);
+        g.prestige = clampN(num(g.prestige, 50) + 4, 0, 200);
+        g.silver = Math.max(0, num(g.silver, 0) - 25e3);
+      },
+      bFx: (g) => {
+        g.silver = num(g.silver, 0) + 35e3;
+        g.popularity = clampN(num(g.popularity, 70) + 3, 0, 100);
+        g.prestige = clampN(num(g.prestige, 50) - 1, 0, 200);
+      }
+    },
+    {
+      topic: "科举取士与恩荫之议",
+      aFaction: "寒门清流",
+      aProposal: "严查科场舞弊、扩大寒门名额（文学+4、科举名声大振，寒门大臣忠诚+5）",
+      bFaction: "世家勋戚",
+      bProposal: "保留功臣恩荫以安朝中老臣（国库献银+3万、全朝稳定，民心-1）",
+      aFx: (g) => {
+        const v = Math.min(1e3, num(g.stats.lit, 240) + 4);
+        g.stats.lit = v;
+        g.stats.intel = v;
+        g.prestige = clampN(num(g.prestige, 50) + 3, 0, 200);
+      },
+      bFx: (g) => {
+        g.silver = num(g.silver, 0) + 3e4;
+        g.popularity = clampN(num(g.popularity, 70) - 1, 0, 100);
+      }
+    },
+    {
+      topic: "地方赈灾与官仓调度",
+      aFaction: "户部干吏",
+      aProposal: "即刻开仓放粮平抑粮价（粮-2万，民心+5、全国治安+3）",
+      bFaction: "权贵党羽",
+      bProposal: "令地方富户自筹劝捐、国库暂不出粮（国库+2万，民心-2）",
+      aFx: (g) => {
+        g.grain = Math.max(0, num(g.grain, 0) - 2e4);
+        g.popularity = clampN(num(g.popularity, 70) + 5, 0, 100);
+      },
+      bFx: (g) => {
+        g.silver = num(g.silver, 0) + 2e4;
+        g.popularity = clampN(num(g.popularity, 70) - 2, 0, 100);
+      }
+    }
+  ];
+  function ensureTodayDebateV66(g) {
+    ensureV66TimeState(g);
+    const key = g.reignYear + "-" + g.month + "-" + g.day;
+    if (g.v66.todayDebate && g.v66.todayDebate.dayKey === key) return g.v66.todayDebate;
+    const tpl = COURT_DEBATE_TEMPLATES_V66[(g.day + g.month) % COURT_DEBATE_TEMPLATES_V66.length];
+    const mins = (g.ministers || []).filter((m) => m && !m.dead);
+    const mA = mins.find((m) => num(m.moral, 70) >= 80) || mins[0] || { id: "", name: "御史大夫" };
+    const mB = mins.find((m) => m.id !== mA.id && (num(m.amb, 10) >= 20 || num(m.cmd, 60) >= 75)) || mins[1] || { id: "", name: "尚书右丞" };
+    g.v66.todayDebate = {
+      dayKey: key,
+      topic: tpl.topic,
+      aFaction: tpl.aFaction,
+      aMinisterId: mA.id,
+      aMinisterName: mA.name,
+      aProposal: tpl.aProposal,
+      bFaction: tpl.bFaction,
+      bMinisterId: mB.id,
+      bMinisterName: mB.name,
+      bProposal: tpl.bProposal,
+      tplIdx: (g.day + g.month) % COURT_DEBATE_TEMPLATES_V66.length,
+      resolved: false,
+      choiceLabel: ""
+    };
+    return g.v66.todayDebate;
+  }
+  function decideCourtDebateV66(g, choice) {
+    const db = ensureTodayDebateV66(g);
+    if (db.resolved) return { ok: false, msg: "今日朝堂议政已圣裁完毕" };
+    const tpl = COURT_DEBATE_TEMPLATES_V66[db.tplIdx] || COURT_DEBATE_TEMPLATES_V66[0];
+    const mA = (g.ministers || []).find((m) => m.id === db.aMinisterId);
+    const mB = (g.ministers || []).find((m) => m.id === db.bMinisterId);
+    let msg = "";
+    if (choice === "a") {
+      tpl.aFx(g);
+      if (mA) {
+        mA.loyalty = clampN(num(mA.loyalty, 75) + 5, 0, 100);
+        mA.power = num(mA.power, 20) + 6;
+      }
+      if (mB) mB.loyalty = clampN(num(mB.loyalty, 75) - 3, 0, 100);
+      db.choiceLabel = "采纳" + db.aFaction + "（" + db.aMinisterName + "）";
+      msg = "📜 圣裁【采纳" + db.aFaction + "】：" + db.aMinisterName + "领旨谢恩，政令即刻下发六部！";
+    } else if (choice === "b") {
+      tpl.bFx(g);
+      if (mB) {
+        mB.loyalty = clampN(num(mB.loyalty, 75) + 5, 0, 100);
+        mB.power = num(mB.power, 20) + 6;
+      }
+      if (mA) mA.loyalty = clampN(num(mA.loyalty, 75) - 3, 0, 100);
+      db.choiceLabel = "采纳" + db.bFaction + "（" + db.bMinisterName + "）";
+      msg = "📜 圣裁【采纳" + db.bFaction + "】：" + db.bMinisterName + "领旨推行，国事随之变动！";
+    } else if (choice === "balance") {
+      g.prestige = clampN(num(g.prestige, 50) + 2, 0, 200);
+      if (mA) mA.loyalty = clampN(num(mA.loyalty, 75) + 2, 0, 100);
+      if (mB) mB.loyalty = clampN(num(mB.loyalty, 75) + 2, 0, 100);
+      db.choiceLabel = "折中调和·各安其位";
+      msg = "⚖️ 圣裁【折中调和】：两派各退一步，朝局稳固，皇威+2！";
+    } else {
+      db.choiceLabel = "留中暂缓再议";
+      msg = "📁 圣裁【暂缓再议】：将争端留中观望，留待后日再决。";
+    }
+    db.resolved = true;
+    pushWorldFeedV66(g, "朝堂", "🏛️", "早朝圣裁·" + db.topic, db.choiceLabel + "。", true);
+    return { ok: true, msg };
+  }
+  function dismissCourtV66(g) {
+    ensureV66TimeState(g);
+    g.courtAttendedToday = true;
+    g.courtSkippedToday = false;
+    g.consecutiveSkipCourt = 0;
+    if (g.slot === 0) {
+      return advanceSlotV66(g, { reason: "早朝退朝·耗清晨1时辰" });
+    }
+    return { ok: true, slot: g.slot, day: g.day };
+  }
+  function runAutonomousCourtV66(g) {
+    ensureV66TimeState(g);
+    const streak = num(g.consecutiveSkipCourt, 1);
+    const autoTax = 4e3;
+    g.silver = num(g.silver, 0) + autoTax;
+    const urgentTopics = ["边关斥候急报敌情异动", "江淮州郡急报水旱灾情", "御史台急奏地方库银亏空", "驿路急报漕运受阻"];
+    const uTitle = urgentTopics[(g.day + streak) % urgentTopics.length];
+    if (g.urgentBacklog.length < 6) {
+      g.urgentBacklog.unshift({
+        id: "urg_" + Date.now() + "_" + streak,
+        dateStr: dateStrV66(g),
+        title: uTitle,
+        detail: "陛下未临早朝，内阁无权擅专此军国急件，已积压于御案待批。"
+      });
+    }
+    const schemer = (g.ministers || []).filter((m) => m && !m.dead).sort((a, b) => num(b.amb, 10) - num(a.amb, 10))[0];
+    if (schemer && streak >= 2) {
+      schemer.power = num(schemer.power, 20) + (streak >= 4 ? 10 : 6);
+      pushWorldFeedV66(g, "朝堂", "👁️", "内阁代办与权臣扩权", "今日内阁代办常规政务（入银+" + autoTax + "），但【" + schemer.name + "】趁圣上免朝之际广植党羽，权势升至 " + schemer.power + "（积压急奏 " + g.urgentBacklog.length + " 件）。", false);
+    }
+    if (streak >= 5 && g.urgentBacklog.length >= 2) {
+      g.popularity = clampN(num(g.popularity, 70) - 3, 0, 100);
+      pushWorldFeedV66(g, "朝堂", "🔥", "朝堂政治危机·权臣擅权", "连续 " + streak + " 日免朝且积压急奏 " + g.urgentBacklog.length + " 件！六部推诿、地方弹劾频发，亟需陛下重临宣政殿整顿朝纲！", true);
+    }
+    return { ok: true, backlog: g.urgentBacklog.length, schemerPower: schemer ? schemer.power : 0 };
+  }
+  const _origSkipCourtV66 = skipCourtTodayV66;
+  skipCourtTodayV66 = function(g, silent) {
+    const wasSkipped = !!(g && g.courtSkippedToday);
+    const res = _origSkipCourtV66(g, silent);
+    if (!wasSkipped && g) runAutonomousCourtV66(g);
+    return res;
+  };
+  function generateProactiveNpcEventV66(g) {
+    ensureV66TimeState(g);
+    const keep = [];
+    for (const ev of g.pendingNpcEvents) {
+      ev.age = num(ev.age, 0) + 1;
+      if (ev.age >= 2) {
+        if (ev.kind === "harem" && ev.actorId) {
+          const c = (g.harem || []).find((x) => x.id === ev.actorId);
+          if (c) c.affection = clampN(num(c.affection, 60) - 3, 0, 100);
+          pushWorldFeedV66(g, "后宫", "💔", ev.actorName + "久候未至·暗生失落", "陛下未回应" + ev.actorName + "之邀，她独自撤去茶果，转而与他宫妃嫔走近抱团。", false);
+        } else {
+          pushWorldFeedV66(g, "朝堂", "📜", ev.actorName + "私请未获批复", ev.actorName + "见御前久无回音，遂自行联络同派官员商议对策。", false);
+        }
+      } else {
+        keep.push(ev);
+      }
+    }
+    g.pendingNpcEvents = keep;
+    if (g.pendingNpcEvents.length >= 2) return null;
+    const roll = Math.random();
+    if (roll < 0.48 && Array.isArray(g.harem) && g.harem.length >= 1) {
+      const c1 = g.harem[Math.floor(Math.random() * g.harem.length)];
+      const c2 = g.harem.length >= 2 ? g.harem.find((x) => x.id !== c1.id) || c1 : null;
+      let relTxt = "";
+      if (c2) {
+        const rk = [c1.id, c2.id].sort().join("|");
+        const curRel = num(g.v66.haremRel[rk], 0);
+        const delta = Math.random() < 0.6 ? 1 : -1;
+        g.v66.haremRel[rk] = clampN(curRel + delta, -3, 3);
+        const relLabel = g.v66.haremRel[rk] >= 1 ? "交好结盟" : g.v66.haremRel[rk] <= -1 ? "暗生争宠嫌隙" : "往来试探";
+        relTxt = c1.name + "今日前往" + c2.name + "宫中拜访（二人关系：" + relLabel + "）；";
+      }
+      const ev = {
+        id: "npc_" + Date.now() + "_" + Math.floor(Math.random() * 1e3),
+        kind: "harem",
+        actorId: c1.id,
+        actorName: c1.name,
+        title: "🌸 后宫来报 · " + c1.name + "遣宫女传话",
+        desc: relTxt + c1.name + "备下清茶点心，盼陛下抽暇前往小叙。",
+        age: 0
+      };
+      g.pendingNpcEvents.unshift(ev);
+      return ev;
+    } else if (Array.isArray(g.ministers) && g.ministers.length >= 1) {
+      const m = g.ministers[Math.floor(Math.random() * g.ministers.length)];
+      const ev = {
+        id: "npc_" + Date.now() + "_" + Math.floor(Math.random() * 1e3),
+        kind: "court",
+        actorId: m.id,
+        actorName: m.name,
+        title: "📜 朝堂来报 · " + m.name + "密信请见",
+        desc: m.name + "与同僚议事后派亲随递上密折，称有紧要政务与举贤人选欲面陈圣听。",
+        age: 0
+      };
+      g.pendingNpcEvents.unshift(ev);
+      return ev;
+    }
+    return null;
+  }
+  function respondNpcEventV66(g, evId, mode) {
+    ensureV66TimeState(g);
+    const idx = g.pendingNpcEvents.findIndex((x) => x.id === evId);
+    if (idx < 0) return { ok: false, msg: "该来报已处理" };
+    const ev = g.pendingNpcEvents[idx];
+    if (mode === "ignore") {
+      return { ok: true, msg: "已暂且搁置，后续时辰流转将自行演变。" };
+    }
+    g.pendingNpcEvents.splice(idx, 1);
+    if (mode === "accept") {
+      if (ev.kind === "harem") {
+        const c = (g.harem || []).find((x) => x.id === ev.actorId);
+        if (c) c.affection = clampN(num(c.affection, 60) + 10, 0, 100);
+        g.emperorMood = clampN(num(g.emperorMood, 75) + 8, 0, 100);
+        const nextArt = Math.min(1e3, num(g.stats.art, 220) + 2);
+        g.stats.art = nextArt;
+        g.stats.talent = nextArt;
+      } else {
+        const m = (g.ministers || []).find((x) => x.id === ev.actorId);
+        if (m) m.loyalty = clampN(num(m.loyalty, 75) + 8, 0, 100);
+        g.silver = num(g.silver, 0) + 2e4;
+        g.prestige = clampN(num(g.prestige, 50) + 2, 0, 200);
+      }
+      advanceSlotV66(g, { reason: "应约" + ev.actorName + "·耗1时辰", silent: true });
+      const msg = "✨ 陛下欣然赴约（耗1时辰、不扣诏令）：" + ev.actorName + "大喜过望，好感/收获大增！";
+      pushWorldFeedV66(g, ev.kind === "harem" ? "后宫" : "朝堂", "✨", "圣上应约·" + ev.actorName, msg, false);
+      return { ok: true, msg };
+    } else {
+      if (ev.kind === "harem") {
+        const c = (g.harem || []).find((x) => x.id === ev.actorId);
+        if (c) c.affection = clampN(num(c.affection, 60) - 1, 0, 100);
+      }
+      return { ok: true, msg: "🍵 已派太监礼貌回复" + ev.actorName + "改日再叙（0时辰）。" };
+    }
+  }
+  const _origAdvSlotCoreV66 = advanceSlotV66;
+  advanceSlotV66 = function(g, opts) {
+    const r = _origAdvSlotCoreV66(g, opts);
+    try {
+      generateProactiveNpcEventV66(g);
+    } catch (e) {
+    }
+    return r;
+  };
+  function runCrossPeriodActionV66(g, kind) {
+    ensureV66TimeState(g);
+    let msg = "";
+    if (kind === "hunt") {
+      g.stats.war = Math.min(1e3, num(g.stats.war, 200) + 8);
+      g.stats.cmd = Math.min(1e3, num(g.stats.cmd, 200) + 6);
+      g.prestige = clampN(num(g.prestige, 50) + 5, 0, 200);
+      g.grain = num(g.grain, 0) + 3e4;
+      g.emperorMood = clampN(num(g.emperorMood, 75) + 6, 0, 100);
+      g.emperorStamina = Math.max(0, num(g.emperorStamina, 80) - 12);
+      msg = "🏹 皇家围猎归来（耗2时辰·不扣诏令）：武术+8、统御+6、皇威+5、获猎粮3.0万石！";
+      pushWorldFeedV66(g, "天下", "🏹", "皇家围猎满载而归", msg, false);
+    } else {
+      g.emperorStamina = Math.min(typeof maxStaminaV35 === "function" ? maxStaminaV35(g) : 120, num(g.emperorStamina, 80) + 35);
+      g.emperorHealth = clampN(num(g.emperorHealth, 85) + 6, 0, 100);
+      g.emperorMood = clampN(num(g.emperorMood, 75) + 8, 0, 100);
+      msg = "🛌 静养圣体完毕（耗2时辰·不扣诏令）：体力+35、健康+6、快乐+8！";
+    }
+    advanceSlotV66(g, { silent: true });
+    advanceSlotV66(g, { silent: true });
+    return { ok: true, msg };
+  }
+  function runDailyCultivateV66(g, statKey) {
+    ensureV66TimeState(g);
+    if (num(g.emperorStamina, 80) < 5) return { ok: false, msg: "圣体体力不足，请先静养或安寝恢复体力" };
+    g.emperorStamina = Math.max(0, num(g.emperorStamina, 80) - 5);
+    let msg = "";
+    if (statKey === "lit") {
+      const v = Math.min(1e3, num(g.stats.lit, 240) + 6);
+      g.stats.lit = v;
+      g.stats.intel = v;
+      g.stats.admin = Math.min(1e3, num(g.stats.admin, 200) + 2);
+      msg = "📖 御书房研读（耗1时辰·0诏令）：文学+6、治政+2！";
+    } else if (statKey === "war") {
+      g.stats.war = Math.min(1e3, num(g.stats.war, 200) + 6);
+      g.stats.cmd = Math.min(1e3, num(g.stats.cmd, 200) + 2);
+      msg = "⚔️ 校场习武（耗1时辰·0诏令）：武术+6、统御+2！";
+    } else if (statKey === "art") {
+      const v = Math.min(1e3, num(g.stats.art, 220) + 6);
+      g.stats.art = v;
+      g.stats.talent = v;
+      g.emperorMood = clampN(num(g.emperorMood, 75) + 4, 0, 100);
+      msg = "🎵 御苑抚琴作画（耗1时辰·0诏令）：才艺+6、快乐+4！";
+    } else if (statKey === "moral") {
+      g.stats.moral = Math.min(1e3, num(g.stats.moral, 240) + 6);
+      g.popularity = clampN(num(g.popularity, 70) + 2, 0, 100);
+      msg = "🕯️ 经筵修德（耗1时辰·0诏令）：道德+6、民心+2！";
+    } else {
+      g.stats.charm = Math.min(1e3, num(g.stats.charm, 200) + 6);
+      g.emperorMood = clampN(num(g.emperorMood, 75) + 3, 0, 100);
+      msg = "✨ 礼仪风度修习（耗1时辰·0诏令）：魅力+6、快乐+3！";
+    }
+    advanceSlotV66(g, { silent: true });
+    return { ok: true, msg };
+  }
+  if (typeof trainEmperor === "function") {
+    trainEmperor = function(g, statKey) {
+      const map = { intel: "lit", lit: "lit", war: "war", cmd: "war", talent: "art", art: "art", moral: "moral", admin: "moral", charm: "charm" };
+      return runDailyCultivateV66(g, map[statKey] || "lit");
+    };
+  }
+  function injectCourtAgendaAndNpcEventsV66() {
+    if (typeof document === "undefined" || typeof G === "undefined" || !G || typeof UI === "undefined" || UI.screen !== "game") return;
+    ensureV66TimeState(G);
+    if (UI.tab === "court" && G.slot === 0 && !document.getElementById("v66-court-agenda")) {
+      const scroll = document.querySelector(".main-scroll");
+      if (scroll) {
+        const db = ensureTodayDebateV66(G);
+        const card = document.createElement("div");
+        card.id = "v66-court-agenda";
+        card.className = "v66-cmd-bar";
+        const urgHtml = G.urgentBacklog.length > 0 ? '<div style="margin-bottom:6px;padding:4px 7px;border-radius:5px;background:#fdecea;border:1px solid #d9534f;font-size:11px;color:#8a1f18;display:flex;justify-content:space-between;align-items:center;"><span>🔥 积压紧急奏报 <b>' + G.urgentBacklog.length + "</b> 件：" + E(G.urgentBacklog[0].title) + '</span><button type="button" class="btn btn-sm btn-cinnabar" data-v66="clear-urgent">御前亲批</button></div>' : "";
+        card.innerHTML = '<div class="v66-cmd-bar-title"><span>🌅 今日早朝议程 · 派系朝争【' + E(db.topic) + '】</span><button type="button" class="btn btn-sm btn-jade" data-v66="dismiss-court" id="v66-btn-dismiss-court">🔔 退朝→进入晌午（耗清晨1时辰）</button></div>' + urgHtml + '<div style="font-size:11px;line-height:1.45;margin-bottom:6px;"><div><b>【' + E(db.aFaction) + "·" + E(db.aMinisterName) + "】</b>：" + E(db.aProposal) + "</div><div><b>【" + E(db.bFaction) + "·" + E(db.bMinisterName) + "】</b>：" + E(db.bProposal) + "</div></div>" + (db.resolved ? '<div class="badge jade">✅ 今日已圣裁：' + E(db.choiceLabel) + "（可继续处理六部政务，完事后点右上【退朝】进入晌午）</div>" : '<div class="v66-cmd-grid"><button type="button" class="btn btn-sm btn-gold" data-v66="debate" data-choice="a">采纳' + E(db.aFaction) + '</button><button type="button" class="btn btn-sm btn-sapphire" data-v66="debate" data-choice="b">采纳' + E(db.bFaction) + '</button><button type="button" class="btn btn-sm btn-jade" data-v66="debate" data-choice="balance">折中调和</button><button type="button" class="btn btn-sm" data-v66="debate" data-choice="defer">暂缓再议</button></div>');
+        scroll.insertBefore(card, scroll.firstChild);
+      }
+    }
+    if (G.pendingNpcEvents.length > 0 && !document.getElementById("v66-npc-event-card")) {
+      const ev = G.pendingNpcEvents[0];
+      const host = UI.tab === "home" ? document.querySelector(".dc2-tl-cluster") : document.querySelector(".main-scroll");
+      if (host) {
+        const box = document.createElement("div");
+        box.id = "v66-npc-event-card";
+        box.className = "v66-morning-bar" + (UI.tab === "home" ? " home" : "");
+        box.style.flexDirection = "column";
+        box.style.alignItems = "stretch";
+        box.innerHTML = '<div style="font-weight:800;color:#6e1d12;">' + E(ev.title) + '</div><div style="font-size:11px;color:#4a2f15;margin:2px 0 4px;">' + E(ev.desc) + '</div><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-gold" data-v66="npc-resp" data-id="' + ev.id + '" data-mode="accept">应约前往（耗1时辰）</button><button type="button" class="btn btn-sm" data-v66="npc-resp" data-id="' + ev.id + '" data-mode="decline">派太监回复改日（0时辰）</button><button type="button" class="btn btn-sm" data-v66="npc-resp" data-id="' + ev.id + '" data-mode="ignore">暂不回应</button></div>';
+        if (UI.tab === "home") host.appendChild(box);
+        else host.insertBefore(box, host.firstChild);
+      }
+    }
+    const empCard = document.getElementById("v66-emp-stats-card");
+    if (empCard && !empCard.dataset.v66b) {
+      empCard.dataset.v66b = "1";
+      const st = G.stats || {};
+      const lit = num(st.lit, 240), war = num(st.war, 200), art = num(st.art, 220), moral = num(st.moral, 240), chm = num(st.charm, 200);
+      const rows = [
+        { k: "lit", name: "文学", val: lit, eff: "名臣率 +" + Math.min(12, Math.max(0, lit - 200) * 0.024).toFixed(1) + "% · 举子下限 +" + Math.min(8, Math.floor(Math.max(0, lit - 200) * 0.016)) },
+        { k: "war", name: "武术", val: war, eff: "精锐战力 +" + Math.min(25, Math.max(0, war - 200) * 0.05).toFixed(1) + "% · 围猎/防刺杀" },
+        { k: "art", name: "才艺", val: art, eff: "名妃结缘 +" + Math.min(12, Math.max(0, art - 200) * 0.024).toFixed(1) + "% · 宫廷宠爱" },
+        { k: "moral", name: "道德", val: moral, eff: "减灾损 -" + Math.min(20, Math.max(0, moral - 200) * 0.04).toFixed(1) + "% · 民心与贤臣忠诚" },
+        { k: "charm", name: "魅力", val: chm, eff: "名臣/名妃/外交 +" + Math.min(12, Math.max(0, chm - 200) * 0.024).toFixed(1) + "%" }
+      ];
+      empCard.innerHTML = '<div class="card-header"><div class="card-title">👑 皇帝核心属性（《皇2》五维 · 实时生效加成）</div><span class="badge gold">体力 ' + num(G.emperorStamina, 80) + " ｜ 健康 " + num(G.emperorHealth, 85) + " ｜ 快乐 " + num(G.emperorMood, 75) + " ｜ 皇威 " + num(G.prestige, 50) + '</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px;font-size:11px;margin-bottom:7px;">' + rows.map(
+        (r) => '<div style="background:#fffdf6;border:1px solid #d9bf86;border-radius:6px;padding:5px 7px;"><div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#7a2214;">' + r.name + " " + r.val + '</b><button type="button" class="btn btn-sm" style="padding:1px 5px;font-size:9.5px;" data-v66="cult" data-stat="' + r.k + '">修习·1时辰</button></div><div style="color:#3e2a14;font-size:10px;margin-top:2px;">' + r.eff + "</div></div>"
+      ).join("") + '</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button type="button" class="btn btn-sm btn-gold" data-v66="cross-hunt" id="v66-btn-hunt">🏹 皇家围猎（耗2时辰·跨时段·0诏令）</button><button type="button" class="btn btn-sm btn-jade" data-v66="cross-rest" id="v66-btn-rest">🛌 静养圣体（耗2时辰·跨时段·0诏令）</button></div>';
+    }
+  }
+  if (typeof render === "function") {
+    const _r66b = render;
+    render = function() {
+      const res = _r66b.apply(this, arguments);
+      try {
+        injectCourtAgendaAndNpcEventsV66();
+      } catch (e) {
+        console.error("v66b render", e);
+      }
+      return res;
+    };
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("click", function(e) {
+      if (typeof G === "undefined" || !G) return;
+      const el = e.target && e.target.closest ? e.target.closest("[data-v66]") : null;
+      if (!el) return;
+      const act = el.getAttribute("data-v66");
+      if (!["dismiss-court", "debate", "clear-urgent", "npc-resp", "cross-hunt", "cross-rest", "cult"].includes(act)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      let r = null;
+      if (act === "dismiss-court") r = dismissCourtV66(G);
+      else if (act === "debate") r = decideCourtDebateV66(G, el.getAttribute("data-choice"));
+      else if (act === "clear-urgent") {
+        const u = G.urgentBacklog.shift();
+        r = { ok: true, msg: u ? "✅ 已御前亲批急奏【" + u.title + "】！" : "已无积压急奏" };
+      } else if (act === "npc-resp") {
+        r = respondNpcEventV66(G, el.getAttribute("data-id"), el.getAttribute("data-mode"));
+      } else if (act === "cross-hunt") r = runCrossPeriodActionV66(G, "hunt");
+      else if (act === "cross-rest") r = runCrossPeriodActionV66(G, "rest");
+      else if (act === "cult") r = runDailyCultivateV66(G, el.getAttribute("data-stat"));
+      if (r && r.msg) toast2(r.msg);
+      if (typeof render === "function") render();
+    }, true);
+  }
+  if (typeof window !== "undefined") {
+    window.Emperor3V66 = {
+      DAYS_PER_MONTH: DAYS_PER_MONTH_V66,
+      SLOTS: SLOTS_V66,
+      CENTRAL_OFFICE_SKILLS: CENTRAL_OFFICE_SKILLS_V66,
+      MECHANIC_CARDS: MECHANIC_CARDS_UPGRADE_V66,
+      WUXING_BUFFS: WUXING_BUFFS_V66,
+      ensureTimeState: ensureV66TimeState,
+      advanceSlot: advanceSlotV66,
+      advanceMonthDirect: advanceMonthDirectV66,
+      attendCourt: attendCourtTodayV66,
+      skipCourt: skipCourtTodayV66,
+      tickWorld: tickAutonomousWorldV66,
+      autoAssignOffices: autoAssignCentralOfficesV66,
+      formatOfficeSkillLine: formatOfficeSkillLineV66,
+      officeLabelCN: officeLabelCNV662,
+      getActiveCommands: getActiveMechanicCommandsV66,
+      execCommand: executeMechanicCommandV66,
+      computeEmperorStatEffects: computeEmperorStatEffectsV66,
+      dismissCourt: dismissCourtV66,
+      decideDebate: decideCourtDebateV66,
+      runAutonomousCourt: runAutonomousCourtV66,
+      generateNpcEvent: generateProactiveNpcEventV66,
+      respondNpcEvent: respondNpcEventV66,
+      runCrossPeriod: runCrossPeriodActionV66,
+      runDailyCultivate: runDailyCultivateV66
+    };
   }
 })();
 
