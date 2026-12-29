@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E7%9A%87%E5%B8%9D%E6%88%90%E9%95%BF%E8%AE%A1%E5%88%922%22%2C%22display%22%3A%22fullscreen%22%2C%22orientation%22%3A%22landscape%22%7D">
 <title>皇帝成长计划2 · 原版复刻</title>
 <style>
 /* /workspace/huang2-base/src/styles.css — iPhone Safari Landscape (844x390) Imperial Theme */
@@ -164,6 +169,119 @@ th { color: #e8be6c; background: rgba(255, 220, 150, 0.05); position: sticky; to
 .row-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 select { background: #261912; border: 1px solid #7a592b; border-radius: 5px; padding: 4px 6px; }
 
+
+/* ==================== 强制横屏适配（iPhone 竖屏握持旋转 90° + 刘海安全区） ==================== */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+
+/* 竖屏握持时：将整个 #app 顺时针旋转 90°，宽=屏幕高、高=屏幕宽，触控与滚动完全原生可用 */
+html.force-landscape #app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--vh, 100dvh);
+  height: var(--vw, 100dvw);
+  transform: translateX(var(--vw, 100dvw)) rotate(90deg);
+  transform-origin: top left;
+  overflow: hidden;
+  padding-left: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-bottom, 0px);
+  padding-top: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-left, 0px);
+}
+
+/* 确保内部布局在横屏 390px 高度下不溢出、可流畅滚动 */
+.game-shell {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.main-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.setup-wrap {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 觉醒红点脉冲与新组件样式 */
+.awake-pulse {
+  background: linear-gradient(135deg, #c8962e, #9e2a2b) !important;
+  color: #fff !important;
+  border-color: #ffd166 !important;
+  font-weight: 700;
+  animation: pulseGlow 1.6s infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 209, 102, 0); }
+}
+.cond-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.cond-pill { font-size: 11px; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(212,175,55,0.3); background: rgba(255,255,255,0.04); }
+.cond-pill.met { border-color: #4caf50; color: #8be78b; background: rgba(76,175,80,0.12); }
+.input-sm {
+  background: #1a120d;
+  color: #f3e5c8;
+  border: 1px solid rgba(212,175,55,0.38);
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-size: 12px;
+  min-width: 72px;
+}
+.mandate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 6px;
+  max-height: 155px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mandate-card {
+  border: 1px solid rgba(212,175,55,0.28);
+  border-radius: 6px;
+  padding: 6px;
+  background: rgba(26,18,13,0.75);
+  font-size: 11px;
+}
+.mandate-card.active {
+  border-color: #ffd166;
+  background: rgba(212,175,55,0.18);
+}
+.mandate-card.locked {
+  opacity: 0.72;
+}
+
+.hud { gap: 4px; padding: 4px 8px; }
+.hud-group { gap: 5px; flex-wrap: nowrap; }
+.hud-tag, .hud-stat { font-size: 11px; white-space: nowrap; }
+.toast { position: absolute !important; bottom: 10px; right: 12px; left: auto; max-width: 72%; z-index: 9999; }
+
 </style>
 </head>
 <body>
@@ -199,6 +317,10 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     morality_cap: '道德上限',
     physique_cap: '体能上限',
     prestige_cap: '皇威上限',
+    empress_mother_favor: '太后好感',
+    eunuch_loyalty: '东厂忠诚',
+    all_morale: '全国民心',
+    all_security: '全国治安',
     all_attr_cap: '全属性上限',
     stamina: '体力',
     health: '健康',
@@ -391,7 +513,19 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
         }
         const nextTotal = G.cities.reduce((s, c) => s + c.men, 0);
         delta.men = nextTotal - prevTotal;
-      } else if (k === 'morale') {
+      } else if (k === 'empress_mother_favor') {
+        if (!G.empressMother) G.empressMother = { name: '皇太后', favor: 55, alive: true };
+        const prev = G.empressMother.favor;
+        const next = Math.max(0, Math.min(100, Math.round(prev + v)));
+        G.empressMother.favor = next;
+        delta.empress_mother_favor = next - prev;
+      } else if (k === 'eunuch_loyalty') {
+        if (!G.dongchang) G.dongchang = { head: '曹正淳', loyalty: 65, guardHaremYear: 0 };
+        const prev = G.dongchang.loyalty;
+        const next = Math.max(0, Math.min(100, Math.round(prev + v)));
+        G.dongchang.loyalty = next;
+        delta.eunuch_loyalty = next - prev;
+      } else if (k === 'morale' || k === 'all_morale') {
         if (G.cities.length > 0) {
           const prevAvg = G.cities.reduce((s, c) => s + c.morale, 0) / G.cities.length;
           for (const c of G.cities) {
@@ -400,7 +534,7 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
           const nextAvg = G.cities.reduce((s, c) => s + c.morale, 0) / G.cities.length;
           delta.morale = Math.round((nextAvg - prevAvg) * 10) / 10;
         }
-      } else if (k === 'security') {
+      } else if (k === 'security' || k === 'all_security') {
         if (G.cities.length > 0) {
           const prevAvg = G.cities.reduce((s, c) => s + c.security, 0) / G.cities.length;
           for (const c of G.cities) {
@@ -666,6 +800,8 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     { id: 'pa_rest',      zone: 'east',    name: '养心殿·殿内小憩',   periodCost: 1, effects: { stamina: 35, health: 4 } },
     { id: 'pa_sleep_day', zone: 'east',    name: '养心殿·睡上一整天', periodCost: 3, effects: { stamina: 90, health: 12, happiness: 5 } },
     { id: 'pa_summon',    zone: 'east',    name: '养心殿·召见大臣',   periodCost: 1, effects: { stamina: -10, all_loyalty: 4, all_ambition: -3, prestige: 5 } },
+    { id: 'pa_cining',    zone: 'east',    name: '慈宁宫·向太后请安', periodCost: 1, effects: { stamina: -6, empress_mother_favor: 8, morality: 5, happiness: 5 }, special: 'cining' },
+    { id: 'pa_xunyou',    zone: 'east',    name: '紫宸殿·浩荡巡游',   periodCost: 2, effects: { silver: -50000, stamina: -18, all_morale: 8, all_security: 5, prestige: 18, happiness: 10 }, special: 'xunyou' },
     { id: 'pa_garden',    zone: 'east',    name: '御花园·游园赏景',   periodCost: 1, reqBuilding: 'b_garden', effects: { stamina: -8, happiness: 18, talent: 10, health: 5 } },
     { id: 'pa_yiheyuan',  zone: 'east',    name: '颐和园·皇家出游',   periodCost: 1, reqBuilding: 'b_yiheyuan', effects: { stamina: -10, happiness: 26, talent: 18, health: 10, prestige: 10 } },
     // 西殿
@@ -678,6 +814,10 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     { id: 'pa_yipinlou',  zone: 'capital', name: '京城·一品楼会名士', periodCost: 1, effects: { silver: -15000, stamina: -10, talent: 10, happiness: 14, prestige: 4 }, special: 'yipinlou' },
     { id: 'pa_baodating', zone: 'capital', name: '京城·寻访包打听',   periodCost: 1, requiresClearWeather: true, effects: { silver: -10000, stamina: -8 }, special: 'baodating' },
     { id: 'pa_tournament',zone: 'capital', name: '京城·校场比武招贤', periodCost: 1, effects: { stamina: -18, martial: 8, prestige: 12 }, special: 'tournament' },
+    { id: 'pa_hunt',      zone: 'capital', name: '郊外·皇家狩猎',     periodCost: 1, effects: { silver: -12000, stamina: -18, martial: 10, physique: 8, prestige: 12 }, special: 'hunt' },
+    { id: 'pa_yihong',    zone: 'capital', name: '京城·怡红院听曲',   periodCost: 1, effects: { silver: -18000, stamina: -8, happiness: 16, talent: 6 }, special: 'yihong' },
+    { id: 'pa_temple',    zone: 'capital', name: '京城·万佛寺祈福',   periodCost: 1, effects: { silver: -20000, stamina: -8, health: 10, morality: 10, happiness: 8 }, special: 'temple' },
+    { id: 'pa_yunhu',     zone: 'capital', name: '京城·云湖渡游船',   periodCost: 1, effects: { silver: -10000, stamina: -8, happiness: 12, talent: 8 }, special: 'yunhu' },
     { id: 'pa_blackmarket',zone:'capital', name: '京城·黑市淘换奇珍', periodCost: 1, effects: { silver: -30000, stamina: -10, herb_random: 3 }, special: 'blackmarket' },
   ];
 
@@ -745,6 +885,513 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
   D.TRAINING_CARDS = [{"id":"mp_shang_賢","name":"商汤伊尹","rarity":"purple","ministerIds":["m_jiangziya","m_bigan"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":true},{"id":"mp_zhou_gong","name":"周公辅成","rarity":"gold","ministerIds":["m_jiangziya","m_kongzi"],"effects":{"martial":30,"training":10},"unlockedByDefault":true},{"id":"mp_guan_yan","name":"管鲍之交","rarity":"purple","ministerIds":["m_guanzhong","m_fanli"],"effects":{"morality":30,"morale":5},"unlockedByDefault":true},{"id":"mp_sunwu","name":"兵圣孙武","rarity":"purple","ministerIds":["m_sunwu","m_wuqi"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":true},{"id":"mp_zongheng","name":"纵横捭阖","rarity":"blue","ministerIds":["m_suqin","m_zhangyi"],"effects":{"physique":25,"martial":20},"unlockedByDefault":true},{"id":"mp_zhao_lianlin","name":"廉蔺之交","rarity":"purple","ministerIds":["m_lianpo","m_limu"],"effects":{"all_loyalty":8,"prestige":20},"unlockedByDefault":true},{"id":"mp_legalists","name":"法家三子","rarity":"blue","ministerIds":["m_shangyang","m_hanfeizi","m_lisi"],"effects":{"silver":120000,"all_comm":4},"unlockedByDefault":false},{"id":"mp_qin_mie","name":"秦灭六国","rarity":"gold","ministerIds":["m_baiqi","m_wangjian","m_mengtian"],"effects":{"craftsmen":15000,"all_town":3},"unlockedByDefault":false},{"id":"mp_han_wenjing","name":"文景辅臣","rarity":"blue","ministerIds":["m_xiaohe"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":false},{"id":"mp_han_ruxue","name":"汉儒董贾","rarity":"blue","ministerIds":["m_dongzhongshu","m_simaqian"],"effects":{"martial":30,"training":10},"unlockedByDefault":false},{"id":"mp_ban_family","name":"班氏父子","rarity":"purple","ministerIds":["m_banchao","m_banzhao"],"effects":{"morality":30,"morale":5},"unlockedByDefault":false},{"id":"mp_yuntai2","name":"云台补遗","rarity":"blue","ministerIds":["m_gengyan","m_fengyi","m_wuhan"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":false},{"id":"mp_wei_謀","name":"曹魏谋主","rarity":"purple","ministerIds":["m_guojia","m_xunyu","m_simayi"],"effects":{"physique":25,"martial":20},"unlockedByDefault":false},{"id":"mp_wu_dudu","name":"东吴都督","rarity":"purple","ministerIds":["m_zhouyu"],"effects":{"all_loyalty":8,"prestige":20},"unlockedByDefault":false},{"id":"mp_shu_wuhu","name":"蜀汉五虎余部","rarity":"blue","ministerIds":["m_guanyu","m_zhaoyun","m_zhugeliang"],"effects":{"silver":120000,"all_comm":4},"unlockedByDefault":false},{"id":"mp_wei_zhangliao","name":"逍遥津","rarity":"blue","ministerIds":["m_changyuchun","m_shikefa"],"effects":{"craftsmen":15000,"all_town":3},"unlockedByDefault":false},{"id":"mp_jin_xiean","name":"淝水谢安","rarity":"purple","ministerIds":["m_xiean"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":false},{"id":"mp_qianqin_wangmeng","name":"王猛辅秦","rarity":"blue","ministerIds":["m_wangmeng"],"effects":{"martial":30,"training":10},"unlockedByDefault":false},{"id":"mp_sui_kaifu","name":"隋朝开府","rarity":"purple","ministerIds":["m_gaojiong","m_yangsu","m_peiju"],"effects":{"morality":30,"morale":5},"unlockedByDefault":false},{"id":"mp_tang_lingyan2","name":"凌烟阁补遗","rarity":"gold","ministerIds":["m_liji","m_weizheng","m_lijing"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":false},{"id":"mp_tang_kaiyuan","name":"开元贤相","rarity":"gold","ministerIds":["m_yaochong","m_songjing","m_zhangjiuling"],"effects":{"physique":25,"martial":20},"unlockedByDefault":false},{"id":"mp_tang_zhongxing","name":"中唐名将","rarity":"purple","ministerIds":["m_guozhiyi"],"effects":{"all_loyalty":8,"prestige":20},"unlockedByDefault":false},{"id":"mp_tang_bianzhen","name":"安西边帅","rarity":"blue","ministerIds":["m_gaoxianzhi","m_xuexiang"],"effects":{"silver":120000,"all_comm":4},"unlockedByDefault":false},{"id":"mp_tang_cai","name":"唐才女臣","rarity":"blue","ministerIds":["m_shangguanwaner","m_libai"],"effects":{"craftsmen":15000,"all_town":3},"unlockedByDefault":false},{"id":"mp_song_qingli","name":"庆历新政","rarity":"purple","ministerIds":["m_fanzhongyan","m_ouyangxiu"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":false},{"id":"mp_song_wang","name":"熙宁新法","rarity":"purple","ministerIds":["m_wanganshi","m_simaguang","m_sushi"],"effects":{"martial":30,"training":10},"unlockedByDefault":false},{"id":"mp_song_yangjia","name":"杨家将","rarity":"blue","ministerIds":["m_diqing"],"effects":{"morality":30,"morale":5},"unlockedByDefault":false},{"id":"mp_song_nansong","name":"南宋中兴","rarity":"gold","ministerIds":["m_yuefei","m_hanzhizhong"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":false},{"id":"mp_song_wen","name":"南宋文臣","rarity":"blue","ministerIds":["m_wentianxiang","m_xinqiji","m_ligang"],"effects":{"physique":25,"martial":20},"unlockedByDefault":false},{"id":"mp_yuan_kaiguo","name":"元朝开国","rarity":"gold","ministerIds":["m_yeluchucai","m_subutai","m_bayan"],"effects":{"all_loyalty":8,"prestige":20},"unlockedByDefault":false},{"id":"mp_yuan_jiang","name":"蒙古四杰余绪","rarity":"purple","ministerIds":["m_subutai"],"effects":{"silver":120000,"all_comm":4},"unlockedByDefault":false},{"id":"mp_ming_hongwu","name":"洪武文臣","rarity":"gold","ministerIds":["m_liubowen","m_xuda"],"effects":{"craftsmen":15000,"all_town":3},"unlockedByDefault":false},{"id":"mp_ming_yongle","name":"永乐经营","rarity":"purple","ministerIds":["m_yaoguangxiao","m_zhenghe"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":false},{"id":"mp_ming_sanyang","name":"三杨辅政","rarity":"blue","ministerIds":["m_yuqian"],"effects":{"martial":30,"training":10},"unlockedByDefault":false},{"id":"mp_ming_jiajing_m","name":"嘉靖名臣","rarity":"blue","ministerIds":["m_wangyangming","m_hairui","m_qijiguang"],"effects":{"morality":30,"morale":5},"unlockedByDefault":false},{"id":"mp_ming_qi","name":"戚家军","rarity":"purple","ministerIds":["m_qijiguang","m_qijia_tan"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":false},{"id":"mp_ming_liaodong","name":"辽东经略","rarity":"purple","ministerIds":["m_yuanchonghuan","m_sunchengzong"],"effects":{"physique":25,"martial":20},"unlockedByDefault":false},{"id":"mp_qing_kang","name":"康熙名臣","rarity":"gold","ministerIds":["m_nianyugeng"],"effects":{"all_loyalty":8,"prestige":20},"unlockedByDefault":false},{"id":"mp_qing_qian","name":"乾隆朝臣","rarity":"blue","ministerIds":["m_heshen"],"effects":{"silver":120000,"all_comm":4},"unlockedByDefault":false},{"id":"mp_qing_haijiang","name":"海疆忠烈","rarity":"purple","ministerIds":["m_linzexu"],"effects":{"craftsmen":15000,"all_town":3},"unlockedByDefault":false},{"id":"mp_qing_yangwu","name":"洋务自强","rarity":"blue","ministerIds":["m_zengguofan","m_zuozongtang","m_lihongzhang"],"effects":{"literature":30,"prestige":15},"unlockedByDefault":false},{"id":"mp_craft2","name":"格物历算","rarity":"white","ministerIds":["m_zuchongzhi","m_shenkuo","m_guoshoujing"],"effects":{"martial":30,"training":10},"unlockedByDefault":false},{"id":"mp_medicine","name":"杏林医圣","rarity":"white","ministerIds":["m_sunsimiao"],"effects":{"morality":30,"morale":5},"unlockedByDefault":false},{"id":"mp_zhuzi","name":"诸子百家","rarity":"orange","ministerIds":["m_kongzi","m_mozi","m_laozi"],"effects":{"talent":30,"happiness":8},"unlockedByDefault":false},{"id":"mp_orange_ming","name":"明廷柱石","rarity":"orange","ministerIds":["m_zhangjuzheng","m_yuqian","m_wangyangming"],"effects":{"physique":25,"martial":20},"unlockedByDefault":false}];
   D.CONSORT_CARDS = [{"id":"cp_chunqiu_xi","name":"春秋西施","rarity":"gold","consortIds":["c_xishi"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":true},{"id":"cp_zhaojun","name":"塞外昭君","rarity":"gold","consortIds":["c_zhaojun"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":true},{"id":"cp_diaochan","name":"连环貂蝉","rarity":"gold","consortIds":["c_diaochan"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":true},{"id":"cp_yuji","name":"楚歌虞姬","rarity":"purple","consortIds":["c_yuji"],"effects":{"health":10,"happiness":12},"unlockedByDefault":true},{"id":"cp_lvzhi","name":"汉宫吕雉","rarity":"purple","consortIds":["c_lvzhi"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":true},{"id":"cp_feiyan","name":"掌上飞燕","rarity":"gold","consortIds":["c_zhaofeiyan","c_zhaohede"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":true},{"id":"cp_weizi","name":"汉宫卫后","rarity":"blue","consortIds":["c_weizifu"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_ban","name":"班门婕妤","rarity":"blue","consortIds":["c_banjieyu"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_zhuo","name":"当垆文君","rarity":"blue","consortIds":["c_zhuowenjun"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_yin","name":"阴丽华","rarity":"blue","consortIds":["c_yinlihua"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_cai","name":"文姬归汉","rarity":"purple","consortIds":["c_caiwenji"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_zhen","name":"洛神甄宓","rarity":"purple","consortIds":["c_zhenji"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_erqiao2","name":"江东双姝","rarity":"purple","consortIds":["c_daqiao","c_xiaoqiao"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_sunshang","name":"弓腰尚香","rarity":"purple","consortIds":["c_sunshangxiang"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_huang","name":"巧思月英","rarity":"blue","consortIds":["c_huangyueying"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_xie","name":"咏絮道韫","rarity":"blue","consortIds":["c_xie"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_changsun","name":"长孙贤后","rarity":"gold","consortIds":["c_changsun"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_yang","name":"霓裳玉环","rarity":"gold","consortIds":["c_yangyuhuan"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_xuetao","name":"薛涛笺","rarity":"blue","consortIds":["c_yuhuan_2"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_meifei","name":"梅妃江采蘋","rarity":"purple","consortIds":["c_zhenji"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_xuhui","name":"徐惠上疏","rarity":"blue","consortIds":["c_daqiao"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_pingyang","name":"平阳昭公主","rarity":"purple","consortIds":["c_xiaoqiao"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_taiping","name":"太平公主","rarity":"orange","consortIds":["c_sunshangxiang"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_qingzhao","name":"易安居士","rarity":"gold","consortIds":["c_liqingzhao"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_hongyu","name":"桴鼓红玉","rarity":"purple","consortIds":["c_lianghongyu"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_shishi","name":"东京师师","rarity":"blue","consortIds":["c_li"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_huarui","name":"花蕊夫人","rarity":"purple","consortIds":["c_huanfuren"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_mu","name":"天门穆桂英","rarity":"gold","consortIds":["c_mu"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_qinliang","name":"石柱良玉","rarity":"purple","consortIds":["c_qinliangyu"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_qinhuai2","name":"秦淮八艳选","rarity":"purple","consortIds":["c_liurushi","c_chenyuanyuan"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_xiangjun","name":"桃花扇香君","rarity":"blue","consortIds":["c_lixiangjun"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_xiaowan","name":"影梅庵小宛","rarity":"blue","consortIds":["c_dongxiaowan"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_yuanyuan","name":"冲冠圆圆","rarity":"purple","consortIds":["c_chenyuanyuan"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_liuru","name":"柳如是","rarity":"purple","consortIds":["c_liurushi"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_xiaozhuang","name":"大玉儿","rarity":"gold","consortIds":["c_xiaozhuang"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_xiangfei","name":"香妃","rarity":"orange","consortIds":["c_lin"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_fucha","name":"富察皇后","rarity":"purple","consortIds":["c_ye"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_lingfei","name":"令妃","rarity":"blue","consortIds":["c_xu"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_jiangnan2","name":"江南闺秀","rarity":"white","consortIds":["c_su","c_lin"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false},{"id":"cp_bai","name":"白芷柔","rarity":"white","consortIds":["c_bai","c_gu"],"effects":{"health":10,"happiness":12},"unlockedByDefault":false},{"id":"cp_shangguan_c","name":"上官云漪","rarity":"white","consortIds":["c_shangguan"],"effects":{"prestige":20,"talent":20},"unlockedByDefault":false},{"id":"cp_xu_ruolan","name":"徐若兰","rarity":"white","consortIds":["c_xu"],"effects":{"silver":80000,"happiness":10},"unlockedByDefault":false},{"id":"cp_baosi","name":"褒姒","rarity":"blue","consortIds":["c_xie"],"effects":{"talent":25,"happiness":10},"unlockedByDefault":false},{"id":"cp_daji","name":"妲己","rarity":"purple","consortIds":["c_li"],"effects":{"morality":20,"happiness":12},"unlockedByDefault":false},{"id":"cp_dengsui","name":"邓绥","rarity":"blue","consortIds":["c_gu"],"effects":{"literature":25,"happiness":8},"unlockedByDefault":false}];
   D.POLICY_CARDS = [{"id":"pc_tanding","name":"摊丁入亩","rarity":"gold","kind":"duration","duration":12,"mods":{"taxRateDelta":-0.03,"menGrowthBonus":0.4},"monthlyEffects":{"morale":1,"men":4000},"effects":{"prestige":15},"unlockedByDefault":true},{"id":"pc_fangtian","name":"方田均税","rarity":"gold","kind":"duration","duration":12,"mods":{"lockTaxRate":0.15},"monthlyEffects":{"all_agri":3,"morale":1},"effects":{"literature":10},"unlockedByDefault":true},{"id":"pc_liuyi","name":"君子六艺","rarity":"gold","kind":"instant","duration":0,"effects":{"literature":35,"martial":35,"talent":35,"morality":35,"physique":35},"unlockedByDefault":true},{"id":"pc_wuxing","name":"五行谶纬","rarity":"gold","kind":"instant","duration":0,"effects":{"all_attr_cap":100,"literature":25,"martial":25,"talent":25,"morality":25,"physique":25},"unlockedByDefault":true},{"id":"pc_suiyue","name":"岁月如流","rarity":"purple","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.3},"monthlyEffects":{"literature":6,"martial":6,"talent":6},"effects":{"prestige":10},"unlockedByDefault":true},{"id":"pc_taohui","name":"韬晦之计","rarity":"purple","kind":"duration","duration":6,"mods":{"enemyAttackBlock":true},"monthlyEffects":{"morality":5,"prestige":5},"effects":{"all_relation":10},"unlockedByDefault":true},{"id":"pc_yanyi","name":"周文王演易","rarity":"purple","kind":"instant","duration":0,"effects":{"literature":45,"morality":45,"literature_cap":100},"unlockedByDefault":true},{"id":"pc_zaizhi","name":"宰制朝廷","rarity":"purple","kind":"instant","duration":0,"effects":{"prestige":50,"all_loyalty":12,"all_ambition":-12},"unlockedByDefault":true},{"id":"pc_xunxian","name":"寻仙问道","rarity":"purple","kind":"instant","duration":0,"effects":{"morality_cap":150,"morality":30,"health":12,"herb_random":3},"unlockedByDefault":true},{"id":"pc_fenshu","name":"焚书坑儒","rarity":"purple","kind":"instant","duration":0,"effects":{"prestige_cap":200,"prestige":80,"morale":-8,"all_ambition":-15},"unlockedByDefault":true},{"id":"pc_kaogong","name":"考工记","rarity":"blue","kind":"duration","duration":12,"mods":{"buildSpeedBonus":0.25,"craftsmenWageCut":0.2},"monthlyEffects":{"all_mine":2},"effects":{"craftsmen":10000},"unlockedByDefault":true},{"id":"pc_tuntian","name":"屯田令","rarity":"blue","kind":"duration","duration":12,"mods":{"armyUpkeepCut":0.25},"monthlyEffects":{"all_agri":3},"effects":{"soldiers":12000},"unlockedByDefault":true},{"id":"pc_shuji","name":"输籍定样","rarity":"blue","kind":"duration","duration":9,"mods":{"menGrowthBonus":0.3},"monthlyEffects":{"men":5000,"all_town":1},"effects":{"silver":60000},"unlockedByDefault":true},{"id":"pc_qiuxian","name":"求贤诏","rarity":"blue","kind":"instant","duration":0,"effects":{"silver":-30000,"literature":20,"morality":20,"all_loyalty":8},"unlockedByDefault":true},{"id":"pc_v51_tianfa","name":"天发杀机","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":8,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_fengshen","name":"封神榜","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":6,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_huiyan","name":"慧眼识珠","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_yangying","name":"养鹰飏去","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_qianbian","name":"千变神机","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_fenghuo","name":"烽火戏诸侯","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_baijia","name":"百家争鸣","rarity":"gold","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_keju_gz","name":"科举改制","rarity":"purple","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_enke","name":"恩科取士","rarity":"blue","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_shimian","name":"十面埋伏","rarity":"purple","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_beishui","name":"背水一战","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_silu","name":"丝绸之路","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":8,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_juntian","name":"均田制","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_zuyong","name":"租庸调制","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_mubing","name":"募兵制","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_fubing","name":"府兵制","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_qingmiao","name":"青苗法","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_baojia","name":"保甲法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_kaihai","name":"开海通商","rarity":"purple","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_zhenghe","name":"郑和下西洋","rarity":"gold","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_gaitu","name":"改土归流","rarity":"purple","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_qiandu","name":"迁都","rarity":"orange","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_sansheng","name":"三省六部","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":200000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_junjichu","name":"军机处","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":8,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_chaju","name":"察举制","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_jiupin","name":"九品中正","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_jinyi","name":"锦衣卫制","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_yitiao_alias","name":"一条鞭法·厘革","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_tangding_alias","name":"摊丁入亩·续","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_ns01","name":"代田法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_ns02","name":"区田法","rarity":"white","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_ns03","name":"翻车","rarity":"blue","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_ns04","name":"都江堰岁修","rarity":"purple","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_ns05","name":"郑国渠","rarity":"purple","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_ns06","name":"芍陂水利","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_ns07","name":"捍海塘","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":5,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_ns08","name":"淤田","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_ns09","name":"劝农使","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_ns10","name":"常平仓","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_ns11","name":"义仓","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_ns12","name":"屯田制","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_ns13","name":"占城稻再推","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_ns14","name":"桑麻并植","rarity":"white","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_ns15","name":"河渠书","rarity":"blue","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_gw01","name":"司南","rarity":"blue","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_gw02","name":"造纸术","rarity":"blue","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_gw03","name":"火药配方","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_gw04","name":"突火枪","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":5,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_gw05","name":"神臂弓","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_gw06","name":"马镫推广","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_gw07","name":"灌钢法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_gw08","name":"水运浑天","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_gw09","name":"梦溪笔谈","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_gw10","name":"农政全书","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_gw11","name":"本草纲目","rarity":"blue","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_gw12","name":"营造法式","rarity":"purple","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_gw13","name":"武经总要","rarity":"purple","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_gw14","name":"纪效新书","rarity":"orange","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_gw15","name":"海国图志","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_jj01","name":"均输法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":5,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_jj02","name":"平准法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_jj03","name":"算缗告缗","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_jj04","name":"五铢钱","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_jj05","name":"开元通宝","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_jj06","name":"交子","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_jj07","name":"会子","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_jj08","name":"宝钞","rarity":"blue","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_jj09","name":"市易法","rarity":"purple","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_jj10","name":"免役法","rarity":"blue","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_jj11","name":"方田均税·续","rarity":"white","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_jj12","name":"茶马互市","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_jj13","name":"榷茶","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":5,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_jj14","name":"榷盐","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":5,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_jj15","name":"漕粮改折","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false},{"id":"pc_v51_jj16","name":"海禁暂开","rarity":"orange","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"soldiers":12000,"training":10},"unlockedByDefault":false},{"id":"pc_v51_jj17","name":"广州通海","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"literature":25,"talent":20,"morality":15},"unlockedByDefault":false},{"id":"pc_v51_jj18","name":"劝商","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"martial":30,"physique":25,"prestige":15},"unlockedByDefault":false},{"id":"pc_v51_cz01","name":"郡县制","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_loyalty":10,"all_ambition":-10,"security":6},"unlockedByDefault":false},{"id":"pc_v51_cz02","name":"刺史监察","rarity":"blue","kind":"duration","duration":6,"mods":{"buildSpeedBonus":0.25},"monthlyEffects":{"all_mine":2,"craftsmen":2000},"effects":{"prestige":10},"unlockedByDefault":false},{"id":"pc_v51_cz03","name":"御史台","rarity":"blue","kind":"duration","duration":6,"mods":{"armyPowerBonus":0.2},"monthlyEffects":{"training":3},"effects":{"martial":15},"unlockedByDefault":false},{"id":"pc_v51_cz04","name":"门下封驳","rarity":"blue","kind":"duration","duration":9,"mods":{"taxMultBonus":0.12},"monthlyEffects":{"all_comm":2},"effects":{"morale":-2},"unlockedByDefault":false},{"id":"pc_v51_cz05","name":"中书起草","rarity":"white","kind":"duration","duration":6,"mods":{"disasterCut":0.4},"monthlyEffects":{"morale":2,"security":2},"effects":{"morality":15},"unlockedByDefault":false},{"id":"pc_v51_cz06","name":"尚书执行","rarity":"white","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"silver":100000,"morale":-3},"unlockedByDefault":false},{"id":"pc_v51_cz07","name":"节度使裁抑","rarity":"purple","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_agri":5,"morale":4},"unlockedByDefault":false},{"id":"pc_v51_cz08","name":"杯酒释兵权","rarity":"gold","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_comm":8,"prestige":12},"unlockedByDefault":false},{"id":"pc_v51_cz09","name":"更戍法","rarity":"blue","kind":"instant","duration":0,"mods":null,"monthlyEffects":null,"effects":{"all_town":4,"men":8000},"unlockedByDefault":false}];
+})();
+
+</script>
+<script>
+/* ============================================================================
+ * 皇帝成长计划2 · 原版天命、历史觉醒（本纪）、成就称号、皇子技能与结局图鉴
+ * (src/data_mandates.js)
+ * 规则对齐 4399《皇帝成长计划2》：
+ * - 天命仅在「自定义模式」开局选配（预算 16 天命点，最多选 6 条）
+ * - 解锁途径：历史模式完成对应皇帝「历史觉醒」自动解锁，或消耗帝王积分兑换
+ * - 全 60 位皇帝均具备史实本纪进度与历史觉醒（含一键觉醒与觉醒主动诏令）
+ * - 所有即时数值奖励严格走 H2_EFFECTS.applyEffects 与 H2_EFFECTS.describeEffects
+ * ========================================================================== */
+(function () {
+  'use strict';
+  const D = window.H2_DATA;
+
+  D.MANDATE_BUDGET = 16;
+  D.MANDATE_MAX_SLOTS = 6;
+
+  D.MANDATE_CATEGORIES = [
+    { id: 'all',      name: '全部' },
+    { id: 'economy',  name: '经济' },
+    { id: 'military', name: '军事' },
+    { id: 'culture',  name: '文化' },
+    { id: 'harem',    name: '后宫' },
+    { id: 'function', name: '功能' },
+  ];
+
+  // 44 条原版五大类天命（rarity: white=1点/40分, blue=2点/60分, purple=3点/80分, gold=4点/100分）
+  const COST_MAP = { white: 1, blue: 2, purple: 3, gold: 4 };
+  const PTS_MAP  = { white: 40, blue: 60, purple: 80, gold: 100 };
+
+  function mkMandate(id, name, rarity, cat, sourceEmpId, sourceEmpName, passiveDesc, opts) {
+    opts = opts || {};
+    return {
+      id,
+      name,
+      rarity,
+      cost: COST_MAP[rarity] || 2,
+      unlockPoints: PTS_MAP[rarity] || 60,
+      cat,
+      sourceEmpId,
+      sourceEmpName,
+      starterUnlocked: !!opts.starter,
+      passiveDesc,
+      passive: opts.passive || {},
+      startEffects: opts.startEffects || null,
+      activeAction: opts.activeAction || null,
+    };
+  }
+
+  D.MANDATES = [
+    // --- 经济类 (10) ---
+    mkMandate('tm_diguozhaoshi', '帝国肇始', 'gold', 'economy', 'emp_yingzheng', '秦始皇·嬴政',
+      '建造工期减半（-35%）、单工程工匠上限+30%、税收+10%',
+      { passive: { buildSpeedPct: 0.35, projectCapPct: 0.30, taxPct: 0.10 }, startEffects: { craftsmen: 30000 } }),
+    mkMandate('tm_kaihuang', '开皇盛景', 'purple', 'economy', 'emp_sui_wendi', '隋文帝·杨坚',
+      '田赋与商业税+12%、全国民心月结不易跌落',
+      { starter: true, passive: { taxPct: 0.12, moraleFloor: 65 }, startEffects: { silver: 180000 } }),
+    mkMandate('tm_zhenguan_econ', '贞观劝农', 'purple', 'economy', 'emp_lishimin', '唐太宗·李世民',
+      '税收+10%、城建费用-15%、开局国库+25万两',
+      { starter: true, passive: { taxPct: 0.10, buildCostCut: 0.15 }, startEffects: { silver: 250000 } }),
+    mkMandate('tm_yantie', '盐铁专营', 'blue', 'economy', 'emp_liuche', '汉武帝·刘彻',
+      '商业与矿产税+10%、军械锻造费用-20%',
+      { starter: true, passive: { taxPct: 0.10, weaponCostCut: 0.20 }, startEffects: { silver: 150000 } }),
+    mkMandate('tm_baigong', '百工开物', 'white', 'economy', 'emp_zhuyuanzhang', '明太祖·朱元璋',
+      '工部建造工期-20%、单工程工匠上限+25%',
+      { starter: true, passive: { buildSpeedPct: 0.20, projectCapPct: 0.25 }, startEffects: { craftsmen: 20000 } }),
+    mkMandate('tm_wenjing', '文景之治', 'gold', 'economy', 'emp_han_wendi', '汉文帝·刘恒',
+      '低税时民心与商业额外成长，税收+15%、每岁国库生息',
+      { passive: { taxPct: 0.15, yearlyInterestPct: 0.05 }, startEffects: { silver: 200000, all_morale: 6 } }),
+    mkMandate('tm_juncichaiyao', '钧瓷柴窑', 'blue', 'economy', 'emp_houzhou_chai', '后周世宗·柴荣',
+      '御窑贡银每月增收8%、局内可颁布【赐窑宝】提升群臣忠诚',
+      { passive: { taxPct: 0.08 }, activeAction: { id: 'act_kiln', name: '赐窑宝', limitPerYear: 1, effects: { silver: 60000, all_loyalty: 5, prestige: 12 } } }),
+    mkMandate('tm_fengzhuang', '封桩固库', 'blue', 'economy', 'emp_zhaokuangyin', '宋太祖·赵匡胤',
+      '每岁额外拨入封桩库银12万两，税收+8%',
+      { passive: { taxPct: 0.08, yearlySilver: 120000 }, startEffects: { silver: 120000 } }),
+    mkMandate('tm_kaiyuan_trade', '开元气象', 'purple', 'economy', 'emp_tang_xuanzong_late', '唐玄宗·李隆基',
+      '商税+12%、外交贸易收益翻倍',
+      { passive: { taxPct: 0.12, tradeMult: 2.0 }, startEffects: { silver: 200000, talent: 30 } }),
+    mkMandate('tm_qixia_tax', '管仲相齐', 'purple', 'economy', 'emp_qi_huangong', '齐桓公·姜小白',
+      '税收+14%、开局附赠20万银两与1万工匠',
+      { passive: { taxPct: 0.14 }, startEffects: { silver: 200000, craftsmen: 10000 } }),
+
+    // --- 军事类 (10) ---
+    mkMandate('tm_yitong', '一统六国', 'gold', 'military', 'emp_yingzheng', '秦始皇·嬴政',
+      '全军战力+15%、攻城伤害+12%、征兵成本-20%',
+      { passive: { combatPct: 0.15, recruitCostCut: 0.20 }, startEffects: { soldiers: 35000, martial: 30 } }),
+    mkMandate('tm_qianghan', '犯我强汉', 'gold', 'military', 'emp_liuche', '汉武帝·刘彻',
+      '全军战力+14%、胜仗额外+30皇威，局内可颁【北伐犒军】',
+      { passive: { combatPct: 0.14, winPrestige: 30 }, startEffects: { soldiers: 30000 },
+        activeAction: { id: 'act_north_army', name: '北伐犒军', limitPerYear: 1, effects: { silver: -50000, soldiers: 25000, prestige: 35 } } }),
+    mkMandate('tm_hufuqishe', '胡服骑射', 'purple', 'military', 'emp_zhao_wuling', '赵武灵王·赵雍',
+      '全军战力+12%、练兵训练度额外+50%',
+      { starter: true, passive: { combatPct: 0.12, trainBonus: 5 }, startEffects: { soldiers: 20000, martial: 25 } }),
+    mkMandate('tm_tiankehan', '天可汗', 'gold', 'military', 'emp_lishimin', '唐太宗·李世民',
+      '全军战力+12%、外交威慑提升、每岁各邻国纳贡增收',
+      { passive: { combatPct: 0.12, yearlyTribute: 80000 }, startEffects: { prestige: 80, soldiers: 25000 } }),
+    mkMandate('tm_beijiu', '杯酒释兵权', 'purple', 'military', 'emp_zhaokuangyin', '宋太祖·赵匡胤',
+      '群臣野心月降2点、忠诚+10、极难发生叛乱',
+      { passive: { ambitionMonthly: -2, rebelCut: 0.5 }, startEffects: { all_loyalty: 10, all_ambition: -12 } }),
+    mkMandate('tm_wolong_ren', '仁德兴汉', 'blue', 'military', 'emp_shu_liubei', '蜀汉昭烈·刘备',
+      '全军战力+8%、胜仗全国民心额外+4',
+      { passive: { combatPct: 0.08, winMorale: 4 }, startEffects: { morality: 35, all_loyalty: 6 } }),
+    mkMandate('tm_ba_ye', '晋文霸业', 'purple', 'military', 'emp_jin_wengong', '晋文公·姬重耳',
+      '全军战力+10%、可颁【诸侯会盟】获银两与皇威',
+      { passive: { combatPct: 0.10 }, activeAction: { id: 'act_vassal', name: '诸侯会盟', limitPerYear: 1, effects: { silver: 90000, prestige: 30, soldiers: 10000 } } }),
+    mkMandate('tm_woxin', '卧薪尝胆', 'blue', 'military', 'emp_yue_goujian', '越王勾践',
+      '全军战力+10%、体能与武术初始+30',
+      { starter: true, passive: { combatPct: 0.10 }, startEffects: { martial: 30, physique: 30 } }),
+    mkMandate('tm_shihao', '十全武功', 'gold', 'military', 'emp_xuanye', '清圣祖·玄烨',
+      '全军战力+12%、每岁征兵上限与训练效率提升',
+      { passive: { combatPct: 0.12, trainBonus: 4 }, startEffects: { soldiers: 30000, prestige: 60 } }),
+    mkMandate('tm_qinxiao', '商鞅变法', 'purple', 'military', 'emp_qin_xiaogong', '秦孝公·嬴渠梁',
+      '全军战力+10%、税收+8%、治安稳固',
+      { passive: { combatPct: 0.10, taxPct: 0.08 }, startEffects: { all_security: 6, soldiers: 20000 } }),
+
+    // --- 文化与属性类 (10) ---
+    mkMandate('tm_qianguyidi', '千古一帝', 'gold', 'culture', 'emp_yingzheng', '秦始皇·嬴政',
+      '全属性上限+120、开局皇威+120，每月皇威自然+4',
+      { passive: { monthlyPrestige: 4 }, startEffects: { all_attr_cap: 120, prestige: 120 } }),
+    mkMandate('tm_xuhuainajian', '虚怀纳谏', 'blue', 'culture', 'emp_han_wendi', '汉文帝·刘恒',
+      '科举名臣率提升、文学道德初始+35',
+      { starter: true, passive: { famousRateBonus: 0.10 }, startEffects: { literature: 35, morality: 35 } }),
+    mkMandate('tm_xiongcai', '雄才大略', 'purple', 'culture', 'emp_liuche', '汉武帝·刘彻',
+      '全属性上限+80、科举名臣率+12%',
+      { passive: { famousRateBonus: 0.12 }, startEffects: { all_attr_cap: 80, literature: 25, martial: 25 } }),
+    mkMandate('tm_chongxingkeju', '重兴科举', 'blue', 'culture', 'emp_tang_gaozong', '唐高宗·李治',
+      '科举额外多录1名人才、名臣率+8%',
+      { passive: { famousRateBonus: 0.08, examExtra: 1 }, startEffects: { literature: 30 } }),
+    mkMandate('tm_taihe', '太和改制', 'purple', 'culture', 'emp_beiwei_xiaowen', '北魏孝文帝·元宏',
+      '全国民心与治安月结回升、文学才艺上限+100',
+      { passive: { moraleFloor: 68 }, startEffects: { all_attr_cap: 60, literature: 40, talent: 40 } }),
+    mkMandate('tm_qingli', '庆历新政', 'purple', 'culture', 'emp_song_renzong', '宋仁宗·赵祯',
+      '名臣月度成长翻倍、科举名臣率+10%',
+      { passive: { famousRateBonus: 0.10, ministerGrowthBonus: 1 }, startEffects: { morality: 40, literature: 35 } }),
+    mkMandate('tm_yuanhe', '元和中兴', 'blue', 'culture', 'emp_tang_xianzong', '唐宪宗·李纯',
+      '皇威与武术初始+45、每月皇威+3',
+      { passive: { monthlyPrestige: 3 }, startEffects: { prestige: 45, martial: 45 } }),
+    mkMandate('tm_jixia', '稷下学宫', 'blue', 'culture', 'emp_qi_weiwang', '齐威王·田因齐',
+      '藏书阁与琴音楼收益提升、开局文学才艺+40',
+      { passive: { studyBonus: 5 }, startEffects: { literature: 40, talent: 40 } }),
+    mkMandate('tm_qiansou', '康熙千叟', 'gold', 'culture', 'emp_xuanye', '清圣祖·玄烨',
+      '全属性上限+100、寿命+8年，可颁【千叟宴】大幅加民心道德',
+      { passive: { monthlyPrestige: 2 }, startEffects: { all_attr_cap: 100, lifespan: 8 },
+        activeAction: { id: 'act_qiansou', name: '千叟宴', limitPerYear: 1, effects: { silver: -40000, all_morale: 8, morality: 25, prestige: 30, health: 6 } } }),
+    mkMandate('tm_zaidao', '文以载道', 'white', 'culture', 'emp_wei_caopi', '魏文帝·曹丕',
+      '文学与才艺初始+30、快乐上限稳固',
+      { starter: true, passive: { studyBonus: 4 }, startEffects: { literature: 30, talent: 30, happiness: 15 } }),
+
+    // --- 后宫与子嗣类 (7) ---
+    mkMandate('tm_qunfang', '群芳同宴', 'purple', 'harem', 'emp_tang_xuanzong_late', '唐玄宗·李隆基',
+      '后宫侍寝快乐+10、怀孕几率提升，可颁【梨园盛典】',
+      { passive: { pregBonus: 0.10, haremHappyBonus: 10 }, startEffects: { talent: 30, happiness: 20 },
+        activeAction: { id: 'act_liyuan', name: '梨园盛典', limitPerYear: 1, effects: { silver: -30000, happiness: 25, talent: 20, health: 5 } } }),
+    mkMandate('tm_fengyi', '凤仪天下', 'blue', 'harem', 'emp_han_mingdi', '汉明帝·刘庄',
+      '后宫宫斗大幅降低、太后初始好感+25',
+      { passive: { intrigueCut: 0.6 }, startEffects: { empress_mother_favor: 25, morality: 20 } }),
+    mkMandate('tm_duoziduofu', '多子多福', 'blue', 'harem', 'emp_jin_simayan', '晋武帝·司马炎',
+      '后宫受孕几率+15%、皇子培养成长+4',
+      { passive: { pregBonus: 0.15, childTrainBonus: 4 }, startEffects: { health: 10, happiness: 12 } }),
+    mkMandate('tm_hongyan', '红颜知己', 'white', 'harem', 'emp_tang_gaozu', '唐高祖·李渊',
+      '选秀佳丽魅力+6、开局太后好感+15',
+      { passive: { selectionCharmBonus: 6 }, startEffects: { empress_mother_favor: 15, happiness: 10 } }),
+    mkMandate('tm_cining', '仁孝慈宁', 'white', 'harem', 'emp_han_jingdi', '汉景帝·刘启',
+      '慈宁宫请安收益翻倍、道德+25',
+      { passive: { empressMotherDouble: true }, startEffects: { empress_mother_favor: 20, morality: 25 } }),
+    mkMandate('tm_yuyuan', '御苑寻芳', 'blue', 'harem', 'emp_song_taizong', '宋太宗·赵光义',
+      '御花园偶遇美人与皇子几率大增、快乐+15',
+      { passive: { gardenBonus: true }, startEffects: { happiness: 15, talent: 20 } }),
+    mkMandate('tm_tianlun', '龙嗣英才', 'purple', 'harem', 'emp_song_xiaozong', '宋孝宗·赵昚',
+      '皇子学习技能费用减半、属性成长+6',
+      { passive: { childTrainBonus: 6 }, startEffects: { literature: 25, prestige: 30 } }),
+
+    // --- 功能与特殊类 (7) ---
+    mkMandate('tm_wanshi', '万世一系', 'gold', 'function', 'emp_yingzheng', '秦始皇·嬴政',
+      '策卡冷却缩短、寿命+10年、每月体力额外恢复10点',
+      { passive: { extraStamina: 10, policyCooldownCut: 1 }, startEffects: { lifespan: 10, health: 15 } }),
+    mkMandate('tm_feixiong', '飞熊入梦', 'gold', 'function', 'emp_qi_huangong', '齐桓公·姜小白',
+      '局内解锁【演易八卦】：每年一次占卜，获银两、属性与名臣线索',
+      { passive: { famousRateBonus: 0.08 },
+        activeAction: { id: 'act_feixiong', name: '飞熊演易', limitPerYear: 1, effects: { silver: 100000, literature: 18, martial: 18, prestige: 25, health: 8 } } }),
+    mkMandate('tm_changsheng', '长生久视', 'purple', 'function', 'emp_liang_wudi', '梁武帝·萧衍',
+      '寿命+12年、健康不易衰减、开局获延寿丹材料',
+      { passive: { healthDecayCut: 1 }, startEffects: { lifespan: 12, health: 15, herb_random: 4 } }),
+    mkMandate('tm_hongwu_sutan', '洪武肃贪', 'purple', 'function', 'emp_zhuyuanzhang', '明太祖·朱元璋',
+      '东厂查贪抄家银两翻倍、惩处贪官皇威+25',
+      { passive: { purgeSilverMult: 2.0, purgePrestige: 25 }, startEffects: { prestige: 50, eunuch_loyalty: 20 } }),
+    mkMandate('tm_xunyou', '六下江南', 'blue', 'function', 'emp_xuanye', '清圣祖·玄烨',
+      '浩荡巡游消耗减半、民心治安收益提升',
+      { passive: { tourCostCut: 0.5 }, startEffects: { happiness: 15, prestige: 30 } }),
+    mkMandate('tm_dongchang_eye', '锦衣密探', 'blue', 'function', 'emp_zhuyuanzhang', '明太祖·朱元璋',
+      '刺杀防御大幅提升、东厂查探成功率极高',
+      { passive: { assassinDef: 0.7 }, startEffects: { eunuch_loyalty: 25, all_security: 5 } }),
+    mkMandate('tm_zhongxing', '中兴之象', 'white', 'function', 'emp_han_xuandi', '汉宣帝·刘询',
+      '灾害发生率降低30%、每月体力额外+6',
+      { passive: { disasterCut: 0.3, extraStamina: 6 }, startEffects: { health: 8, all_morale: 4 } }),
+  ];
+
+  // 18 位核心名帝专属历史觉醒（本纪）+ 其余 42 位朝代史实觉醒
+  const BESPOKE_AWAKENINGS = {
+    emp_lishimin: {
+      title: '贞观盛世 · 天可汗',
+      historyNote: '玄武门后励精图治，纳谏如流，四夷宾服尊为天可汗。',
+      conditions: [
+        { type: 'silver', min: 1400000, label: '国库银两≥140万' },
+        { type: 'morale', min: 72, label: '全国平均民心≥72' },
+        { type: 'attr', key: 'prestige', min: 450, label: '皇威≥450' },
+      ],
+      effects: { prestige: 120, all_loyalty: 12, all_morale: 10, all_attr_cap: 80, silver: 300000 },
+      passive: { taxPct: 0.12, combatPct: 0.10 },
+      unlockMandateId: 'tm_tiankehan',
+      activeDecree: { id: 'dec_zhenguan', name: '凌烟阁点将', limitPerYear: 1, effects: { all_loyalty: 8, prestige: 35, soldiers: 15000 } },
+    },
+    emp_yingzheng: {
+      title: '千古一帝 · 九州合策',
+      historyNote: '奋六世之余烈，书同文车同轨，横扫六合定一尊。',
+      conditions: [
+        { type: 'soldiers', min: 100000, label: '京军兵力≥10万' },
+        { type: 'buildings', min: 2, label: '工部建成建筑≥2座' },
+        { type: 'attr', key: 'prestige', min: 420, label: '皇威≥420' },
+      ],
+      effects: { prestige: 150, all_attr_cap: 100, soldiers: 40000, craftsmen: 20000 },
+      passive: { combatPct: 0.15, buildSpeedPct: 0.25 },
+      unlockMandateId: 'tm_yitong',
+      activeDecree: { id: 'dec_qin', name: '书同文·车同轨', limitPerYear: 1, effects: { silver: 120000, all_security: 8, prestige: 30 } },
+    },
+    emp_liuche: {
+      title: '大汉天威 · 犯我强汉',
+      historyNote: '推恩削藩、独尊儒术、北击匈奴，扬大汉雄风于万里。',
+      conditions: [
+        { type: 'soldiers', min: 90000, label: '京军兵力≥9万' },
+        { type: 'attr', key: 'martial', min: 260, label: '武术≥260' },
+        { type: 'attr', key: 'prestige', min: 400, label: '皇威≥400' },
+      ],
+      effects: { prestige: 130, martial: 50, soldiers: 35000, all_attr_cap: 80 },
+      passive: { combatPct: 0.15, taxPct: 0.08 },
+      unlockMandateId: 'tm_qianghan',
+      activeDecree: { id: 'dec_hanwu', name: '封狼居胥诏', limitPerYear: 1, effects: { soldiers: 25000, prestige: 40, all_morale: 6 } },
+    },
+    emp_zhuyuanzhang: {
+      title: '洪武肃贪 · 日月重开',
+      historyNote: '布衣提剑驱胡虏，重典治吏安农桑，开创大明基业。',
+      conditions: [
+        { type: 'buildings', min: 2, label: '工部建成建筑≥2座' },
+        { type: 'security', min: 70, label: '全国平均治安≥70' },
+        { type: 'silver', min: 1000000, label: '国库银两≥100万' },
+      ],
+      effects: { prestige: 120, all_security: 12, all_ambition: -15, craftsmen: 25000, silver: 250000 },
+      passive: { taxPct: 0.10, buildSpeedPct: 0.20 },
+      unlockMandateId: 'tm_hongwu_sutan',
+      activeDecree: { id: 'dec_hongwu', name: '大明律令', limitPerYear: 1, effects: { all_security: 10, all_ambition: -10, silver: 100000, prestige: 30 } },
+    },
+    emp_zhaokuangyin: {
+      title: '建隆盛世 · 释权安邦',
+      historyNote: '黄袍加身定中原，杯酒释兵权，重文抑武启大宋三百年。',
+      conditions: [
+        { type: 'silver', min: 1100000, label: '国库银两≥110万' },
+        { type: 'attr', key: 'literature', min: 240, label: '文学≥240' },
+        { type: 'morale', min: 70, label: '全国平均民心≥70' },
+      ],
+      effects: { prestige: 100, all_loyalty: 15, all_ambition: -20, silver: 280000 },
+      passive: { taxPct: 0.12, ambitionMonthly: -2 },
+      unlockMandateId: 'tm_beijiu',
+      activeDecree: { id: 'dec_song', name: '封桩库赏功', limitPerYear: 1, effects: { silver: 120000, all_loyalty: 8, prestige: 25 } },
+    },
+    emp_xuanye: {
+      title: '康熙盛世 · 千古仁君',
+      historyNote: '擒鳌拜、平三藩、收台湾、亲征噶尔丹，开创康乾盛世。',
+      conditions: [
+        { type: 'silver', min: 1300000, label: '国库银两≥130万' },
+        { type: 'morale', min: 72, label: '全国平均民心≥72' },
+        { type: 'year', min: 2, label: '在位满2年' },
+      ],
+      effects: { prestige: 130, lifespan: 8, all_attr_cap: 90, all_morale: 10, silver: 300000 },
+      passive: { taxPct: 0.12, combatPct: 0.10 },
+      unlockMandateId: 'tm_qiansou',
+      activeDecree: { id: 'dec_kangxi', name: '南巡抚民', limitPerYear: 1, effects: { all_morale: 10, all_security: 6, prestige: 35 } },
+    },
+    emp_han_wendi: {
+      title: '文景仁政 · 轻徭薄赋',
+      historyNote: '躬修玄默，休养生息，京师之钱累巨万，贯朽而不可校。',
+      conditions: [
+        { type: 'morale', min: 75, label: '全国平均民心≥75' },
+        { type: 'silver', min: 900000, label: '国库银两≥90万' },
+      ],
+      effects: { all_morale: 12, morality: 60, silver: 300000, prestige: 90 },
+      passive: { taxPct: 0.15 },
+      unlockMandateId: 'tm_wenjing',
+      activeDecree: { id: 'dec_wenjing', name: '劝课农桑诏', limitPerYear: 1, effects: { all_morale: 10, silver: 100000, morality: 20 } },
+    },
+    emp_sui_wendi: {
+      title: '开皇之治 · 天下一统',
+      historyNote: '结束南北分裂，立三省六部、开科举，国库充盈天下大治。',
+      conditions: [
+        { type: 'silver', min: 1000000, label: '国库银两≥100万' },
+        { type: 'buildings', min: 2, label: '工部建成建筑≥2座' },
+      ],
+      effects: { silver: 320000, all_morale: 10, all_security: 8, prestige: 100 },
+      passive: { taxPct: 0.14 },
+      unlockMandateId: 'tm_kaihuang',
+      activeDecree: { id: 'dec_kaihuang', name: '开仓济世', limitPerYear: 1, effects: { all_morale: 10, silver: 90000, prestige: 25 } },
+    },
+    emp_qi_huangong: {
+      title: '尊王攘夷 · 春秋首霸',
+      historyNote: '任用管仲改革齐政，九合诸侯，一匡天下。',
+      conditions: [
+        { type: 'attr', key: 'prestige', min: 350, label: '皇威≥350' },
+        { type: 'silver', min: 900000, label: '国库银两≥90万' },
+      ],
+      effects: { prestige: 110, silver: 240000, all_loyalty: 10 },
+      passive: { taxPct: 0.12 },
+      unlockMandateId: 'tm_feixiong',
+      activeDecree: { id: 'dec_qi', name: '葵丘会盟', limitPerYear: 1, effects: { prestige: 40, silver: 100000 } },
+    },
+    emp_jin_wengong: {
+      title: '城濮大捷 · 晋文霸业',
+      historyNote: '流亡十九载终归晋国，退避三舍破楚师，成春秋五霸。',
+      conditions: [
+        { type: 'soldiers', min: 80000, label: '京军兵力≥8万' },
+        { type: 'attr', key: 'prestige', min: 350, label: '皇威≥350' },
+      ],
+      effects: { prestige: 110, soldiers: 30000, martial: 40 },
+      passive: { combatPct: 0.12 },
+      unlockMandateId: 'tm_ba_ye',
+      activeDecree: { id: 'dec_jin', name: '践土会盟', limitPerYear: 1, effects: { soldiers: 20000, prestige: 35 } },
+    },
+    emp_zhao_wuling: {
+      title: '胡服骑射 · 雄视北方',
+      historyNote: '力排众议易胡服、习骑射，拓地千里震慑强秦。',
+      conditions: [
+        { type: 'attr', key: 'martial', min: 260, label: '武术≥260' },
+        { type: 'soldiers', min: 80000, label: '京军兵力≥8万' },
+      ],
+      effects: { martial: 55, physique: 45, soldiers: 30000, prestige: 100 },
+      passive: { combatPct: 0.14 },
+      unlockMandateId: 'tm_hufuqishe',
+      activeDecree: { id: 'dec_zhao', name: '铁骑校阅', limitPerYear: 1, effects: { soldiers: 22000, martial: 18, prestige: 25 } },
+    },
+    emp_shu_liubei: {
+      title: '汉室中兴 · 仁德感召',
+      historyNote: '三顾茅庐定三分，以仁义结天下英雄之心。',
+      conditions: [
+        { type: 'morale', min: 72, label: '全国平均民心≥72' },
+        { type: 'attr', key: 'morality', min: 240, label: '道德≥240' },
+      ],
+      effects: { morality: 60, all_loyalty: 16, all_morale: 10, prestige: 100 },
+      passive: { combatPct: 0.10 },
+      unlockMandateId: 'tm_wolong_ren',
+      activeDecree: { id: 'dec_shu', name: '兴复汉室诏', limitPerYear: 1, effects: { all_loyalty: 10, soldiers: 18000, prestige: 30 } },
+    },
+    emp_beiwei_xiaowen: {
+      title: '太和盛景 · 华夏融合',
+      historyNote: '迁都洛阳，推行均田制与汉化改革，北魏国势鼎盛。',
+      conditions: [
+        { type: 'attr', key: 'literature', min: 250, label: '文学≥250' },
+        { type: 'morale', min: 70, label: '全国平均民心≥70' },
+      ],
+      effects: { literature: 50, talent: 45, all_morale: 10, silver: 220000 },
+      passive: { taxPct: 0.10 },
+      unlockMandateId: 'tm_taihe',
+      activeDecree: { id: 'dec_beiwei', name: '均田安民诏', limitPerYear: 1, effects: { all_morale: 8, silver: 100000, literature: 15 } },
+    },
+    emp_tang_xuanzong_late: {
+      title: '开元盛世 · 万国衣冠',
+      historyNote: '励精图治整饬吏治，梨园雅乐传千古，大唐声威达于极盛。',
+      conditions: [
+        { type: 'attr', key: 'talent', min: 240, label: '才艺≥240' },
+        { type: 'silver', min: 1000000, label: '国库银两≥100万' },
+      ],
+      effects: { talent: 55, happiness: 25, silver: 260000, prestige: 100 },
+      passive: { taxPct: 0.12 },
+      unlockMandateId: 'tm_kaiyuan_trade',
+      activeDecree: { id: 'dec_kaiyuan', name: '霓裳羽衣宴', limitPerYear: 1, effects: { happiness: 25, talent: 20, silver: 80000 } },
+    },
+    emp_tang_xianzong: {
+      title: '元和中兴 · 削藩振纲',
+      historyNote: '平淮西、震藩镇，重振大唐朝纲。',
+      conditions: [
+        { type: 'soldiers', min: 80000, label: '京军兵力≥8万' },
+        { type: 'attr', key: 'prestige', min: 360, label: '皇威≥360' },
+      ],
+      effects: { prestige: 110, all_ambition: -15, soldiers: 25000 },
+      passive: { combatPct: 0.11 },
+      unlockMandateId: 'tm_yuanhe',
+      activeDecree: { id: 'dec_yuanhe', name: '宣威削藩', limitPerYear: 1, effects: { all_ambition: -12, prestige: 35, soldiers: 15000 } },
+    },
+    emp_houzhou_chai: {
+      title: '显德革新 · 五代第一明君',
+      historyNote: '整军经武、均田兴商、毁佛铸钱，志在十年平天下。',
+      conditions: [
+        { type: 'silver', min: 850000, label: '国库银两≥85万' },
+        { type: 'soldiers', min: 75000, label: '京军兵力≥7.5万' },
+      ],
+      effects: { prestige: 110, silver: 220000, soldiers: 25000, lifespan: 6 },
+      passive: { taxPct: 0.10, combatPct: 0.10 },
+      unlockMandateId: 'tm_juncichaiyao',
+      activeDecree: { id: 'dec_xiande', name: '显德整军', limitPerYear: 1, effects: { soldiers: 20000, silver: 80000, prestige: 30 } },
+    },
+    emp_song_renzong: {
+      title: '仁宗盛治 · 群星璀璨',
+      historyNote: '在位四十二载，宽仁爱民，名臣文豪辈出。',
+      conditions: [
+        { type: 'morale', min: 74, label: '全国平均民心≥74' },
+        { type: 'attr', key: 'literature', min: 230, label: '文学≥230' },
+      ],
+      effects: { literature: 50, morality: 50, all_morale: 12, prestige: 90 },
+      passive: { famousRateBonus: 0.12 },
+      unlockMandateId: 'tm_qingli',
+      activeDecree: { id: 'dec_renzong', name: '广开言路', limitPerYear: 1, effects: { all_morale: 8, all_loyalty: 8, literature: 18 } },
+    },
+    emp_qin_xiaogong: {
+      title: '商鞅变法 · 强秦之基',
+      historyNote: '颁求贤令、任商鞅行耕战之法，秦国由弱转强。',
+      conditions: [
+        { type: 'security', min: 70, label: '全国平均治安≥70' },
+        { type: 'soldiers', min: 75000, label: '京军兵力≥7.5万' },
+      ],
+      effects: { all_security: 12, soldiers: 25000, silver: 200000, prestige: 100 },
+      passive: { taxPct: 0.10, combatPct: 0.10 },
+      unlockMandateId: 'tm_qinxiao',
+      activeDecree: { id: 'dec_shangyang', name: '耕战赏爵', limitPerYear: 1, effects: { soldiers: 18000, silver: 90000, all_security: 6 } },
+    },
+  };
+
+  // 为全部 60 位皇帝生成完整 AWAKENINGS（18 名帝专属 + 42 位朝代史实觉醒，无任何白板帝卡）
+  const ALL_MANDATE_IDS = D.MANDATES.map((m) => m.id);
+  D.AWAKENINGS = D.EMPERORS.map((emp, idx) => {
+    const custom = BESPOKE_AWAKENINGS[emp.id];
+    if (custom) {
+      return Object.assign({ id: 'awk_' + emp.id, empId: emp.id, empName: emp.name }, custom);
+    }
+    const shortName = emp.name.split('·')[0];
+    const linkedMandate = D.MANDATES.find((m) => m.sourceEmpId === emp.id) || D.MANDATES[idx % ALL_MANDATE_IDS.length];
+    return {
+      id: 'awk_' + emp.id,
+      empId: emp.id,
+      empName: emp.name,
+      title: emp.era + '中兴 · ' + shortName + '本纪',
+      historyNote: shortName + '励精图治，整顿' + emp.dynasty + '朝纲，开创一代中兴气象。',
+      conditions: [
+        { type: 'year', min: 2, label: '在位满2年' },
+        { type: 'morale', min: 68, label: '全国平均民心≥68' },
+        { type: 'attr', key: 'prestige', min: 320, label: '皇威≥320' },
+      ],
+      effects: { prestige: 95, all_morale: 8, all_loyalty: 10, silver: 200000, all_attr_cap: 60 },
+      passive: { taxPct: 0.08, combatPct: 0.08 },
+      unlockMandateId: linkedMandate.id,
+      activeDecree: {
+        id: 'dec_' + emp.id,
+        name: emp.era + '大典',
+        limitPerYear: 1,
+        effects: { prestige: 30, all_morale: 6, silver: 80000 },
+      },
+    };
+  });
+
+  // 18 项原版成就与可佩戴称号
+  D.ACHIEVEMENTS = [
+    { id: 'ach_first_awake', name: '天命所归', title: '觉醒圣主', points: 80,  desc: '首次完成任意皇帝的历史觉醒（本纪）', check: (G) => !!G.awakened },
+    { id: 'ach_rich_100',    name: '国库充盈', title: '富国明君', points: 50,  desc: '国库银两达到 200 万两', check: (G) => G.silver >= 2000000 },
+    { id: 'ach_rich_500',    name: '富甲天下', title: '聚宝天子', points: 100, desc: '国库银两达到 500 万两', check: (G) => G.silver >= 5000000 },
+    { id: 'ach_army_15',     name: '百万雄师', title: '铁血霸主', points: 60,  desc: '京军兵力达到 15 万', check: (G) => G.soldiers >= 150000 },
+    { id: 'ach_win_1',       name: '初试锋芒', title: '破敌先锋', points: 50,  desc: '取得 1 场对外攻城胜仗', check: (G) => (G.stats && G.stats.battleWins >= 1) },
+    { id: 'ach_win_5',       name: '百战百胜', title: '天策上将', points: 120, desc: '累计取得 5 场攻城胜仗', check: (G) => (G.stats && G.stats.battleWins >= 5) },
+    { id: 'ach_build_5',     name: '大兴土木', title: '营造圣手', points: 70,  desc: '工部建成 5 座以上宫殿/设施', check: (G) => Object.values(G.buildings || {}).filter((v) => v > 0).length >= 5 },
+    { id: 'ach_prestige_800',name: '威加海内', title: '四海共主', points: 80,  desc: '皇威达到 800', check: (G) => G.emperor.attrs.prestige >= 800 },
+    { id: 'ach_harem_6',     name: '佳丽云集', title: '风流天子', points: 50,  desc: '后宫妃嫔人数达到 6 人', check: (G) => (G.harem || []).length >= 6 },
+    { id: 'ach_child_3',     name: '龙子凤孙', title: '多子仁君', points: 60,  desc: '拥有 3 位以上皇子或公主', check: (G) => (G.children || []).length >= 3 },
+    { id: 'ach_tour_1',      name: '微服私访', title: '巡狩天子', points: 50,  desc: '完成 1 次浩荡巡游', check: (G) => (G.stats && G.stats.tours >= 1) },
+    { id: 'ach_hunt_1',      name: '秋狝大猎', title: '射雕神武', points: 50,  desc: '完成 1 次京城郊外狩猎', check: (G) => (G.stats && G.stats.hunts >= 1) },
+    { id: 'ach_cining_80',   name: '仁孝感天', title: '至孝圣君', points: 50,  desc: '慈宁宫太后好感达到 80', check: (G) => (G.empressMother && G.empressMother.favor >= 80) },
+    { id: 'ach_eunuch_1',    name: '东厂耳目', title: '明察秋毫', points: 50,  desc: '通过东厂查办贪官或密探调查 1 次', check: (G) => (G.stats && G.stats.dongchangOps >= 1) },
+    { id: 'ach_alchemy_1',   name: '炉火纯青', title: '丹道宗师', points: 60,  desc: '在炼丹房成功炼制 1 枚丹药', check: (G) => (G.stats && G.stats.pillsBrewed >= 1) },
+    { id: 'ach_year_3',      name: '三载大成', title: '守成明君', points: 50,  desc: '在位达到第 3 年', check: (G) => G.year >= 3 },
+    { id: 'ach_year_10',     name: '十年盛世', title: '中兴之主', points: 100, desc: '在位达到第 10 年', check: (G) => G.year >= 10 },
+    { id: 'ach_unify',       name: '天下一统', title: '千古一帝', points: 200, desc: '灭绝全部 12 邻国一统天下', check: (G) => (G.nations || []).every((n) => n.cities <= 0) },
+  ];
+
+  // 8 种皇子/公主技能（宗人府/重华宫学习）
+  D.CHILD_SKILLS = [
+    { id: 'csk_politics', name: '治国策论', cost: 15000, bonus: { talent: 8 }, desc: '才学+8，立为储君后增强朝政评分' },
+    { id: 'csk_warfare',  name: '兵法韬略', cost: 15000, bonus: { martial: 8 }, desc: '武艺+8，成年封王可助边防' },
+    { id: 'csk_finance',  name: '经商理财', cost: 15000, bonus: { talent: 6, health: 4 }, desc: '才学+6、健康+4，精于理财' },
+    { id: 'csk_poetry',   name: '诗书礼乐', cost: 12000, bonus: { talent: 7 }, desc: '才学+7，温文尔雅' },
+    { id: 'csk_archery',  name: '骑射武艺', cost: 12000, bonus: { martial: 7, health: 4 }, desc: '武艺+7、健康+4' },
+    { id: 'csk_diplomacy',name: '外交辞令', cost: 15000, bonus: { talent: 6, martial: 3 }, desc: '才学+6、武艺+3，长于合纵连横' },
+    { id: 'csk_agri',     name: '农桑水利', cost: 12000, bonus: { talent: 5, health: 5 }, desc: '才学+5、健康+5，体恤民生' },
+    { id: 'csk_scheme',   name: '御下权术', cost: 18000, bonus: { talent: 9 }, desc: '才学+9，深谙帝王心术' },
+  ];
+
+  // 结局图鉴目录（12 种原版结局）
+  D.ENDING_CATALOG = [
+    { id: 'end_pili',      name: '梦幻结局·霹雳皇帝',   tier: '传说', cond: '一统天下且全属性≥500、民心≥85、皇威≥2000、建成万里长城' },
+    { id: 'end_unify',     name: '一统天下·千古一帝',   tier: '史诗', cond: '吞并全部 12 个邻国城池' },
+    { id: 'end_kangxi',    name: '千古一帝·康熙/唐太宗', tier: '甲上', cond: '寿终正寝且原始评分≥120' },
+    { id: 'end_hanwu',     name: '雄才大略·汉武帝',     tier: '甲等', cond: '寿终正寝且原始评分 101~119' },
+    { id: 'end_mingtaizu', name: '守成明君·明太祖',     tier: '乙上', cond: '寿终正寝且原始评分 81~100' },
+    { id: 'end_songtaizu', name: '中兴之主·宋太祖',     tier: '乙等', cond: '寿终正寝且原始评分 61~80' },
+    { id: 'end_xuanzong',  name: '庸碌之君·唐玄宗',     tier: '丙等', cond: '寿终正寝且原始评分 41~60' },
+    { id: 'end_huizong',   name: '衰世之君·宋徽宗',     tier: '丁等', cond: '寿终正寝且原始评分 ≤40' },
+    { id: 'end_abdicate',  name: '功成身退·太上皇',     tier: '特殊', cond: '在位满 10 年且已立储君，在紫宸殿主动禅让' },
+    { id: 'end_early',     name: '早逝的汉哀帝',         tier: '特殊', cond: '未满 30 岁驾崩' },
+    { id: 'end_puyi',      name: '末代皇帝',             tier: '特殊', cond: '国库赤字 ≤ -20 万且百姓生活水准归零' },
+    { id: 'end_xiandi',    name: '被篡位的汉献帝',       tier: '特殊', cond: '4 座以上城池沦陷或独立' },
+  ];
 })();
 
 </script>
@@ -1185,10 +1832,14 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
         m.unlocked = m.unlocked || { emperors: [], training: [], consort: [], policy: [] };
         m.points = typeof m.points === 'number' ? m.points : 0;
         m.records = Array.isArray(m.records) ? m.records : [];
+        m.unlockedMandates = Array.isArray(m.unlockedMandates) ? m.unlockedMandates : [];
+        m.unlockedAchievements = Array.isArray(m.unlockedAchievements) ? m.unlockedAchievements : [];
+        m.unlockedEndings = Array.isArray(m.unlockedEndings) ? m.unlockedEndings : [];
+        m.equippedTitle = typeof m.equippedTitle === 'string' ? m.equippedTitle : '';
         return m;
       }
     } catch (_) {}
-    return { unlocked: { emperors: [], training: [], consort: [], policy: [] }, points: 0, records: [] };
+    return { unlocked: { emperors: [], training: [], consort: [], policy: [] }, unlockedMandates: [], unlockedAchievements: [], unlockedEndings: [], equippedTitle: '', points: 0, records: [] };
   }
 
   function saveMeta(meta) {
@@ -1218,6 +1869,11 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       consort: D.CONSORT_CARDS,
       policy: D.POLICY_CARDS,
     };
+    if (poolKey === 'all') {
+      const keys = Object.keys(poolMap).filter((k) => poolMap[k].some((c) => !isCardUnlocked(c, meta, k)));
+      if (!keys.length) return { ok: false, msg: '全部卡池已集齐！' };
+      poolKey = keys[randInt(0, keys.length - 1)];
+    }
     const arr = poolMap[poolKey];
     if (!arr) return { ok: false, msg: '未知卡池' };
     const locked = arr.filter((c) => !isCardUnlocked(c, meta, poolKey));
@@ -1233,6 +1889,194 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
   // ==================== 建筑、策卡与经济辅助 ====================
   function getBuildingLevel(G, buildingId) {
     return (G.buildings && G.buildings[buildingId]) || 0;
+  }
+
+
+  function isMandateUnlocked(m, meta) {
+    if (!m) return false;
+    if (m.starterUnlocked) return true;
+    const mm = meta || loadMeta();
+    return Array.isArray(mm.unlockedMandates) && mm.unlockedMandates.includes(m.id);
+  }
+
+  function unlockMandateWithPoints(mandateId) {
+    const m = (D.MANDATES || []).find((x) => x.id === mandateId);
+    if (!m) return { ok: false, msg: '未找到该天命' };
+    const meta = loadMeta();
+    if (isMandateUnlocked(m, meta)) return { ok: false, msg: '该天命已解锁' };
+    const cost = m.unlockPoints || 60;
+    if (meta.points < cost) return { ok: false, msg: '帝王积分不足（需要 ' + cost + ' 积分，当前 ' + meta.points + '）' };
+    meta.points -= cost;
+    meta.unlockedMandates.push(m.id);
+    saveMeta(meta);
+    return { ok: true, msg: '已花费 ' + cost + ' 帝王积分解锁天命【' + m.name + '】！', mandate: m };
+  }
+
+  function getActiveMandates(G) {
+    if (!G || G.modeId !== 'custom' || !Array.isArray(G.mandateIds)) return [];
+    return G.mandateIds.map((id) => (D.MANDATES || []).find((m) => m.id === id)).filter(Boolean);
+  }
+
+  function getEmperorAwakening(G) {
+    if (!G || !G.emperor) return null;
+    return (D.AWAKENINGS || []).find((a) => a.empId === G.emperor.id) || null;
+  }
+
+  function getMandatePassives(G) {
+    const p = {
+      taxPct: 0, combatPct: 0, buildSpeedPct: 0, projectCapPct: 0,
+      buildCostCut: 0, weaponCostCut: 0, recruitCostCut: 0,
+      famousRateBonus: 0, examExtra: 0, monthlyPrestige: 0,
+      ambitionMonthly: 0, extraStamina: 0, disasterCut: 0,
+      pregBonus: 0, haremHappyBonus: 0, intrigueCut: 0,
+      childTrainBonus: 0, studyBonus: 0, tourCostCut: 0,
+      yearlySilver: 0, yearlyTribute: 0, yearlyInterestPct: 0,
+      moraleFloor: 0, empressMotherDouble: false, gardenBonus: false,
+      purgeSilverMult: 1, purgePrestige: 0, assassinDef: 0,
+      trainBonus: 0, winPrestige: 0, winMorale: 0,
+    };
+    const addObj = (src) => {
+      if (!src) return;
+      for (const k of Object.keys(src)) {
+        if (typeof src[k] === 'boolean') p[k] = p[k] || src[k];
+        else if (k === 'moraleFloor') p[k] = Math.max(p[k], src[k]);
+        else if (k === 'purgeSilverMult') p[k] = Math.max(p[k], src[k]);
+        else if (typeof p[k] === 'number') p[k] += src[k];
+      }
+    };
+    for (const m of getActiveMandates(G)) addObj(m.passive);
+    if (G && G.awakened) {
+      const awk = getEmperorAwakening(G);
+      if (awk && awk.passive) addObj(awk.passive);
+    }
+    return p;
+  }
+
+  function evaluateAwakeningProgress(G) {
+    const awk = getEmperorAwakening(G);
+    if (!awk) return { awk: null, items: [], allMet: false };
+    const avgMorale = G.cities.length ? Math.round(G.cities.reduce((s, c) => s + c.morale, 0) / G.cities.length) : 0;
+    const avgSecurity = G.cities.length ? Math.round(G.cities.reduce((s, c) => s + c.security, 0) / G.cities.length) : 0;
+    const builtCount = Object.values(G.buildings || {}).filter((v) => v > 0).length;
+    const items = awk.conditions.map((c) => {
+      let cur = 0;
+      if (c.type === 'silver') cur = Math.round(G.silver);
+      else if (c.type === 'morale') cur = avgMorale;
+      else if (c.type === 'security') cur = avgSecurity;
+      else if (c.type === 'soldiers') cur = Math.round(G.soldiers);
+      else if (c.type === 'buildings') cur = builtCount;
+      else if (c.type === 'year') cur = G.year;
+      else if (c.type === 'cities') cur = G.cities.length;
+      else if (c.type === 'ministers') cur = G.ministers.length;
+      else if (c.type === 'wins') cur = (G.stats && G.stats.battleWins) || 0;
+      else if (c.type === 'attr') cur = (G.emperor.attrs && G.emperor.attrs[c.key]) || 0;
+      return { label: c.label, current: cur, target: c.min, met: cur >= c.min };
+    });
+    return { awk, items, allMet: items.length > 0 && items.every((x) => x.met) };
+  }
+
+  function checkAwakeningReady(G) {
+    if (!G || G.awakened) return false;
+    const ev = evaluateAwakeningProgress(G);
+    if (ev.allMet) {
+      G.awakeningReady = true;
+      if (!G.awakeningNotified) {
+        G.awakeningNotified = true;
+        addLog(G, '【历史觉醒达成】本纪条件已满足，可前往「皇帝→天命/觉醒」一键觉醒【' + ev.awk.title + '】！');
+      }
+      return true;
+    }
+    G.awakeningReady = false;
+    return false;
+  }
+
+  function triggerHistoricalAwakening(G) {
+    if (G.awakened) return { ok: false, msg: '本局已完成历史觉醒' };
+    const ev = evaluateAwakeningProgress(G);
+    if (!ev.awk) return { ok: false, msg: '当前皇帝无对应历史觉醒' };
+    if (!ev.allMet) return { ok: false, msg: '尚未达成全部历史本纪条件，请查看进度条' };
+    E.applyEffects(G, ev.awk.effects);
+    G.awakened = true;
+    G.awakeningReady = false;
+    const meta = loadMeta();
+    let unlockedName = '';
+    if (ev.awk.unlockMandateId && !meta.unlockedMandates.includes(ev.awk.unlockMandateId)) {
+      meta.unlockedMandates.push(ev.awk.unlockMandateId);
+      const md = (D.MANDATES || []).find((m) => m.id === ev.awk.unlockMandateId);
+      if (md) unlockedName = md.name;
+    }
+    meta.points = (meta.points || 0) + 60;
+    saveMeta(meta);
+    const fxDesc = E.describeEffects(ev.awk.effects);
+    const extra = unlockedName ? '；永久解锁自定义天命【' + unlockedName + '】！' : '';
+    addLog(G, '★ 历史觉醒！【' + ev.awk.title + '】降临：' + fxDesc + '；获得 60 帝王积分' + extra);
+    checkAchievements(G);
+    return { ok: true, msg: '历史觉醒成功：【' + ev.awk.title + '】！' + fxDesc + extra };
+  }
+
+  function useAwakeningDecree(G) {
+    if (!G.awakened) return { ok: false, msg: '请先完成历史觉醒' };
+    const awk = getEmperorAwakening(G);
+    if (!awk || !awk.activeDecree) return { ok: false, msg: '无觉醒主动诏令' };
+    const dec = awk.activeDecree;
+    if (!checkAndBumpLimit(G, 'year', 'decree_' + dec.id, dec.limitPerYear || 1)) {
+      return { ok: false, msg: '【' + dec.name + '】今年已颁布过（每年限 1 次）' };
+    }
+    const afford = E.canAffordEffects(G, dec.effects);
+    if (!afford.ok) {
+      G.limits.yearCounts['decree_' + dec.id]--;
+      return { ok: false, msg: afford.reason };
+    }
+    E.applyEffects(G, dec.effects);
+    const desc = E.describeEffects(dec.effects);
+    addLog(G, '颁布觉醒诏令【' + dec.name + '】：' + desc);
+    return { ok: true, msg: '【' + dec.name + '】生效：' + desc };
+  }
+
+  function useMandateActiveAction(G, mandateId) {
+    if (G.modeId !== 'custom') return { ok: false, msg: '天命主动技仅在自定义模式生效' };
+    const m = getActiveMandates(G).find((x) => x.id === mandateId);
+    if (!m || !m.activeAction) return { ok: false, msg: '未装配该主动天命' };
+    const act = m.activeAction;
+    if (!checkAndBumpLimit(G, 'year', 'mandate_' + act.id, act.limitPerYear || 1)) {
+      return { ok: false, msg: '天命技【' + act.name + '】今年已使用（每年限 1 次）' };
+    }
+    const afford = E.canAffordEffects(G, act.effects);
+    if (!afford.ok) {
+      G.limits.yearCounts['mandate_' + act.id]--;
+      return { ok: false, msg: afford.reason };
+    }
+    E.applyEffects(G, act.effects);
+    const desc = E.describeEffects(act.effects);
+    addLog(G, '发动天命【' + m.name + ' · ' + act.name + '】：' + desc);
+    return { ok: true, msg: '【' + act.name + '】生效：' + desc };
+  }
+
+  function checkAchievements(G) {
+    if (!G || !D.ACHIEVEMENTS) return [];
+    const meta = loadMeta();
+    const newly = [];
+    for (const ach of D.ACHIEVEMENTS) {
+      if (meta.unlockedAchievements.includes(ach.id)) continue;
+      try {
+        if (ach.check(G)) {
+          meta.unlockedAchievements.push(ach.id);
+          meta.points = (meta.points || 0) + ach.points;
+          if (!meta.equippedTitle) meta.equippedTitle = ach.title;
+          newly.push(ach);
+          addLog(G, '🏆 达成成就【' + ach.name + '】！获 ' + ach.points + ' 帝王积分，解锁称号「' + ach.title + '」。');
+        }
+      } catch (_) {}
+    }
+    if (newly.length) saveMeta(meta);
+    return newly;
+  }
+
+  function equipTitle(title) {
+    const meta = loadMeta();
+    meta.equippedTitle = title || '';
+    saveMeta(meta);
+    return { ok: true, msg: title ? '已佩戴称号「' + title + '」' : '已卸下称号' };
   }
 
   function getActivePolicyMods(G) {
@@ -1258,6 +2102,11 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       }
     }
     // Building passives
+    const mp = getMandatePassives(G);
+    mods.taxMultBonus += mp.taxPct || 0;
+    mods.buildSpeedBonus += mp.buildSpeedPct || 0;
+    mods.armyPowerBonus += mp.combatPct || 0;
+    mods.disasterCut += mp.disasterCut || 0;
     if (getBuildingLevel(G, 'b_tianji') > 0) mods.buildSpeedBonus += 0.15;
     mods.armyPowerBonus += getBuildingLevel(G, 'b_drill') * 0.08;
     mods.disasterCut += getBuildingLevel(G, 'b_luokou') * 0.20 + getBuildingLevel(G, 'b_tiantan') * 0.15;
@@ -1402,6 +2251,20 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
 
     const dynasty = (mode.id === 'free' || mode.id === 'custom') && cfg.dynasty ? String(cfg.dynasty).trim().slice(0, 8) : emp.dynasty;
     const era = (mode.id === 'free' || mode.id === 'custom') && cfg.era ? String(cfg.era).trim().slice(0, 8) : emp.era;
+    const customEmpName = (mode.id === 'free' || mode.id === 'custom') && cfg.emperorName ? String(cfg.emperorName).trim().slice(0, 12) : emp.name;
+    // 天命严格仅在自定义模式选配（上限 16 点、最多 6 条，且仅限已解锁天命）
+    let chosenMandates = [];
+    if (mode.id === 'custom' && Array.isArray(cfg.mandateIds)) {
+      let spent = 0;
+      for (const mid of cfg.mandateIds) {
+        if (chosenMandates.length >= (D.MANDATE_MAX_SLOTS || 6)) break;
+        const m = (D.MANDATES || []).find((x) => x.id === mid && isMandateUnlocked(x, meta));
+        if (m && !chosenMandates.includes(m.id) && spent + m.cost <= (D.MANDATE_BUDGET || 16)) {
+          chosenMandates.push(m.id);
+          spent += m.cost;
+        }
+      }
+    }
     const cityCount = mode.id === 'free' ? 12 : emp.cityCount;
 
     const cities = [];
@@ -1501,8 +2364,22 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       courtDoneThisMonth: false,
       policyUsedThisMonth: false,
 
+      mandateIds: chosenMandates,
+      awakened: false,
+      awakeningReady: false,
+      awakeningNotified: false,
+      testament: '',
+      eraChangedYear: 0,
+      empressMother: { name: '皇太后', favor: 55, alive: true },
+      chuxiuge: [],
+      dongchang: { head: '曹正淳', loyalty: 65, guardHaremYear: 0 },
+      prisoners: [],
+      activeIntrigue: null,
+      activeHunt: null,
+      stats: { battleWins: 0, tours: 0, hunts: 0, dongchangOps: 0, pillsBrewed: 0 },
       emperor: {
-        name: emp.name,
+        id: emp.id,
+        name: customEmpName,
         age: emp.age,
         lifespan: emp.lifespan,
         attrs: Object.assign({}, emp.attrs),
@@ -2036,6 +2913,10 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       leg.soldiers += healed;
 
       n.cities = Math.max(0, n.cities - 1);
+      if (G.stats) G.stats.battleWins = (G.stats.battleWins || 0) + 1;
+      const mpWin = getMandatePassives(G);
+      if (mpWin.winPrestige) E.applyEffects(G, { prestige: mpWin.winPrestige });
+      if (mpWin.winMorale) E.applyEffects(G, { all_morale: mpWin.winMorale });
       n.army = Math.max(0, n.army - Math.round(n.army / Math.max(1, n.cities + 1)));
       const newCityName = n.name + '·新附城' + (G.cities.length + 1);
       G.cities.push({
@@ -2270,6 +3151,7 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     const rate = Math.min(0.98, rec.baseSuccess + getBuildingLevel(G, 'b_alchemy') * 0.15);
     if (Math.random() <= rate) {
       G.inventory[rec.itemId] = (G.inventory[rec.itemId] || 0) + 1;
+      if (G.stats) G.stats.pillsBrewed = (G.stats.pillsBrewed || 0) + 1;
       addLog(G, '青炉房开炉炼丹成功！获得【' + rec.name + '】×1。');
       return { ok: true, msg: '炼丹成功！获得【' + rec.name + '】×1' };
     }
@@ -2317,7 +3199,89 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     E.applyEffects(G, act.effects);
     let extra = '';
 
-    if (act.special === 'yipinlou' && Math.random() < 0.25 + G.emperor.attrs.talent / 2000) {
+    if (act.id === 'pa_garden') {
+      const mpG = getMandatePassives(G);
+      const r = Math.random();
+      if (G.harem.length > 0 && r < (mpG.gardenBonus ? 0.55 : 0.40)) {
+        const con = G.harem[randInt(0, G.harem.length - 1)];
+        con.favor = Math.min(100, con.favor + 8);
+        extra = '；御花园偶遇【' + con.name + '】共赏繁花，宠爱+8！';
+      } else if (G.children.length > 0 && r < 0.72) {
+        const ch = G.children[randInt(0, G.children.length - 1)];
+        ch.literature = Math.min(100, (ch.literature || 0) + 5);
+        extra = '；御花园偶遇皇嗣【' + ch.name + '】考校功课，文学+5！';
+      } else if (r < 0.88) {
+        G.chuxiuge = G.chuxiuge || [];
+        if (G.chuxiuge.length < 8) {
+          const maidName = ['秋月', '春兰', '夏荷', '冬梅', '凌波', '碧玉'][randInt(0, 5)] + randInt(1, 9);
+          G.chuxiuge.push({ id: 'cx_gd_' + randInt(1000, 9999), name: maidName, age: randInt(18, 21), charm: randInt(72, 88), talent: randInt(65, 85) });
+          extra = '；御花园偶遇清丽宫女【' + maidName + '】，已记名入储秀阁！';
+        }
+      }
+    } else if (act.special === 'cining') {
+      const mpC = getMandatePassives(G);
+      if (mpC.empressMotherDouble) E.applyEffects(G, { empress_mother_favor: 8, morality: 5 });
+      extra = '；向太后请安问疾，慈宁宫其乐融融（太后好感 ' + (G.empressMother ? G.empressMother.favor : 55) + '）。';
+    } else if (act.special === 'xunyou') {
+      if (!checkAndBumpLimit(G, 'year', 'xunyou', 1)) {
+        // Refund cost if already toured this year
+        E.applyEffects(G, { silver: 50000, stamina: 18 });
+        return { ok: false, msg: '本年已举行过浩荡巡游（每年限 1 次）' };
+      }
+      if (G.stats) G.stats.tours = (G.stats.tours || 0) + 1;
+      const roll = Math.random();
+      if (roll < 0.42) {
+        G.chuxiuge = G.chuxiuge || [];
+        const bName = ['江南柳如是', '姑苏沈婉儿', '扬州秦淮月', '金陵董小宛', '西湖苏小小'][randInt(0, 4)];
+        if (!G.chuxiuge.some((x) => x.name === bName) && !G.harem.some((x) => x.name === bName)) {
+          G.chuxiuge.push({ id: 'cx_xy_' + randInt(1000, 9999), name: bName, age: randInt(18, 22), charm: randInt(82, 95), talent: randInt(78, 92) });
+          extra = '；民间奇遇：巡游江南偶遇才貌双全佳人【' + bName + '】，已迎入储秀阁！';
+        } else {
+          E.applyEffects(G, { silver: 40000, prestige: 10 });
+          extra = '；地方父老箪食壶浆夹道相迎，献礼 4 万两、皇威+10！';
+        }
+      } else if (roll < 0.72) {
+        const existingIds = new Set(G.ministers.map((m) => m.id));
+        const avail = D.FAMOUS_MINISTERS.filter((m) => !existingIds.has(m.id));
+        if (avail.length > 0) {
+          const picked = avail[randInt(0, avail.length - 1)];
+          G.ministers.push(Object.assign({}, picked, { isFamous: true, role: null }));
+          extra = '；民间奇遇：微服访得在野贤才【' + picked.name + '】，延揽入朝！';
+        }
+      } else {
+        E.applyEffects(G, { silver: 60000, all_morale: 4, morality: 10 });
+        extra = '；民间奇遇：顺道铲除地方豪强，抄没不义之财 6 万两，百姓交口称赞！';
+      }
+    } else if (act.special === 'hunt') {
+      if (!checkAndBumpLimit(G, 'year', 'hunt', 2)) {
+        E.applyEffects(G, { silver: 12000, stamina: 18 });
+        return { ok: false, msg: '本年皇家狩猎次数已满（每年限 2 次）' };
+      }
+      G.activeHunt = {
+        beast: G.emperor.attrs.martial >= 260 ? '白额吊睛猛虎' : '苍原巨鹿',
+        hard: G.emperor.attrs.martial >= 260,
+      };
+      extra = '；率侍卫赴皇家猎场围猎，遇【' + G.activeHunt.beast + '】！';
+    } else if (act.special === 'yihong') {
+      if (Math.random() < 0.35) {
+        G.chuxiuge = G.chuxiuge || [];
+        const gName = ['名伶花魁·红拂', '琴姬·李师师', '才女·陈圆圆', '清倌·薛涛'][randInt(0, 3)];
+        if (G.chuxiuge.length < 8 && !G.chuxiuge.some((x) => x.name === gName) && !G.harem.some((x) => x.name === gName)) {
+          G.chuxiuge.push({ id: 'cx_yh_' + randInt(1000, 9999), name: gName, age: randInt(19, 23), charm: randInt(80, 94), talent: randInt(82, 95) });
+          extra = '；偶遇绝色才女【' + gName + '】，已赎身记名储秀阁！';
+        }
+      }
+    } else if (act.special === 'temple') {
+      if (Math.random() < 0.30) {
+        E.applyEffects(G, { lifespan: 1 });
+        extra = '；高僧诵经加持，龙体康泰，寿命+1 年！';
+      }
+    } else if (act.special === 'yunhu') {
+      if (Math.random() < 0.40) {
+        E.applyEffects(G, { herb_random: 2, prestige: 6 });
+        extra = '；云湖渡遇云游道长赠珍稀药材 2 份、皇威+6！';
+      }
+    } else if (act.special === 'yipinlou' && Math.random() < 0.25 + G.emperor.attrs.talent / 2000) {
       const existingIds = new Set(G.ministers.map((m) => m.id));
       const avail = D.FAMOUS_MINISTERS.filter((m) => !existingIds.has(m.id));
       if (avail.length > 0) {
@@ -2502,6 +3466,262 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     return endMonthSettlement(G);
   }
 
+
+  // ==================== 慈宁宫 · 太后系统 ====================
+  function doEmpressMotherGift(G) {
+    if (!checkAndBumpLimit(G, 'year', 'cining_gift', 2)) return { ok: false, msg: '今年已多次向太后献礼（每年限 2 次）' };
+    const fx = { silver: -20000, empress_mother_favor: 15, morality: 6, happiness: 5 };
+    const afford = E.canAffordEffects(G, fx);
+    if (!afford.ok) { G.limits.yearCounts.cining_gift--; return { ok: false, msg: afford.reason }; }
+    E.applyEffects(G, fx);
+    addLog(G, '向慈宁宫皇太后奉上贡品珍宝：' + E.describeEffects(fx));
+    return { ok: true, msg: '太后大悦！' + E.describeEffects(fx) };
+  }
+
+  function doEmpressMotherFavor(G, kind) {
+    const favor = G.empressMother ? G.empressMother.favor : 55;
+    if (favor < 60) return { ok: false, msg: '太后好感须 ≥ 60 方可请赏或举荐（当前 ' + favor + '）' };
+    if (!checkAndBumpLimit(G, 'year', 'cining_favor', 1)) return { ok: false, msg: '今年已蒙太后恩典（每年限 1 次）' };
+    if (kind === 'silver') {
+      E.applyEffects(G, { silver: 80000, empress_mother_favor: -6 });
+      addLog(G, '皇太后体恤国用，自内帑赏赐银两 80,000 两。');
+      return { ok: true, msg: '皇太后赐银 80,000 两（太后好感 -6）！' };
+    }
+    G.chuxiuge = G.chuxiuge || [];
+    const nm = ['太后表侄女·甄嬛', '世家淑女·富察氏', '名门闺秀·长孙氏', '勋贵才女·马秀英'][randInt(0, 3)] + (G.year > 1 ? G.year : '');
+    G.chuxiuge.push({ id: 'cx_em_' + randInt(1000, 9999), name: nm, age: randInt(18, 21), charm: randInt(82, 94), talent: randInt(78, 92) });
+    E.applyEffects(G, { empress_mother_favor: -6 });
+    addLog(G, '皇太后亲选名门淑女【' + nm + '】送入储秀阁候旨。');
+    return { ok: true, msg: '太后举荐名门淑女【' + nm + '】入储秀阁！' };
+  }
+
+  // ==================== 东殿 · 储秀阁 ====================
+  function doChuxiugeDecision(G, candId, decision) {
+    G.chuxiuge = G.chuxiuge || [];
+    const idx = G.chuxiuge.findIndex((c) => c.id === candId);
+    if (idx < 0) return { ok: false, msg: '储秀阁中未找到该秀女' };
+    const cand = G.chuxiuge[idx];
+    G.chuxiuge.splice(idx, 1);
+    if (decision === 'accept') {
+      const con = {
+        id: 'con_cx_' + G.year + '_' + randInt(100, 999),
+        name: cand.name,
+        age: cand.age,
+        charm: cand.charm,
+        rankIdx: 12,
+        rank: (D.HAREM_RANKS[12] && D.HAREM_RANKS[12].name) || '选侍',
+        favor: 28,
+        pregnantMonths: 0,
+        antai: false,
+        inColdPalace: false,
+        scheme: randInt(25, 75),
+      };
+      G.harem.push(con);
+      addLog(G, '自储秀阁收【' + cand.name + '】入后宫，册封「选侍」。');
+      return { ok: true, msg: '已收【' + cand.name + '】入后宫！' };
+    } else if (decision === 'marry_minister') {
+      E.applyEffects(G, { all_loyalty: 6, prestige: 10 });
+      addLog(G, '将储秀阁秀女【' + cand.name + '】赐婚功臣，群臣感戴（全臣忠诚+6，皇威+10）。');
+      return { ok: true, msg: '已将【' + cand.name + '】赐婚大臣，全臣忠诚+6、皇威+10！' };
+    } else {
+      E.applyEffects(G, { morality: 8, all_morale: 2 });
+      addLog(G, '恩准储秀阁秀女【' + cand.name + '】出宫归家，民间称颂仁德（道德+8，民心+2）。');
+      return { ok: true, msg: '已放【' + cand.name + '】出宫归家，道德+8、民心+2！' };
+    }
+  }
+
+  // ==================== 后宫 · 宫斗裁决 ====================
+  function resolveIntrigue(G, choice) {
+    const iq = G.activeIntrigue;
+    if (!iq) return { ok: false, msg: '当前无后宫宫斗风波' };
+    const acc = G.harem.find((c) => c.id === iq.accuserId);
+    const tgt = G.harem.find((c) => c.id === iq.targetId);
+    G.activeIntrigue = null;
+    if (choice === 'punish_target' && tgt) {
+      tgt.favor = Math.max(0, tgt.favor - 18);
+      tgt.rankIdx = Math.min(D.HAREM_RANKS.length - 1, tgt.rankIdx + 1);
+      if (acc) acc.favor = Math.min(100, acc.favor + 10);
+      E.applyEffects(G, { prestige: 8 });
+      addLog(G, '宫斗裁决：降【' + tgt.name + '】位分以儆效尤，抚慰【' + (acc ? acc.name : '原告') + '】。');
+      return { ok: true, msg: '已严惩【' + tgt.name + '】，后宫暂安。' };
+    } else if (choice === 'punish_accuser' && acc) {
+      acc.favor = Math.max(0, acc.favor - 18);
+      if (tgt) tgt.favor = Math.min(100, tgt.favor + 10);
+      E.applyEffects(G, { morality: 6 });
+      addLog(G, '宫斗裁决：斥责【' + acc.name + '】捕风捉影，还【' + (tgt ? tgt.name : '被告') + '】清白。');
+      return { ok: true, msg: '已斥责诬告，还【' + (tgt ? tgt.name : '被告') + '】清白。' };
+    } else {
+      E.applyEffects(G, { morality: 8, happiness: 5, silver: -8000 });
+      addLog(G, '宫斗裁决：各赐锦缎安抚后宫，息事宁人（银两-8,000，道德+8）。');
+      return { ok: true, msg: '已赏赐安抚，化干戈为玉帛！' };
+    }
+  }
+
+  // ==================== 西殿 · 东厂与刑部天牢 ====================
+  function doDongchangInvestigate(G) {
+    if (!checkAndBumpLimit(G, 'year', 'dc_investigate', 4)) return { ok: false, msg: '本年东厂密探调查次数已满（每年限 4 次）' };
+    const afford = E.canAffordEffects(G, { silver: -15000, stamina: -8 });
+    if (!afford.ok) { G.limits.yearCounts.dc_investigate--; return { ok: false, msg: afford.reason }; }
+    E.applyEffects(G, { silver: -15000, stamina: -8, eunuch_loyalty: 4 });
+    if (G.stats) G.stats.dongchangOps = (G.stats.dongchangOps || 0) + 1;
+    const mp = getMandatePassives(G);
+    const suspects = G.ministers.filter((m) => !m.isFamous && (m.ambition >= 40 || m.loyalty <= 70));
+    const target = suspects.length > 0 ? suspects[randInt(0, suspects.length - 1)] : G.ministers.find((m) => !m.isFamous);
+    if (target) {
+      G.ministers = G.ministers.filter((m) => m.id !== target.id);
+      G.prisoners = G.prisoners || [];
+      const loot = Math.round(randInt(35000, 75000) * (mp.purgeSilverMult || 1));
+      G.prisoners.push({ id: 'pr_' + randInt(1000, 9999), name: target.name, crime: '贪墨受贿、暗结朋党', loot, ambition: target.ambition });
+      addLog(G, '东厂密报：查获贪官【' + target.name + '】把柄，已押入刑部天牢候审！');
+      return { ok: true, msg: '东厂拿获贪官【' + target.name + '】押入刑部天牢（估赃 ' + fmt(loot) + ' 两）！' };
+    }
+    const extraSilver = Math.round(40000 * (mp.purgeSilverMult || 1));
+    E.applyEffects(G, { silver: extraSilver, all_ambition: -5, prestige: 10 + (mp.purgePrestige || 0) });
+    addLog(G, '东厂清查百官：震慑宵小，追缴隐匿税银 ' + fmt(extraSilver) + ' 两，全臣野心-5。');
+    return { ok: true, msg: '朝中暂未见大奸，追缴税银 ' + fmt(extraSilver) + ' 两，全臣野心-5！' };
+  }
+
+  function doDongchangBanquet(G) {
+    if (!checkAndBumpLimit(G, 'year', 'dc_banquet', 2)) return { ok: false, msg: '今年东厂宴请次数已满（每年限 2 次）' };
+    const fx = { silver: -25000, stamina: -8, all_loyalty: 6, all_ambition: -5, eunuch_loyalty: 8 };
+    const afford = E.canAffordEffects(G, fx);
+    if (!afford.ok) { G.limits.yearCounts.dc_banquet--; return { ok: false, msg: afford.reason }; }
+    E.applyEffects(G, fx);
+    addLog(G, '东厂代设派系宴会：' + E.describeEffects(fx));
+    return { ok: true, msg: '派系宴请成功：' + E.describeEffects(fx) };
+  }
+
+  function doDongchangGuardHarem(G) {
+    if (G.dongchang && G.dongchang.guardHaremYear === G.year) return { ok: false, msg: '今年已派东厂暗卫护卫后宫' };
+    const fx = { silver: -15000, eunuch_loyalty: 5 };
+    const afford = E.canAffordEffects(G, fx);
+    if (!afford.ok) return { ok: false, msg: afford.reason };
+    E.applyEffects(G, fx);
+    if (!G.dongchang) G.dongchang = { head: '曹正淳', loyalty: 65, guardHaremYear: 0 };
+    G.dongchang.guardHaremYear = G.year;
+    addLog(G, '遣东厂暗卫严密巡防后宫，本年度宫斗风险大幅降低！');
+    return { ok: true, msg: '已派东厂暗卫护卫后宫，本年宫斗风险大降！' };
+  }
+
+  function doPrisonAction(G, prisonerId, action) {
+    G.prisoners = G.prisoners || [];
+    const idx = G.prisoners.findIndex((p) => p.id === prisonerId);
+    if (idx < 0) return { ok: false, msg: '天牢中未找到该案犯' };
+    const pr = G.prisoners[idx];
+    const mp = getMandatePassives(G);
+    if (action === 'interrogate') {
+      if (pr.interrogated) return { ok: false, msg: '该犯已审讯招供完毕' };
+      pr.interrogated = true;
+      const gain = Math.round(pr.loot * 0.6);
+      E.applyEffects(G, { silver: gain, prestige: 6 });
+      addLog(G, '刑部天牢审讯【' + pr.name + '】，追缴赃银 ' + fmt(gain) + ' 两。');
+      return { ok: true, msg: '审讯追赃成功，入库 ' + fmt(gain) + ' 两！' };
+    }
+    G.prisoners.splice(idx, 1);
+    if (action === 'execute') {
+      const bonusP = 18 + (mp.purgePrestige || 0);
+      const restLoot = pr.interrogated ? Math.round(pr.loot * 0.4) : pr.loot;
+      E.applyEffects(G, { silver: restLoot, prestige: bonusP, all_ambition: -6 });
+      addLog(G, '刑部明正典刑：处斩【' + pr.name + '】，抄没家产 ' + fmt(restLoot) + ' 两，皇威+' + bonusP + '，全臣野心-6。');
+      return { ok: true, msg: '已处斩【' + pr.name + '】，抄家 ' + fmt(restLoot) + ' 两，皇威+' + bonusP + '！' };
+    } else if (action === 'exile') {
+      E.applyEffects(G, { morality: 8, all_security: 3 });
+      addLog(G, '刑部从宽发落：将【' + pr.name + '】流放岭南（道德+8，治安+3）。');
+      return { ok: true, msg: '已将【' + pr.name + '】流放充军（道德+8，治安+3）。' };
+    } else {
+      E.applyEffects(G, { morality: 10, all_morale: 2 });
+      addLog(G, '刑部法外开恩：释放【' + pr.name + '】（道德+10，民心+2）。');
+      return { ok: true, msg: '已释放【' + pr.name + '】（道德+10，民心+2）。' };
+    }
+  }
+
+  // ==================== 宗人府 · 太傅指派与皇子技能 ====================
+  function doAssignChildTutor(G, childId, ministerId) {
+    const ch = G.children.find((c) => c.id === childId);
+    if (!ch) return { ok: false, msg: '未找到该皇嗣' };
+    const m = G.ministers.find((x) => x.id === ministerId);
+    if (!m) return { ok: false, msg: '未找到该大臣' };
+    ch.tutorId = m.id;
+    ch.tutorName = m.name;
+    addLog(G, '宗人府传旨：特命【' + m.name + '】担任皇嗣【' + ch.name + '】专属太傅！');
+    return { ok: true, msg: '已指派【' + m.name + '】为【' + ch.name + '】太傅（每月自动成长）！' };
+  }
+
+  function doLearnChildSkill(G, childId, skillId) {
+    const ch = G.children.find((c) => c.id === childId);
+    if (!ch) return { ok: false, msg: '未找到该皇嗣' };
+    if (ch.age < 4) return { ok: false, msg: '皇嗣须满 4 岁方可研习技能' };
+    const sk = (D.CHILD_SKILLS || []).find((s) => s.id === skillId);
+    if (!sk) return { ok: false, msg: '未找到该技能' };
+    ch.skills = ch.skills || [];
+    if (ch.skills.includes(sk.id)) return { ok: false, msg: '【' + ch.name + '】已习得「' + sk.name + '」' };
+    const mp = getMandatePassives(G);
+    const cost = Math.round(sk.cost * (mp.childTrainBonus >= 6 ? 0.5 : 1));
+    const afford = E.canAffordEffects(G, { silver: -cost, stamina: -8 });
+    if (!afford.ok) return { ok: false, msg: afford.reason };
+    E.applyEffects(G, { silver: -cost, stamina: -8 });
+    ch.skills.push(sk.id);
+    if (sk.bonus.talent) ch.talent = Math.min(100, (ch.talent || 0) + sk.bonus.talent);
+    if (sk.bonus.martial) ch.martial = Math.min(100, (ch.martial || 0) + sk.bonus.martial);
+    if (sk.bonus.health) ch.literature = Math.min(100, (ch.literature || 0) + sk.bonus.health);
+    addLog(G, '重华宫传艺：皇嗣【' + ch.name + '】习得技能「' + sk.name + '」（' + sk.desc + '）！');
+    return { ok: true, msg: '【' + ch.name + '】习得技能「' + sk.name + '」！' };
+  }
+
+  // ==================== 郊外狩猎结算 ====================
+  function resolveHunt(G, tactic) {
+    const H = G.activeHunt;
+    if (!H) return { ok: false, msg: '当前未在狩猎中' };
+    G.activeHunt = null;
+    if (G.stats) G.stats.hunts = (G.stats.hunts || 0) + 1;
+    const winProb = Math.min(0.95, 0.55 + G.emperor.attrs.martial / 800 + (tactic === 'surround' ? 0.15 : 0));
+    if (Math.random() <= winProb) {
+      const fx = tactic === 'ambush'
+        ? { martial: 16, physique: 12, prestige: 24, silver: 25000 }
+        : (tactic === 'archery' ? { martial: 14, talent: 10, prestige: 20, happiness: 12 } : { martial: 12, physique: 10, prestige: 16, happiness: 10 });
+      E.applyEffects(G, fx);
+      G.inventory.it_jade = (G.inventory.it_jade || 0) + 1;
+      addLog(G, '秋狝大捷！亲射【' + H.beast + '】，获珍宝「羊脂玉佩」×1：' + E.describeEffects(fx));
+      return { ok: true, msg: '猎杀【' + H.beast + '】大获全胜！获羊脂玉佩×1，' + E.describeEffects(fx) };
+    } else {
+      E.applyEffects(G, { stamina: -10, physique: 6, happiness: -4 });
+      addLog(G, '围猎【' + H.beast + '】走脱，幸无大碍（体能+6）。');
+      return { ok: true, msg: '【' + H.beast + '】负伤逃逸，微有损耗（体能+6）。' };
+    }
+  }
+
+  // ==================== 紫宸殿 · 改元、立遗诏与主动禅让 ====================
+  function doChangeEra(G, newEra) {
+    const clean = String(newEra || '').trim().slice(0, 6);
+    if (!clean) return { ok: false, msg: '请输入新年前年号（1~6字）' };
+    if (G.year - (G.eraChangedYear || 0) < 3 && G.eraChangedYear > 0) {
+      return { ok: false, msg: '每 3 年方可改元一次' };
+    }
+    const oldEra = G.era;
+    G.era = clean;
+    G.eraChangedYear = G.year;
+    E.applyEffects(G, { prestige: 25, all_morale: 4 });
+    addLog(G, '紫宸殿颁诏改元：由「' + oldEra + '」改元为「' + clean + '」，天下更始（皇威+25，民心+4）！');
+    return { ok: true, msg: '改元「' + clean + '」大典礼成！皇威+25，民心+4！' };
+  }
+
+  function doWriteTestament(G, text) {
+    const clean = String(text || '').trim().slice(0, 120);
+    if (!clean) return { ok: false, msg: '遗诏内容不可为空' };
+    G.testament = clean;
+    E.applyEffects(G, { prestige: 10, morality: 5 });
+    addLog(G, '于紫宸殿密书遗诏封存正大光明匾后。');
+    return { ok: true, msg: '遗诏已密旨封存！' };
+  }
+
+  function doAbdicate(G) {
+    if (G.year < 10) return { ok: false, msg: '须在位满 10 年方可功成身退禅让（当前第 ' + G.year + ' 年）' };
+    const heir = (G.children || []).find((c) => c.id === G.heirId || c.isHeir);
+    if (!heir) return { ok: false, msg: '须先立储君方可行禅让大典' };
+    finishWithEnding(G, '功成身退·太上皇', '在位 ' + G.year + ' 载，传位于皇太子【' + heir.name + '】，安享太上皇之尊。');
+    return { ok: true, msg: '禅让大典礼成！' };
+  }
+
   function endMonthSettlement(G) {
     const econ = computeMonthlyEconomy(G);
     E.applyEffects(G, { silver: econ.net });
@@ -2548,6 +3768,53 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
         G.activePolicy = null;
       }
     }
+
+    // 天命与历史觉醒月度/年度被动效果
+    const mpEnd = getMandatePassives(G);
+    if (mpEnd.monthlyPrestige) E.applyEffects(G, { prestige: mpEnd.monthlyPrestige });
+    if (mpEnd.extraStamina) E.applyEffects(G, { stamina: mpEnd.extraStamina });
+    if (mpEnd.ambitionMonthly) E.applyEffects(G, { all_ambition: mpEnd.ambitionMonthly });
+    if (mpEnd.moraleFloor) {
+      for (const c of G.cities) if (c.morale < mpEnd.moraleFloor) c.morale = Math.min(mpEnd.moraleFloor, c.morale + 2);
+    }
+    if (G.month === 12) {
+      if (mpEnd.yearlySilver) { E.applyEffects(G, { silver: mpEnd.yearlySilver }); addLog(G, '天命封桩库岁入银两 ' + fmt(mpEnd.yearlySilver) + ' 两。'); }
+      if (mpEnd.yearlyTribute) { E.applyEffects(G, { silver: mpEnd.yearlyTribute }); addLog(G, '天可汗威慑四夷，邻国岁贡 ' + fmt(mpEnd.yearlyTribute) + ' 两。'); }
+      if (mpEnd.yearlyInterestPct && G.silver > 0) {
+        const interest = Math.min(300000, Math.round(G.silver * mpEnd.yearlyInterestPct));
+        E.applyEffects(G, { silver: interest });
+        addLog(G, '文景之治国库生息，获利 ' + fmt(interest) + ' 两。');
+      }
+    }
+    // 宗人府专属太傅月度培养
+    for (const ch of (G.children || [])) {
+      if (ch.tutorId && ch.age >= 4 && ch.age <= 20) {
+        ch.literature = Math.min(100, (ch.literature || 0) + 1);
+        ch.talent = Math.min(100, (ch.talent || 0) + 1);
+      }
+    }
+    // 后宫宫斗事件触发（若当前无其他弹窗）
+    const activeHarem = (G.harem || []).filter((c) => !c.inColdPalace);
+    if (!G.activeIntrigue && !G.activeEvent && !G.activeBattle && !G.activeHunt && activeHarem.length >= 2) {
+      let iqProb = 0.09 * (1 - (mpEnd.intrigueCut || 0));
+      if (G.dongchang && G.dongchang.guardHaremYear === G.year) iqProb *= 0.25;
+      if (Math.random() < iqProb) {
+        const aIdx = randInt(0, activeHarem.length - 1);
+        let bIdx = randInt(0, activeHarem.length - 1);
+        if (bIdx === aIdx) bIdx = (aIdx + 1) % activeHarem.length;
+        const acc = activeHarem[aIdx];
+        const tgt = activeHarem[bIdx];
+        G.activeIntrigue = {
+          accuserId: acc.id,
+          targetId: tgt.id,
+          accuserName: acc.name,
+          targetName: tgt.name,
+          desc: '【' + acc.name + '】泣诉【' + tgt.name + '】暗中使绊争宠，甚至疑似动了手脚，恳请陛下明察裁断！',
+        };
+      }
+    }
+    checkAwakeningReady(G);
+    checkAchievements(G);
 
     // Minister monthly growth (解决痛点3：名臣每月稳定提供皇帝与朝政成长)
     const minGrowth = getMonthlyMinisterGrowthSummary(G);
@@ -2715,6 +3982,8 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       pointsEarned,
     });
     if (meta.records.length > 30) meta.records.length = 30;
+    const cat = (D.ENDING_CATALOG || []).find((e) => e.name === title);
+    if (cat && !meta.unlockedEndings.includes(cat.id)) meta.unlockedEndings.push(cat.id);
     saveMeta(meta);
   }
 
@@ -2841,6 +4110,32 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     saveGame,
     loadGame,
     hasSave,
+    isMandateUnlocked,
+    unlockMandateWithPoints,
+    getActiveMandates,
+    getEmperorAwakening,
+    getMandatePassives,
+    evaluateAwakeningProgress,
+    checkAwakeningReady,
+    triggerHistoricalAwakening,
+    useAwakeningDecree,
+    useMandateActiveAction,
+    checkAchievements,
+    equipTitle,
+    doEmpressMotherGift,
+    doEmpressMotherFavor,
+    doChuxiugeDecision,
+    resolveIntrigue,
+    doDongchangInvestigate,
+    doDongchangBanquet,
+    doDongchangGuardHarem,
+    doPrisonAction,
+    doAssignChildTutor,
+    doLearnChildSkill,
+    resolveHunt,
+    doChangeEra,
+    doWriteTestament,
+    doAbdicate,
   };
 })();
 
@@ -2869,9 +4164,14 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     emperorId: 'emp_lishimin',
     trainingIds: [],
     consortIds: [],
+    mandateIds: [],
+    mandateCat: 'all',
     dynasty: '大夏',
     era: '永平',
+    emperorName: '',
     showAllEmperors: false,
+    overlayTab: '', // '' | 'codex' | 'achievements'
+    codexCat: 'emperors',
   };
 
   // UI local form state
@@ -2881,6 +4181,10 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     legionCount: 20000,
     buildCat: 'all',
     policyFilter: 'all',
+    archiveSub: 'overview',
+    codexCat: 'emperors',
+    newEra: '',
+    testamentText: '',
   };
 
   function fmt(n) {
@@ -2915,12 +4219,82 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       el = document.createElement('div');
       el.id = 'h2-toast';
       el.className = 'toast';
-      document.body.appendChild(el);
+      (document.getElementById('app') || document.body).appendChild(el);
     }
     el.textContent = toastText;
   }
 
   // ==================== 开局配置界面 ====================
+
+  function renderCodexPanel(meta, cat, isSetup) {
+    const cats = [
+      ['emperors', '帝卡(' + D.EMPERORS.length + ')'],
+      ['ministers', '名臣(' + D.FAMOUS_MINISTERS.length + ')'],
+      ['consorts', '名妃(' + D.NAMED_CONSORTS.length + ')'],
+      ['policy', '策卡(' + D.POLICY_CARDS.length + ')'],
+      ['mandates', '天命(' + (D.MANDATES || []).length + ')'],
+      ['endings', '结局(' + (D.ENDING_CATALOG || []).length + ')'],
+    ];
+    let body = '';
+    if (cat === 'emperors') {
+      body = '<div class="card-grid">' + D.EMPERORS.map((e) => {
+        const ok = ENG.isCardUnlocked(e, meta, 'emperors');
+        const awk = (D.AWAKENINGS || []).find((a) => a.empId === e.id);
+        return '<div class="card"><div class="card-head"><span class="card-name">' + (ok ? '' : '🔒') + esc(e.name) + '</span><span class="badge">' + esc(e.dynasty) + '·' + esc(e.era) + '</span></div>'
+          + '<div class="card-meta">文' + e.attrs.literature + ' 武' + e.attrs.martial + ' 才' + e.attrs.talent + ' 德' + e.attrs.morality + ' 威' + e.attrs.prestige + '<br/>觉醒：' + esc(awk ? awk.title : '无') + '</div></div>';
+      }).join('') + '</div>';
+    } else if (cat === 'ministers') {
+      body = '<div class="card-grid">' + D.FAMOUS_MINISTERS.slice(0, 60).map((m) =>
+        '<div class="card"><div class="card-head"><span class="card-name">' + esc(m.name) + '</span><span class="badge">名臣</span></div>'
+        + '<div class="card-meta">文' + m.lit + ' 武' + m.mil + ' 政' + m.pol + ' 智' + m.wis + ' 德' + m.mor + '</div></div>'
+      ).join('') + '</div>';
+    } else if (cat === 'consorts') {
+      body = '<div class="card-grid">' + D.NAMED_CONSORTS.map((c) =>
+        '<div class="card"><div class="card-head"><span class="card-name">' + esc(c.name) + '</span><span class="badge">魅力' + c.charm + '</span></div>'
+        + '<div class="card-meta">容貌惊艳 · 成年佳丽</div></div>'
+      ).join('') + '</div>';
+    } else if (cat === 'policy') {
+      body = '<div class="card-grid">' + D.POLICY_CARDS.map((p) => {
+        const ok = ENG.isCardUnlocked(p, meta, 'policy');
+        return '<div class="card"><div class="card-head"><span class="card-name">' + (ok ? '' : '🔒') + esc(p.name) + '</span><span class="badge">' + (p.duration ? p.duration + '月' : '即时') + '</span></div>'
+          + '<div class="card-meta">' + esc(p.desc || E.describeEffects(p.effects)) + '</div></div>';
+      }).join('') + '</div>';
+    } else if (cat === 'mandates') {
+      body = '<div class="card-grid">' + (D.MANDATES || []).map((m) => {
+        const ok = ENG.isMandateUnlocked(m, meta);
+        return '<div class="card"><div class="card-head"><span class="card-name">' + (ok ? '' : '🔒') + esc(m.name) + '</span><span class="badge">' + m.cost + '点</span></div>'
+          + '<div class="card-meta">出处：' + esc(m.sourceEmpName) + '<br/>' + esc(m.passiveDesc) + '</div>'
+          + (!ok ? '<button data-act="unlock_mandate" data-val="' + m.id + '" ' + (meta.points < m.unlockPoints ? 'disabled' : '') + '>积分解锁(' + m.unlockPoints + ')</button>' : '<span class="badge">已解锁</span>')
+          + '</div>';
+      }).join('') + '</div>';
+    } else {
+      body = '<div class="card-grid">' + (D.ENDING_CATALOG || []).map((en) => {
+        const ok = (meta.unlockedEndings || []).includes(en.id);
+        return '<div class="card"><div class="card-head"><span class="card-name">' + (ok ? '✓ ' : '🔒 ') + esc(en.name) + '</span><span class="badge">' + esc(en.tier) + '</span></div>'
+          + '<div class="card-meta">' + esc(en.cond) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    return '<div class="panel"><div class="panel-title">全图鉴查询（帝王积分：' + meta.points + '）</div>'
+      + '<div class="chip-row" style="margin-bottom:8px;">'
+      + cats.map(([id, lb]) => '<button class="chip ' + (cat === id ? 'active' : '') + '" data-act="' + (isSetup ? 'set_setup_codex' : 'set_arch_codex') + '" data-val="' + id + '">' + lb + '</button>').join('')
+      + '</div><div style="max-height:220px;overflow-y:auto;">' + body + '</div></div>';
+  }
+
+  function renderAchievementsPanel(meta) {
+    const unlocked = meta.unlockedAchievements || [];
+    return '<div class="panel"><div class="panel-title">帝王成就与称号（已达成 ' + unlocked.length + '/' + (D.ACHIEVEMENTS || []).length + '｜当前佩戴：' + esc(meta.equippedTitle || '无') + '）</div>'
+      + '<div class="card-grid" style="max-height:220px;overflow-y:auto;">'
+      + (D.ACHIEVEMENTS || []).map((a) => {
+        const ok = unlocked.includes(a.id);
+        const eq = meta.equippedTitle === a.title;
+        return '<div class="card"><div class="card-head"><span class="card-name">' + (ok ? '🏆 ' : '🔒 ') + esc(a.name) + '</span><span class="badge">+' + a.points + '分</span></div>'
+          + '<div class="card-meta">' + esc(a.desc) + '<br/>称号：「' + esc(a.title) + '」</div>'
+          + (ok ? '<button class="' + (eq ? 'gold' : '') + '" data-act="equip_title" data-val="' + esc(eq ? '' : a.title) + '">' + (eq ? '已佩戴(点击卸下)' : '佩戴称号') + '</button>' : '')
+          + '</div>';
+      }).join('')
+      + '</div></div>';
+  }
+
   function renderSetup() {
     const meta = ENG.loadMeta();
     const unlockedEmps = D.EMPERORS.filter((e) => ENG.isCardUnlocked(e, meta, 'emperors'));
@@ -2943,6 +4317,9 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
           <div>
             <span class="setup-title">皇帝成长计划2 · 原版复刻</span>
             <span class="badge" style="margin-left:8px;">帝王积分：${meta.points}</span>
+            ${meta.equippedTitle ? `<span class="badge" style="margin-left:4px;border-color:#ffd166;color:#ffd166;">「${esc(meta.equippedTitle)}」</span>` : ""}
+            <button class="ghost" style="margin-left:6px;padding:3px 8px;font-size:11px;" data-act="toggle_setup_overlay" data-val="codex">${setupState.overlayTab === "codex" ? "关闭图鉴" : "全图鉴"}</button>
+            <button class="ghost" style="margin-left:4px;padding:3px 8px;font-size:11px;" data-act="toggle_setup_overlay" data-val="achievements">${setupState.overlayTab === "achievements" ? "关闭成就" : "成就·称号"}</button>
           </div>
           <div class="row-inline">
             ${ENG.hasSave() ? '<button class="gold" data-act="continue_save">继续上次存档</button>' : ''}
@@ -2950,7 +4327,7 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
           </div>
         </div>
 
-        <div class="setup-grid">
+        ${setupState.overlayTab === "codex" ? renderCodexPanel(meta, setupState.codexCat, true) : ""}${setupState.overlayTab === "achievements" ? renderAchievementsPanel(meta) : ""}<div class="setup-grid">
           <div>
             <div class="panel">
               <div class="panel-title">1. 游戏模式</div>
@@ -2984,6 +4361,7 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
                 <button data-act="draw_pack" data-val="training" ${meta.points < 100 ? 'disabled' : ''}>抽训卡(100)</button>
                 <button data-act="draw_pack" data-val="consort" ${meta.points < 100 ? 'disabled' : ''}>抽妃卡(100)</button>
                 <button data-act="draw_pack" data-val="policy" ${meta.points < 100 ? 'disabled' : ''}>抽策卡(100)</button>
+                <button class="gold" data-act="draw_pack" data-val="all" ${meta.points < 100 ? 'disabled' : ''}>全卡包(100)</button>
               </div>
             </div>
           </div>
@@ -3022,6 +4400,45 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
                 ${unlockedCc.map((c) => `<button class="chip ${setupState.consortIds.includes(c.id) ? 'active' : ''}" data-act="toggle_cc" data-val="${c.id}" title="${esc(E.describeEffects(c.effects))}">${esc(c.name)}</button>`).join('')}
               </div>
             </div>
+            ${(setupState.modeId === "free" || setupState.modeId === "custom") ? `
+            <div class="panel">
+              <div class="panel-title">自定国号 · 年号 · 帝名（自由/自定义模式）</div>
+              <div class="row-inline">
+                <label style="font-size:11px;">国号 <input class="input-sm" data-input="dynasty" value="${esc(setupState.dynasty)}" maxlength="8" /></label>
+                <label style="font-size:11px;">年号 <input class="input-sm" data-input="era" value="${esc(setupState.era)}" maxlength="8" /></label>
+                <label style="font-size:11px;">帝名 <input class="input-sm" data-input="emperorName" placeholder="留空沿用帝卡" value="${esc(setupState.emperorName)}" maxlength="12" /></label>
+              </div>
+            </div>
+            ` : ""}
+
+            ${setupState.modeId === "custom" ? (() => {
+              const spentPts = setupState.mandateIds.reduce((s, id) => {
+                const m = (D.MANDATES || []).find((x) => x.id === id);
+                return s + (m ? m.cost : 0);
+              }, 0);
+              const list = (D.MANDATES || []).filter((m) => setupState.mandateCat === 'all' || m.cat === setupState.mandateCat);
+              return '<div class="panel">'
+                + '<div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;">'
+                + '<span>7. 自定义天命（仅自定义模式｜已用 ' + spentPts + '/' + D.MANDATE_BUDGET + ' 点 · ' + setupState.mandateIds.length + '/' + D.MANDATE_MAX_SLOTS + ' 条）</span>'
+                + '</div>'
+                + '<div class="chip-row" style="margin-bottom:6px;">'
+                + (D.MANDATE_CATEGORIES || []).map((c) => '<button class="chip ' + (setupState.mandateCat === c.id ? 'active' : '') + '" data-act="set_mandate_cat" data-val="' + c.id + '">' + c.name + '</button>').join('')
+                + '</div>'
+                + '<div class="mandate-grid">'
+                + list.map((m) => {
+                  const unlocked = ENG.isMandateUnlocked(m, meta);
+                  const active = setupState.mandateIds.includes(m.id);
+                  return '<div class="mandate-card ' + (active ? 'active' : '') + ' ' + (unlocked ? '' : 'locked') + '">'
+                    + '<div style="display:flex;justify-content:space-between;"><b>' + (unlocked ? '' : '🔒') + esc(m.name) + '</b><span class="badge">' + m.cost + '点</span></div>'
+                    + '<div class="card-meta" style="margin:3px 0;">' + esc(m.passiveDesc) + '</div>'
+                    + (unlocked
+                      ? '<button style="padding:2px 6px;font-size:11px;" class="' + (active ? 'gold' : '') + '" data-act="toggle_mandate" data-val="' + m.id + '">' + (active ? '已选(取消)' : '装配') + '</button>'
+                      : '<button style="padding:2px 6px;font-size:11px;" data-act="unlock_mandate" data-val="' + m.id + '" ' + (meta.points < m.unlockPoints ? 'disabled' : '') + '>积分解锁(' + m.unlockPoints + ')</button>')
+                    + '</div>';
+                }).join('')
+                + '</div></div>';
+            })() : '<div class="card-meta" style="padding:4px 2px;">提示：天命系统按原版规则仅在「自定义模式」开局选配；在「历史模式」达成皇帝历史觉醒可永久免费解锁对应天命。</div>'}
+
           </div>
         </div>
       </div>
@@ -3046,10 +4463,14 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       mainBtn = `<button class="primary" data-act="advance_period">${G.periodIdx < 3 ? '下一时段 ▶' : '安寝月结 ▶'}</button>`;
     }
 
+    const metaHud = ENG.loadMeta();
+    const awakeBtn = (G.awakeningReady && !G.awakened)
+      ? '<button class="awake-pulse" data-act="goto_awake">★ 历史觉醒</button>'
+      : '';
     return `
       <div class="hud">
         <div class="hud-group">
-          <span class="hud-tag">${esc(G.dynasty)}·${esc(G.era)}${G.year}年${G.month}月 · ${esc(p.name)}</span>
+          <span class="hud-tag">${esc(G.dynasty)}·${esc(G.era)}${G.year}年${G.month}月 · ${esc(p.name)}${metaHud.equippedTitle ? ' · 「' + esc(metaHud.equippedTitle) + '」' : ''}</span>
           <span class="hud-tag">${w.icon}${w.name}${isAutumn ? ' · 秋收×1.5' : ''}</span>
           <span class="hud-stat">银两 <b>${fmt(G.silver)}</b></span>
           <span class="hud-stat ${lowStam ? 'warn' : ''}">体力 <b>${G.emperor.stamina}/${G.emperor.staminaMax}</b></span>
@@ -3058,7 +4479,7 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
           <span class="hud-stat">工匠 <b>${fmt(G.craftsmen)}</b></span>
           <span class="hud-stat">京军 <b>${fmt(G.soldiers)}</b></span>
         </div>
-        <div class="hud-group">${mainBtn}</div>
+        <div class="hud-group">${awakeBtn}${mainBtn}</div>
       </div>
     `;
   }
@@ -3431,6 +4852,11 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     const e = G.emperor;
     const growth = ENG.getMonthlyMinisterGrowthSummary(G);
     const ownedItems = D.ITEMS.filter((it) => (G.inventory[it.id] || 0) > 0);
+    const awkEv = ENG.evaluateAwakeningProgress(G);
+    const activeMandates = ENG.getActiveMandates(G);
+    const decLeft = (G.awakened && awkEv.awk && awkEv.awk.activeDecree)
+      ? ENG.getLimitRemaining(G, 'year', 'decree_' + awkEv.awk.activeDecree.id, awkEv.awk.activeDecree.limitPerYear || 1)
+      : 0;
     return `
       <div class="panel">
         <div class="panel-title">圣躬六维属性（${esc(e.name)} · ${e.age}岁 / 寿元 ${e.lifespan} 岁）</div>
@@ -3450,6 +4876,38 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
         <div class="card-meta" style="margin-top:6px;">
           在职名臣每月自动成长：${esc(E.describeEffects(growth))}
         </div>
+      </div>
+
+      ${awkEv.awk ? `
+        <div class="panel">
+          <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>历史觉醒（本纪）· ${esc(awkEv.awk.title)} ${G.awakened ? '【已觉醒】' : (awkEv.allMet ? '【可立即觉醒】' : '【修习中】')}</span>
+            ${!G.awakened
+              ? `<button class="${awkEv.allMet ? 'awake-pulse' : ''}" data-act="trigger_awakening" ${awkEv.allMet ? '' : 'disabled'}>★ 一键历史觉醒</button>`
+              : (awkEv.awk.activeDecree ? `<button class="gold" data-act="use_awk_decree" ${decLeft <= 0 ? 'disabled' : ''}>颁布【${esc(awkEv.awk.activeDecree.name)}】(年余${decLeft})</button>` : '')}
+          </div>
+          <div class="card-meta">${esc(awkEv.awk.historyNote)}</div>
+          <div class="cond-list">
+            ${awkEv.items.map((it) => `<span class="cond-pill ${it.met ? 'met' : ''}">${it.met ? '✓ ' : '○ '}${esc(it.label)}（${fmt(it.current)}/${fmt(it.target)}）</span>`).join('')}
+          </div>
+          <div class="card-meta">觉醒奖励：${esc(E.describeEffects(awkEv.awk.effects))}；并永久解锁对应自定义天命与 60 帝王积分！</div>
+        </div>
+      ` : ''}
+
+      <div class="panel">
+        <div class="panel-title">天命加持（${G.modeId === 'custom' ? '自定义模式已装配 ' + activeMandates.length + ' 条' : '仅自定义模式开局选配'}）</div>
+        ${activeMandates.length === 0 ? '<div class="card-meta">本局未装配自定义天命。在历史模式完成皇帝历史觉醒，即可永久解锁其天命供自定义模式选配。</div>' : `
+          <div class="card-grid">
+            ${activeMandates.map((m) => {
+              const actLeft = m.activeAction ? ENG.getLimitRemaining(G, 'year', 'mandate_' + m.activeAction.id, m.activeAction.limitPerYear || 1) : 0;
+              return `<div class="card">
+                <div class="card-head"><span class="card-name">${esc(m.name)}</span><span class="badge">${m.cost}点</span></div>
+                <div class="card-meta">${esc(m.passiveDesc)}</div>
+                ${m.activeAction ? `<button class="gold" data-act="use_mandate_act" data-val="${m.id}" ${actLeft <= 0 ? 'disabled' : ''}>发动【${esc(m.activeAction.name)}】(年余${actLeft})</button>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        `}
       </div>
 
       <div class="panel">
@@ -3474,6 +4932,9 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
     const east = D.PALACE_ACTIONS.filter((a) => a.zone === 'east');
     const west = D.PALACE_ACTIONS.filter((a) => a.zone === 'west');
     const alchLv = ENG.getBuildingLevel(G, 'b_alchemy');
+    const emFavor = G.empressMother ? G.empressMother.favor : 55;
+    const dcLoy = G.dongchang ? G.dongchang.loyalty : 65;
+    const cxList = G.chuxiuge || [];
     return `
       <div class="panel">
         <div class="panel-title">东殿（养心殿 / 御花园 / 颐和园）</div>
@@ -3485,6 +4946,39 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
               <button data-act="palace_act" data-val="${a.id}" ${G.inCourt ? 'disabled' : ''}>前往</button>
             </div>
           `).join('')}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">东殿 · 慈宁宫太后（好感：${emFavor}/100）与储秀阁（候补秀女：${cxList.length} 名）</div>
+        <div class="row-inline" style="margin-bottom:8px;">
+          <button data-act="cining_gift" ${G.inCourt ? 'disabled' : ''}>奉宝献礼(2万两,好感+15)</button>
+          <button class="gold" data-act="cining_favor" data-val="silver" ${(G.inCourt || emFavor < 60) ? 'disabled' : ''}>太后赐银(好感≥60)</button>
+          <button class="gold" data-act="cining_favor" data-val="beauty" ${(G.inCourt || emFavor < 60) ? 'disabled' : ''}>太后举荐秀女(好感≥60)</button>
+        </div>
+        ${cxList.length === 0 ? '<div class="card-meta">储秀阁暂无候补秀女（选秀、太后举荐、御花园或巡游偶遇可添新人）。</div>' : `
+          <div class="card-grid">
+            ${cxList.map((cx) => `
+              <div class="card">
+                <div class="card-head"><span class="card-name">${esc(cx.name)}</span><span class="badge">魅力${cx.charm}</span></div>
+                <div class="card-meta">${cx.age}岁 · 才艺 ${cx.talent}</div>
+                <div class="row-inline">
+                  <button class="primary" data-act="chuxiuge_act" data-val="${cx.id}:accept">收入后宫</button>
+                  <button data-act="chuxiuge_act" data-val="${cx.id}:marry_minister">赐婚大臣</button>
+                  <button class="ghost" data-act="chuxiuge_act" data-val="${cx.id}:release">放出宫</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">西殿 · 东厂六尚（提督：${esc((G.dongchang && G.dongchang.head) || '曹正淳')}｜忠诚：${dcLoy}/100）</div>
+        <div class="row-inline">
+          <button class="primary" data-act="dc_investigate" ${G.inCourt ? 'disabled' : ''}>密探查贪(1.5万两→押入天牢)</button>
+          <button data-act="dc_banquet" ${G.inCourt ? 'disabled' : ''}>派系宴请(2.5万两,全臣忠+6)</button>
+          <button data-act="dc_guard_harem" ${(G.inCourt || (G.dongchang && G.dongchang.guardHaremYear === G.year)) ? 'disabled' : ''}>暗卫护宫(1.5万两,防宫斗)</button>
         </div>
       </div>
 
@@ -3573,12 +5067,22 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
                   <span class="card-name">${esc(ch.name)}（${ch.gender === 'M' ? '皇子' : '公主'}${G.heirId === ch.id ? '·太子' : ''}${ch.married ? '·已婚' : ''}）</span>
                   <span class="badge">${ch.age}岁</span>
                 </div>
-                <div class="card-meta">生母：${esc(ch.motherName)}<br/>文${ch.literature} 武${ch.martial} 才${ch.talent} 德${ch.morality}</div>
-                <div class="row-inline">
+                <div class="card-meta">生母：${esc(ch.motherName)}｜太傅：${esc(ch.tutorName || '未指派')}<br/>文${ch.literature} 武${ch.martial} 才${ch.talent} 德${ch.morality}${(ch.skills && ch.skills.length) ? '<br/>技能：' + ch.skills.map((sid) => { const sk = (D.CHILD_SKILLS || []).find((x) => x.id === sid); return sk ? sk.name : sid; }).join('、') : ''}</div>
+                <div class="row-inline" style="margin-bottom:4px;">
                   <button data-act="train_child" data-val="${ch.id}:lit" ${(ch.age < 4 || G.inCourt) ? 'disabled' : ''}>教文学</button>
                   <button data-act="train_child" data-val="${ch.id}:mil" ${(ch.age < 4 || G.inCourt) ? 'disabled' : ''}>教武术</button>
                   <button data-act="train_child" data-val="${ch.id}:tal" ${(ch.age < 4 || G.inCourt) ? 'disabled' : ''}>教才艺</button>
                   <button data-act="train_child" data-val="${ch.id}:mor" ${(ch.age < 4 || G.inCourt) ? 'disabled' : ''}>教道德</button>
+                </div>
+                <div class="row-inline">
+                  <select class="input-sm" data-act="assign_tutor" data-id="${ch.id}">
+                    <option value="">指派太傅...</option>
+                    ${G.ministers.slice(0, 15).map((m) => `<option value="${m.id}" ${ch.tutorId === m.id ? 'selected' : ''}>${esc(m.name)}(文${m.lit})</option>`).join('')}
+                  </select>
+                  <select class="input-sm" data-act="learn_child_skill" data-id="${ch.id}" ${ch.age < 4 ? 'disabled' : ''}>
+                    <option value="">研习皇子技能...</option>
+                    ${(D.CHILD_SKILLS || []).filter((sk) => !(ch.skills || []).includes(sk.id)).map((sk) => `<option value="${sk.id}">${esc(sk.name)}(${fmt(sk.cost)}两)</option>`).join('')}
+                  </select>
                 </div>
               </div>
             `).join('')}
@@ -3644,12 +5148,24 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
           <span class="badge">难度倍率：×${sc.diffMult}</span>
           <span class="badge">当前总评：${sc.total}</span>
         </div>
-        <div class="row-inline">
+        <div class="row-inline" style="margin-bottom:8px;">
           <button class="gold" data-act="save_now">立即存档</button>
           <button data-act="load_now">读取存档</button>
           <button class="primary" data-act="back_setup">返回开局界面</button>
+          <button class="${formState.archiveSub === 'overview' ? 'gold' : 'ghost'}" data-act="set_arch_sub" data-val="overview">起居注与改元</button>
+          <button class="${formState.archiveSub === 'codex' ? 'gold' : 'ghost'}" data-act="set_arch_sub" data-val="codex">全图鉴</button>
+          <button class="${formState.archiveSub === 'achievements' ? 'gold' : 'ghost'}" data-act="set_arch_sub" data-val="achievements">成就·称号</button>
+        </div>
+        <div class="row-inline">
+          <input class="input-sm" data-input="newEra" placeholder="新年号(如开元)" value="${esc(formState.newEra)}" maxlength="6" />
+          <button data-act="do_change_era">颁诏改元</button>
+          <input class="input-sm" data-input="testamentText" placeholder="密书遗诏..." value="${esc(formState.testamentText || G.testament || '')}" maxlength="60" style="min-width:130px;" />
+          <button data-act="do_testament">封存遗诏</button>
+          <button class="ghost" data-act="do_abdicate" ${(G.year < 10 || !G.heirId) ? 'disabled' : ''}>功成禅让(满10年且立储)</button>
         </div>
       </div>
+      ${formState.archiveSub === 'codex' ? renderCodexPanel(meta, formState.codexCat, false) : ''}
+      ${formState.archiveSub === 'achievements' ? renderAchievementsPanel(meta) : ''}
 
       <div class="panel">
         <div class="panel-title">起居注实录（最近 ${G.logs.length} 条）</div>
@@ -3685,6 +5201,40 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
               <span class="badge">获得帝王积分：+${G.ending.pointsEarned}</span>
             </div>
             <button class="primary" style="width:100%;" data-act="back_setup">返回开局界面（可抽卡解锁新卡）</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (G.activeHunt) {
+      const H = G.activeHunt;
+      return `
+        <div class="modal-backdrop">
+          <div class="modal-box">
+            <div class="modal-title">皇家秋狝 · 遭遇【${esc(H.beast)}】</div>
+            <div class="modal-desc">侍卫已合围猎场，请陛下定夺狩猎战术（当前武术 ${G.emperor.attrs.martial}）：</div>
+            <div class="row-inline">
+              <button class="primary" data-act="hunt_tactic" data-val="archery">弯弓射雕(武术+才艺)</button>
+              <button class="gold" data-act="hunt_tactic" data-val="surround">策马围猎(稳妥高胜率)</button>
+              <button data-act="hunt_tactic" data-val="ambush">伏击猛兽(高赏高皇威)</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (G.activeIntrigue) {
+      const IQ = G.activeIntrigue;
+      return `
+        <div class="modal-backdrop">
+          <div class="modal-box">
+            <div class="modal-title">后宫风云 · 宫斗裁决</div>
+            <div class="modal-desc">${esc(IQ.desc)}</div>
+            <div class="row-inline">
+              <button class="primary" data-act="intrigue_choice" data-val="punish_target">严惩【${esc(IQ.targetName)}】</button>
+              <button data-act="intrigue_choice" data-val="punish_accuser">斥责【${esc(IQ.accuserName)}】</button>
+              <button class="gold" data-act="intrigue_choice" data-val="pacify">赏赐安抚息事宁人</button>
+            </div>
           </div>
         </div>
       `;
@@ -3851,6 +5401,29 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
         else showToast('未找到有效存档');
         return;
       }
+      if (act === 'toggle_setup_overlay') { setupState.overlayTab = setupState.overlayTab === val ? '' : val; render(); return; }
+      if (act === 'set_setup_codex') { setupState.codexCat = val; render(); return; }
+      if (act === 'set_mandate_cat') { setupState.mandateCat = val; render(); return; }
+      if (act === 'toggle_mandate') {
+        const i = setupState.mandateIds.indexOf(val);
+        if (i >= 0) { setupState.mandateIds.splice(i, 1); render(); return; }
+        if (setupState.mandateIds.length >= D.MANDATE_MAX_SLOTS) { showToast('最多装配 ' + D.MANDATE_MAX_SLOTS + ' 条天命'); return; }
+        const m = (D.MANDATES || []).find((x) => x.id === val);
+        const spent = setupState.mandateIds.reduce((s, id) => { const mm = (D.MANDATES || []).find((x) => x.id === id); return s + (mm ? mm.cost : 0); }, 0);
+        if (m && spent + m.cost > D.MANDATE_BUDGET) { showToast('天命点数不足（上限 ' + D.MANDATE_BUDGET + ' 点）'); return; }
+        if (m) setupState.mandateIds.push(val);
+        render(); return;
+      }
+      if (act === 'unlock_mandate') {
+        const res = ENG.unlockMandateWithPoints(val);
+        showToast(res.msg);
+        render(); return;
+      }
+      if (act === 'equip_title') {
+        const res = ENG.equipTitle(val);
+        showToast(res.msg);
+        render(); return;
+      }
       if (act === 'start_game') {
         const dInp = document.getElementById('inp-dynasty');
         const eInp = document.getElementById('inp-era');
@@ -3935,6 +5508,26 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       if (loaded) { G = loaded; res = { ok: true, msg: '读档成功！' }; }
       else res = { ok: false, msg: '无可用存档' };
     }
+    else if (act === 'goto_awake') { G.activeTab = 'emperor'; render(); return; }
+    else if (act === 'trigger_awakening') res = ENG.triggerHistoricalAwakening(G);
+    else if (act === 'use_awk_decree') res = ENG.useAwakeningDecree(G);
+    else if (act === 'use_mandate_act') res = ENG.useMandateActiveAction(G, val);
+    else if (act === 'unlock_mandate') res = ENG.unlockMandateWithPoints(val);
+    else if (act === 'equip_title') res = ENG.equipTitle(val);
+    else if (act === 'cining_gift') res = ENG.doEmpressMotherGift(G);
+    else if (act === 'cining_favor') res = ENG.doEmpressMotherFavor(G, val);
+    else if (act === 'chuxiuge_act') { const [cid, dec] = String(val).split(':'); res = ENG.doChuxiugeDecision(G, cid, dec); }
+    else if (act === 'dc_investigate') res = ENG.doDongchangInvestigate(G);
+    else if (act === 'dc_banquet') res = ENG.doDongchangBanquet(G);
+    else if (act === 'dc_guard_harem') res = ENG.doDongchangGuardHarem(G);
+    else if (act === 'prison_act') { const [pid, pa] = String(val).split(':'); res = ENG.doPrisonAction(G, pid, pa); }
+    else if (act === 'hunt_tactic') res = ENG.resolveHunt(G, val);
+    else if (act === 'intrigue_choice') res = ENG.resolveIntrigue(G, val);
+    else if (act === 'do_change_era') res = ENG.doChangeEra(G, formState.newEra);
+    else if (act === 'do_testament') res = ENG.doWriteTestament(G, formState.testamentText);
+    else if (act === 'do_abdicate') res = ENG.doAbdicate(G);
+    else if (act === 'set_arch_sub') { formState.archiveSub = val; render(); return; }
+    else if (act === 'set_arch_codex') { formState.codexCat = val; render(); return; }
     else if (act === 'back_setup') { G = null; render(); return; }
 
     if (res && res.msg) showToast(res.msg);
@@ -3957,8 +5550,40 @@ window.H2_ASSETS = {"changsun":"data:image/webp;base64,UklGRmCMAABXRUJQVlA4IFSMA
       const res = ENG.appointMinister(G, el.getAttribute('data-id'), el.value);
       if (res && res.msg) showToast(res.msg);
       render();
+    } else if (act === 'assign_tutor' && G && el.value) {
+      const res = ENG.doAssignChildTutor(G, el.getAttribute('data-id'), el.value);
+      if (res && res.msg) showToast(res.msg);
+      render();
+    } else if (act === 'learn_child_skill' && G && el.value) {
+      const res = ENG.doLearnChildSkill(G, el.getAttribute('data-id'), el.value);
+      if (res && res.msg) showToast(res.msg);
+      render();
     }
   });
+
+  document.addEventListener('input', (ev) => {
+    const el = ev.target;
+    if (!el || !el.getAttribute) return;
+    const inp = el.getAttribute('data-input');
+    if (!inp) return;
+    if (inp === 'dynasty' || inp === 'era' || inp === 'emperorName') setupState[inp] = el.value;
+    else if (inp === 'newEra' || inp === 'testamentText') formState[inp] = el.value;
+  });
+
+  // 强制横屏同步：当 iPhone / 手机竖屏握持（高 > 宽）时，自动旋转 #app 90° 呈横屏显示
+  function syncOrientation() {
+    const vv = window.visualViewport;
+    const w = Math.round(vv ? vv.width : window.innerWidth);
+    const h = Math.round(vv ? vv.height : window.innerHeight);
+    const isPortrait = h > w;
+    document.documentElement.style.setProperty('--vw', w + 'px');
+    document.documentElement.style.setProperty('--vh', h + 'px');
+    document.documentElement.classList.toggle('force-landscape', isPortrait);
+  }
+  syncOrientation();
+  window.addEventListener('resize', syncOrientation);
+  window.addEventListener('orientationchange', () => setTimeout(syncOrientation, 80));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncOrientation);
 
   // Expose debug getter for automated audit/playtest scripts
   window.H2_APP = {
