@@ -1,0 +1,1100 @@
+{
+  "./img/m25/exml/build_bg_jpg.jpg": {
+    "resKey": "build_bg_jpg",
+    "resPath": "assets/gameModule/build/build_bg.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build_bg.jpg"
+  },
+  "./img/m25/exml/country_info_2_png.png": {
+    "resKey": "country_info_2_png",
+    "resPath": "assets/gameModule/publicUI/country_info_2.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/publicUI/country_info_2.png"
+  },
+  "./img/m25/exml/country_info_png.png": {
+    "resKey": "country_info_png",
+    "resPath": "assets/gameModule/publicUI/country_info.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/publicUI/country_info.png"
+  },
+  "./img/m25/exml/dialogue_jpg.jpg": {
+    "resKey": "dialogue_jpg",
+    "resPath": "assets/gameModule/publicUI/dialogue.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/publicUI/dialogue.jpg"
+  },
+  "./img/m25/exml/dialogue_r_1_png.png": {
+    "resKey": "dialogue_r_1_png",
+    "resPath": "assets/gameModule/publicUI/dialogue_r_1.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/publicUI/dialogue_r_1.png"
+  },
+  "./img/m25/exml/level_image1229_2_jpg.jpg": {
+    "resKey": "level_image1229_2_jpg",
+    "resPath": "assets/gameModule/settingUI/level_image1229_2.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/settingUI/level_image1229_2.jpg"
+  },
+  "./img/m25/exml/lilian_diban_jpg.jpg": {
+    "resKey": "lilian_diban_jpg",
+    "resPath": "assets/gameModule/lilianUI/lilian_diban.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilian_diban.jpg"
+  },
+  "./img/m25/exml/lilian_shudi_jpg.jpg": {
+    "resKey": "lilian_shudi_jpg",
+    "resPath": "assets/gameModule/lilianUI/lilian_shudi.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilian_shudi.jpg"
+  },
+  "./img/m25/exml/lilian_xindi_jpg.jpg": {
+    "resKey": "lilian_xindi_jpg",
+    "resPath": "assets/gameModule/lilianUI/lilian_xindi.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilian_xindi.jpg"
+  },
+  "./img/m25/exml/lilian_xinfeng_png.png": {
+    "resKey": "lilian_xinfeng_png",
+    "resPath": "assets/gameModule/lilianUI/lilian_xinfeng.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilian_xinfeng.png"
+  },
+  "./img/m25/exml/zhenbao_bg_jpg.jpg": {
+    "resKey": "zhenbao_bg_jpg",
+    "resPath": "assets/gameModule/publicUI/zhenbao_bg.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/publicUI/zhenbao_bg.jpg"
+  },
+  "./img/m25/exml/com1_red_anniu_png.png": {
+    "resKey": "com1_red_anniu_png",
+    "sheet": "assets/gameModule/commonUI1/commonUI1.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/commonUI1/commonUI1.png",
+    "frame": [
+      992,
+      240,
+      26,
+      38
+    ]
+  },
+  "./img/m25/exml/jb_bg1_png.png": {
+    "resKey": "jb_bg1_png",
+    "sheet": "assets/gameModule/jianBaoUI/jianBaoUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jianBaoUI/jianBaoUI.png",
+    "frame": [
+      1175,
+      411,
+      270,
+      30
+    ]
+  },
+  "./img/m25/exml/jb_img2_png.png": {
+    "resKey": "jb_img2_png",
+    "sheet": "assets/gameModule/jianBaoUI/jianBaoUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jianBaoUI/jianBaoUI.png",
+    "frame": [
+      2015,
+      265,
+      24,
+      24
+    ]
+  },
+  "./img/m25/exml/jb_img_png.png": {
+    "resKey": "jb_img_png",
+    "sheet": "assets/gameModule/jianBaoUI/jianBaoUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jianBaoUI/jianBaoUI.png",
+    "frame": [
+      135,
+      505,
+      35,
+      37
+    ]
+  },
+  "./img/m25/exml/jishi_an_png.png": {
+    "resKey": "jishi_an_png",
+    "sheet": "assets/gameModule/jishiUI/jishiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jishiUI/jishiUI.png",
+    "frame": [
+      855,
+      1,
+      146,
+      39
+    ]
+  },
+  "./img/m25/exml/jishi_dadi_png.png": {
+    "resKey": "jishi_dadi_png",
+    "sheet": "assets/gameModule/jishiUI/jishiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jishiUI/jishiUI.png",
+    "frame": [
+      1,
+      1,
+      482,
+      384
+    ]
+  },
+  "./img/m25/exml/jishi_liang_png.png": {
+    "resKey": "jishi_liang_png",
+    "sheet": "assets/gameModule/jishiUI/jishiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jishiUI/jishiUI.png",
+    "frame": [
+      707,
+      1,
+      146,
+      39
+    ]
+  },
+  "./img/m25/exml/jishi_touk_png.png": {
+    "resKey": "jishi_touk_png",
+    "sheet": "assets/gameModule/jishiUI/jishiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/jishiUI/jishiUI.png",
+    "frame": [
+      485,
+      1,
+      220,
+      310
+    ]
+  },
+  "./img/m25/exml/lilian_anniu_png.png": {
+    "resKey": "lilian_anniu_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      368,
+      1,
+      141,
+      52
+    ]
+  },
+  "./img/m25/exml/lilian_anniuan_png.png": {
+    "resKey": "lilian_anniuan_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      208,
+      321,
+      20,
+      20
+    ]
+  },
+  "./img/m25/exml/lilian_anniuliang_png.png": {
+    "resKey": "lilian_anniuliang_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      186,
+      321,
+      20,
+      20
+    ]
+  },
+  "./img/m25/exml/lilian_fanyejiantou_png.png": {
+    "resKey": "lilian_fanyejiantou_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      430,
+      320,
+      62,
+      47
+    ]
+  },
+  "./img/m25/exml/lilian_guanbi_png.png": {
+    "resKey": "lilian_guanbi_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      369,
+      318,
+      59,
+      60
+    ]
+  },
+  "./img/m25/exml/lilian_heixian_png.png": {
+    "resKey": "lilian_heixian_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      230,
+      321,
+      50,
+      2
+    ]
+  },
+  "./img/m25/exml/lilian_huangsun0_png.png": {
+    "resKey": "lilian_huangsun0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      436,
+      189,
+      60,
+      64
+    ]
+  },
+  "./img/m25/exml/lilian_huangsun1_png.png": {
+    "resKey": "lilian_huangsun1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      436,
+      55,
+      66,
+      65
+    ]
+  },
+  "./img/m25/exml/lilian_huangzi0_png.png": {
+    "resKey": "lilian_huangzi0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      186,
+      256,
+      59,
+      63
+    ]
+  },
+  "./img/m25/exml/lilian_huangzi1_png.png": {
+    "resKey": "lilian_huangzi1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      368,
+      55,
+      66,
+      65
+    ]
+  },
+  "./img/m25/exml/lilian_jianzhou1_png.png": {
+    "resKey": "lilian_jianzhou1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      1,
+      354,
+      333,
+      53
+    ]
+  },
+  "./img/m25/exml/lilian_jiashu0_png.png": {
+    "resKey": "lilian_jiashu0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      436,
+      255,
+      59,
+      63
+    ]
+  },
+  "./img/m25/exml/lilian_jiashu1_png.png": {
+    "resKey": "lilian_jiashu1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      368,
+      122,
+      66,
+      65
+    ]
+  },
+  "./img/m25/exml/lilian_jishi0_png.png": {
+    "resKey": "lilian_jishi0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      308,
+      256,
+      59,
+      63
+    ]
+  },
+  "./img/m25/exml/lilian_jishi1_png.png": {
+    "resKey": "lilian_jishi1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      436,
+      122,
+      66,
+      65
+    ]
+  },
+  "./img/m25/exml/lilian_jjuanzhou0_png.png": {
+    "resKey": "lilian_jjuanzhou0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      1,
+      409,
+      333,
+      53
+    ]
+  },
+  "./img/m25/exml/lilian_juanzhou_png.png": {
+    "resKey": "lilian_juanzhou_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      1,
+      1,
+      183,
+      351
+    ]
+  },
+  "./img/m25/exml/lilian_liaotiankuang_png.png": {
+    "resKey": "lilian_liaotiankuang_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      336,
+      321,
+      28,
+      60
+    ]
+  },
+  "./img/m25/exml/lilian_rukoukuang_png.png": {
+    "resKey": "lilian_rukoukuang_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      186,
+      1,
+      180,
+      253
+    ]
+  },
+  "./img/m25/exml/lilian_tou_png.png": {
+    "resKey": "lilian_tou_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      1,
+      464,
+      375,
+      38
+    ]
+  },
+  "./img/m25/exml/lilian_tupiankuang_png.png": {
+    "resKey": "lilian_tupiankuang_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      369,
+      256,
+      60,
+      60
+    ]
+  },
+  "./img/m25/exml/lilian_youli0_png.png": {
+    "resKey": "lilian_youli0_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      247,
+      256,
+      59,
+      63
+    ]
+  },
+  "./img/m25/exml/lilian_youli1_png.png": {
+    "resKey": "lilian_youli1_png",
+    "sheet": "assets/gameModule/lilianUI/lilianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/lilianUI/lilianUI.png",
+    "frame": [
+      368,
+      189,
+      66,
+      65
+    ]
+  },
+  "./img/m25/exml/good_kuang_png.png": {
+    "resKey": "good_kuang_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "frame": [
+      840,
+      779,
+      32,
+      27
+    ]
+  },
+  "./img/m25/exml/nextBtn_png.png": {
+    "resKey": "nextBtn_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "frame": [
+      121,
+      1,
+      386,
+      79
+    ]
+  },
+  "./img/m25/exml/oBtn1_jpg.png": {
+    "resKey": "oBtn1_jpg",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 436,
+      "y": 179,
+      "w": 287,
+      "h": 81
+    }
+  },
+  "./img/m25/exml/preload_huanganniu_png.png": {
+    "resKey": "preload_huanganniu_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "frame": [
+      1,
+      496,
+      141,
+      52
+    ]
+  },
+  "./img/m25/exml/xss_main_bg_jpg.jpg": {
+    "resKey": "xss_main_bg_jpg",
+    "resPath": "assets/gameModule/xingshangsiUI/xss_main_bg.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xss_main_bg.jpg"
+  },
+  "./img/m25/exml/xss_1_17_png.png": {
+    "resKey": "xss_1_17_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      523,
+      323,
+      40,
+      40
+    ]
+  },
+  "./img/m25/exml/xss_1_2_png.png": {
+    "resKey": "xss_1_2_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      565,
+      323,
+      40,
+      40
+    ]
+  },
+  "./img/m25/exml/xss_1_3_png.png": {
+    "resKey": "xss_1_3_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      607,
+      323,
+      40,
+      40
+    ]
+  },
+  "./img/m25/exml/xss_1_6_png.png": {
+    "resKey": "xss_1_6_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      967,
+      306,
+      44,
+      54
+    ]
+  },
+  "./img/m25/exml/xss_1_8_png.png": {
+    "resKey": "xss_1_8_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      747,
+      35,
+      6,
+      12
+    ]
+  },
+  "./img/m25/exml/xss_6_7_png.png": {
+    "resKey": "xss_6_7_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI.png",
+    "frame": [
+      321,
+      224,
+      227,
+      31
+    ]
+  },
+  "./img/m25/exml/xss_8_2_png.png": {
+    "resKey": "xss_8_2_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI3.png",
+    "frame": [
+      135,
+      87,
+      69,
+      29
+    ]
+  },
+  "./img/m25/exml/xss_8_9_png.png": {
+    "resKey": "xss_8_9_png",
+    "sheet": "assets/gameModule/xingshangsiUI/xingshangsiUI3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/xingshangsiUI/xingshangsiUI3.png",
+    "frame": [
+      83,
+      34,
+      119,
+      41
+    ]
+  },
+  "./img/m25/exml/oTable_jpg.png": {
+    "resKey": "oTable_jpg",
+    "sheet": "assets/gameModule/commonUI1/preload4.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/commonUI1/preload4.png",
+    "rect": {
+      "x": 171,
+      "y": 196,
+      "w": 154,
+      "h": 731
+    }
+  },
+  "./img/m25/exml/level_image1229_jpg.jpg": {
+    "resKey": "level_image1229_jpg",
+    "resPath": "assets/gameModule/settingUI/level_image1229.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/settingUI/level_image1229.jpg"
+  },
+  "./img/m25/exml/preload_hongan_png.png": {
+    "resKey": "preload_hongan_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 1,
+      "y": 724,
+      "w": 100,
+      "h": 30
+    }
+  },
+  "./img/m25/exml/preload_hongliang_png.png": {
+    "resKey": "preload_hongliang_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 238,
+      "y": 728,
+      "w": 100,
+      "h": 30
+    }
+  },
+  "./img/m25/exml/120_45_anniu_png.png": {
+    "resKey": "120_45_anniu_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 692,
+      "y": 423,
+      "w": 120,
+      "h": 45
+    }
+  },
+  "./img/m25/exml/chqy_1_di1_png.png": {
+    "resKey": "chqy_1_di1_png",
+    "resPath": "assets/gameModule/znycUI/chqy_1_di1.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/chqy_1_di1.png"
+  },
+  "./img/m25/exml/znycUI_table_tou_png.png": {
+    "resKey": "znycUI_table_tou_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 723,
+      "y": 733,
+      "w": 740,
+      "h": 36
+    }
+  },
+  "./img/m25/exml/znycUI_di_lan_png.png": {
+    "resKey": "znycUI_di_lan_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 1,
+      "y": 809,
+      "w": 740,
+      "h": 36
+    }
+  },
+  "./img/m25/exml/znycUI_di_huang_png.png": {
+    "resKey": "znycUI_di_huang_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 723,
+      "y": 695,
+      "w": 740,
+      "h": 36
+    }
+  },
+  "./img/m25/exml/znycUI_btn_close_png.png": {
+    "resKey": "znycUI_btn_close_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 877,
+      "y": 819,
+      "w": 56,
+      "h": 54
+    }
+  },
+  "./img/m25/exml/znycUI_btn_sy_png.png": {
+    "resKey": "znycUI_btn_sy_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 723,
+      "y": 583,
+      "w": 132,
+      "h": 48
+    }
+  },
+  "./img/m25/exml/znycUI_btn_syy_png.png": {
+    "resKey": "znycUI_btn_syy_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 857,
+      "y": 603,
+      "w": 132,
+      "h": 48
+    }
+  },
+  "./img/m25/exml/znycUI_btn_xyy_png.png": {
+    "resKey": "znycUI_btn_xyy_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 927,
+      "y": 553,
+      "w": 132,
+      "h": 48
+    }
+  },
+  "./img/m25/exml/btn_btn_wy_png.png": {
+    "resKey": "btn_btn_wy_png",
+    "sheet": "assets/gameModule/znycUI/znycUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/znycUI/znycUI.png",
+    "rect": {
+      "x": 1787,
+      "y": 559,
+      "w": 132,
+      "h": 48
+    }
+  },
+  "./img/m25/exml/trumb_bg_png.png": {
+    "resKey": "trumb_bg_png",
+    "sheet": "assets/gameModule/chat/chat3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/chat/chat3.png",
+    "rect": {
+      "x": 1003,
+      "y": 43,
+      "w": 10,
+      "h": 37
+    }
+  },
+  "./img/m25/exml/preload_trumb_bg_png.png": {
+    "resKey": "preload_trumb_bg_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 148,
+      "y": 82,
+      "w": 37,
+      "h": 10
+    }
+  },
+  "./img/m25/exml/preload_shurudi1_jpg.png": {
+    "resKey": "preload_shurudi1_jpg",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 319,
+      "y": 82,
+      "w": 15,
+      "h": 15
+    }
+  },
+  "./img/m25/exml/build_bg_res_jpg.png": {
+    "resKey": "build_bg_res_jpg",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 1,
+      "y": 303,
+      "w": 960,
+      "h": 48
+    }
+  },
+  "./img/m25/exml/build_btn_close_png.png": {
+    "resKey": "build_btn_close_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 971,
+      "y": 43,
+      "w": 44,
+      "h": 54
+    }
+  },
+  "./img/m25/exml/build_bg_resitem_png.png": {
+    "resKey": "build_bg_resitem_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 697,
+      "y": 73,
+      "w": 120,
+      "h": 24
+    }
+  },
+  "./img/m25/exml/build_icon_del_png.png": {
+    "resKey": "build_icon_del_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 683,
+      "y": 83,
+      "w": 10,
+      "h": 10
+    }
+  },
+  "./img/m25/exml/build_bg_panel_png.png": {
+    "resKey": "build_bg_panel_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 615,
+      "y": 1,
+      "w": 80,
+      "h": 80
+    }
+  },
+  "./img/m25/exml/build_bg_screen_png.png": {
+    "resKey": "build_bg_screen_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 395,
+      "y": 25,
+      "w": 170,
+      "h": 28
+    }
+  },
+  "./img/m25/exml/build_icon_screen_png.png": {
+    "resKey": "build_icon_screen_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 567,
+      "y": 25,
+      "w": 28,
+      "h": 28
+    }
+  },
+  "./img/m25/exml/build_bg_type_jpg.png": {
+    "resKey": "build_bg_type_jpg",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 1,
+      "y": 1,
+      "w": 170,
+      "h": 300
+    }
+  },
+  "./img/m25/exml/build_icon_title_zhuangshi_png.png": {
+    "resKey": "build_icon_title_zhuangshi_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 847,
+      "y": 102,
+      "w": 10,
+      "h": 10
+    }
+  },
+  "./img/m25/exml/build_bg_resinfo_png.png": {
+    "resKey": "build_bg_resinfo_png",
+    "sheet": "assets/gameModule/build/build.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/build/build.png",
+    "rect": {
+      "x": 981,
+      "y": 1,
+      "w": 40,
+      "h": 40
+    }
+  },
+  "./img/m25/exml/tujianUI_i1_png.png": {
+    "resKey": "tujianUI_i1_png",
+    "resPath": "assets/gameModule/tujianUI/tujianUI_i1.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/tujianUI/tujianUI_i1.png"
+  },
+  "./img/m25/exml/tujian_landi_jpg.jpg": {
+    "resKey": "tujian_landi_jpg",
+    "resPath": "assets/gameModule/shiceUI/tujian_landi.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/tujian_landi.jpg"
+  },
+  "./img/m25/exml/preload_guanbi_png.png": {
+    "resKey": "preload_guanbi_png",
+    "sheet": "assets/gameModule/preload/preload3.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/preload/preload3.png",
+    "rect": {
+      "x": 875,
+      "y": 679,
+      "w": 59,
+      "h": 60
+    }
+  },
+  "./img/m25/exml/shice_rukoubeijing_jpg.jpg": {
+    "resKey": "shice_rukoubeijing_jpg",
+    "resPath": "assets/gameModule/shiceUI/shice_rukoubeijing.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_rukoubeijing.jpg"
+  },
+  "./img/m25/exml/shice_zhengshi_png.png": {
+    "resKey": "shice_zhengshi_png",
+    "resPath": "assets/gameModule/shiceUI/shice_zhengshi.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_zhengshi.png"
+  },
+  "./img/m25/exml/shice_yeshi_png.png": {
+    "resKey": "shice_yeshi_png",
+    "resPath": "assets/gameModule/shiceUI/shice_yeshi.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_yeshi.png"
+  },
+  "./img/m25/exml/shice_sanqianjiali_png.png": {
+    "resKey": "shice_sanqianjiali_png",
+    "resPath": "assets/gameModule/shiceUI/shice_sanqianjiali.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_sanqianjiali.png"
+  },
+  "./img/m25/exml/tujianUI_i11_png.png": {
+    "resKey": "tujianUI_i11_png",
+    "sheet": "assets/gameModule/tujianUI/tujianUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/tujianUI/tujianUI.png",
+    "rect": {
+      "x": 818,
+      "y": 109,
+      "w": 176,
+      "h": 45
+    }
+  },
+  "./img/m25/exml/shice_suijitujian_png.png": {
+    "resKey": "shice_suijitujian_png",
+    "resPath": "assets/gameModule/shiceUI/shice_suijitujian.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_suijitujian.png"
+  },
+  "./img/m25/exml/shice_zhangongbo_png.png": {
+    "resKey": "shice_zhangongbo_png",
+    "resPath": "assets/gameModule/shiceUI/shice_zhangongbo.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/shiceUI/shice_zhangongbo.png"
+  },
+  "./img/m25/exml/chouka_listBg_jpg.png": {
+    "resKey": "chouka_listBg_jpg",
+    "sheet": "assets/gameModule/choukaUI/chouka.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/choukaUI/chouka.png",
+    "rect": {
+      "x": 1136,
+      "y": 1,
+      "w": 86,
+      "h": 438
+    }
+  },
+  "./img/m25/exml/chouka_closeBtn_png.png": {
+    "resKey": "chouka_closeBtn_png",
+    "sheet": "assets/gameModule/choukaUI/chouka.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/choukaUI/chouka.png",
+    "rect": {
+      "x": 1803,
+      "y": 441,
+      "w": 62,
+      "h": 62
+    }
+  },
+  "./img/m25/exml/com1_di_jpg.jpg": {
+    "resKey": "com1_di_jpg",
+    "resPath": "assets/gameModule/commonUI1/com1_di.jpg",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/commonUI1/com1_di.jpg"
+  },
+  "./img/m25/exml/com1_title_png.png": {
+    "resKey": "com1_title_png",
+    "resPath": "assets/gameModule/commonUI1/com1_title.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/commonUI1/com1_title.png"
+  },
+  "./img/m25/exml/com1_touming_png.png": {
+    "resKey": "com1_touming_png",
+    "resPath": "assets/gameModule/commonUI1/com1_touming.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/commonUI1/com1_touming.png"
+  },
+  "./img/m25/exml/pet_wenzidi_png.png": {
+    "resKey": "pet_wenzidi_png",
+    "sheet": "assets/gameModule/petUI/petUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/petUI/petUI.png",
+    "rect": {
+      "x": 225,
+      "y": 1,
+      "w": 24,
+      "h": 24
+    }
+  },
+  "./img/m25/exml/pet_anniu_png.png": {
+    "resKey": "pet_anniu_png",
+    "sheet": "assets/gameModule/petUI/petUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/petUI/petUI.png",
+    "rect": {
+      "x": 205,
+      "y": 233,
+      "w": 40,
+      "h": 36
+    }
+  },
+  "./img/m25/exml/qtj_taban_png.png": {
+    "resKey": "qtj_taban_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 578,
+      "y": 171,
+      "w": 65,
+      "h": 83
+    }
+  },
+  "./img/m25/exml/qtj_tabliang_png.png": {
+    "resKey": "qtj_tabliang_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 645,
+      "y": 171,
+      "w": 65,
+      "h": 83
+    }
+  },
+  "./img/m25/exml/qtj_dadi_png.png": {
+    "resKey": "qtj_dadi_png",
+    "resPath": "assets/gameModule/qintianjian/qtj_dadi.png",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qtj_dadi.png"
+  },
+  "./img/m25/exml/qtj_shendi_png.png": {
+    "resKey": "qtj_shendi_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 183,
+      "y": 83,
+      "w": 180,
+      "h": 184
+    }
+  },
+  "./img/m25/exml/qtj_qiandi_png.png": {
+    "resKey": "qtj_qiandi_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 1,
+      "y": 83,
+      "w": 180,
+      "h": 184
+    }
+  },
+  "./img/m25/exml/qtj_shuru_png.png": {
+    "resKey": "qtj_shuru_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 365,
+      "y": 171,
+      "w": 211,
+      "h": 36
+    }
+  },
+  "./img/m25/exml/qtj_cha_png.png": {
+    "resKey": "qtj_cha_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 766,
+      "y": 83,
+      "w": 40,
+      "h": 40
+    }
+  },
+  "./img/m25/exml/qtj_lianan_png.png": {
+    "resKey": "qtj_lianan_png",
+    "sheet": "assets/gameModule/qintianjian/qintianjian.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/qintianjian/qintianjian.png",
+    "rect": {
+      "x": 365,
+      "y": 127,
+      "w": 399,
+      "h": 42
+    }
+  },
+  "./img/m25/exml/dalisiUI_di_ajl_png.png": {
+    "resKey": "dalisiUI_di_ajl_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 948,
+      "y": 1,
+      "w": 680,
+      "h": 500
+    }
+  },
+  "./img/m25/exml/dalisiUI_btn_close2_png.png": {
+    "resKey": "dalisiUI_btn_close2_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 1932,
+      "y": 75,
+      "w": 44,
+      "h": 54
+    }
+  },
+  "./img/m25/exml/dalisiUI_yian_png.png": {
+    "resKey": "dalisiUI_yian_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 787,
+      "y": 529,
+      "w": 156,
+      "h": 202
+    }
+  },
+  "./img/m25/exml/dalisiUI_xuanan_png.png": {
+    "resKey": "dalisiUI_xuanan_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 1788,
+      "y": 453,
+      "w": 156,
+      "h": 202
+    }
+  },
+  "./img/m25/exml/dalisiUI_qian_png.png": {
+    "resKey": "dalisiUI_qian_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 1630,
+      "y": 453,
+      "w": 156,
+      "h": 202
+    }
+  },
+  "./img/m25/exml/dalisiUI_mian_png.png": {
+    "resKey": "dalisiUI_mian_png",
+    "sheet": "assets/gameModule/dalisiUI/dalisiUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/dalisiUI/dalisiUI.png",
+    "rect": {
+      "x": 629,
+      "y": 529,
+      "w": 156,
+      "h": 202
+    }
+  },
+  "./img/m25/exml/task_i3_png.png": {
+    "resKey": "task_i3_png",
+    "sheet": "assets/gameModule/taskUI/taskUI.json",
+    "url": "https://huangdi.3304399.net/dangji/v4431224/resource/assets/gameModule/taskUI/taskUI.png",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 114,
+      "h": 93
+    }
+  }
+}
